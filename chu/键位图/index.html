@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>街机控制器键位映射图 (CHUNITHM / Segatools)</title>
+    <title>街机控制器键位映射图</title>
     <style>
         :root {
             --bg-color: #12141a;
@@ -35,7 +35,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 30px 20px;
+            padding: 25px 20px 40px;
         }
 
         header {
@@ -60,7 +60,7 @@
         .legend-container {
             display: flex;
             gap: 16px;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
             flex-wrap: wrap;
             justify-content: center;
         }
@@ -71,7 +71,7 @@
             gap: 8px;
             font-size: 13px;
             background: rgba(255, 255, 255, 0.05);
-            padding: 6px 14px;
+            padding: 5px 13px;
             border-radius: 20px;
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
@@ -104,7 +104,7 @@
             width: 100%;
         }
 
-        /* F键专用轻量行 */
+        /* F功能键区 */
         .row.row-f {
             margin-bottom: 6px;
         }
@@ -118,7 +118,7 @@
             font-size: 12px;
         }
 
-        /* 键帽样式 */
+        /* 键帽基础样式 (默认变暗过渡设置为 0.5s) */
         .key {
             background: var(--key-default);
             height: 56px;
@@ -130,8 +130,14 @@
             padding: 5px 7px;
             flex: 1;
             position: relative;
-            transition: all 0.08s ease;
             box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            /* 抬起/未激活时：0.5 秒缓慢变暗淡出 */
+            transition: background-color 0.5s ease-out,
+                        border-color 0.5s ease-out,
+                        color 0.5s ease-out,
+                        filter 0.5s ease-out,
+                        box-shadow 0.5s ease-out,
+                        transform 0.08s ease;
         }
 
         .key .main-label {
@@ -149,15 +155,21 @@
             text-overflow: ellipsis;
         }
 
-        /* 按键按压物理特效 */
-        .key.active, .key:active {
+        /* 按键激活状态：瞬时点亮 (transition: 0s)，移除点亮延迟 */
+        .key.active {
             transform: translateY(2px);
             border-bottom-width: 1px;
-            filter: brightness(1.3);
-            box-shadow: 0 0 14px currentColor;
+            filter: brightness(1.4);
+            box-shadow: 0 0 16px currentColor;
+            transition: transform 0.04s ease, 
+                        filter 0s, 
+                        background-color 0s, 
+                        border-color 0s, 
+                        box-shadow 0s, 
+                        color 0s;
         }
 
-        /* 特殊按键宽度 */
+        /* 按键宽度定义 */
         .key.w-0-5  { flex: 0.5; }
         .key.w-1-25 { flex: 1.25; }
         .key.w-1-5  { flex: 1.5; }
@@ -167,7 +179,7 @@
         .key.w-2-75 { flex: 2.75; }
         .key.w-space{ flex: 6.25; }
 
-        /* 功能色彩高亮 */
+        /* 功能色彩方案 */
         .key.fn-sys {
             border-color: var(--color-sys);
             background: rgba(255, 71, 87, 0.15);
@@ -196,34 +208,175 @@
         }
         .key.fn-slider-2 .fn-label { color: var(--color-slider-2); font-weight: bold; }
 
-        /* 底部说明文档 */
+        /* 说明面板 */
         .info-panel {
-            margin-top: 25px;
+            margin-top: 22px;
             max-width: 1080px;
             width: 100%;
             background: rgba(255, 255, 255, 0.03);
             border-radius: 12px;
-            padding: 16px 20px;
+            padding: 14px 20px;
             border: 1px solid rgba(255, 255, 255, 0.05);
             font-size: 13px;
             color: var(--text-sub);
             line-height: 1.6;
         }
 
-        .info-panel strong {
-            color: var(--text-main);
+        .info-panel strong { color: var(--text-main); }
+        .info-panel ul { margin-left: 20px; margin-top: 5px; }
+
+        /* ================= 原始输入日志面板 ================= */
+        .log-panel {
+            margin-top: 18px;
+            max-width: 1080px;
+            width: 100%;
+            background: #181b22;
+            border-radius: 12px;
+            border: 1px solid #2b3142;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
         }
 
-        .info-panel ul {
-            margin-left: 20px;
-            margin-top: 6px;
+        .log-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #202430;
+            padding: 10px 16px;
+            border-bottom: 1px solid #2b3142;
+            font-size: 13px;
+            font-weight: 600;
         }
 
-        .info-panel code {
-            background: rgba(255, 255, 255, 0.08);
-            padding: 2px 6px;
-            border-radius: 4px;
+        .log-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #d1d8e6;
+        }
+
+        .log-badge-count {
+            background: rgba(0, 210, 211, 0.2);
+            color: var(--color-ir);
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        .log-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .log-btn {
+            background: #2a3040;
+            color: #c0c8db;
+            border: 1px solid #3c445c;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .log-btn:hover {
+            background: #394258;
+            color: #fff;
+        }
+
+        /* 折叠旧记录展示区 */
+        .log-folded-container {
+            max-height: 0;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.25);
+            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+        }
+
+        .log-folded-container.expanded {
+            max-height: 180px; /* 展开后的历史高度，可滚动 */
+        }
+
+        .fold-divider {
+            text-align: center;
+            font-size: 11px;
+            color: #636e84;
+            padding: 4px 0;
+            background: #14171e;
+            border-bottom: 1px solid #222735;
+        }
+
+        /* 限制 5 行的核心显示框 */
+        .log-content {
+            padding: 8px 12px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 12.5px;
+            line-height: 25px;
+            /* 恰好容纳 5 行的高度 (5 * 25px = 125px) */
+            min-height: 125px;
+            max-height: 125px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            background: #161820;
+        }
+
+        .log-line {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            height: 25px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            animation: fadeIn 0.15s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-4px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .log-time {
+            color: #576574;
+            font-size: 11px;
+            min-width: 78px;
+        }
+
+        .log-code {
             color: #ff9ff3;
+            background: rgba(255, 159, 243, 0.12);
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+
+        .log-key {
+            color: #54a0ff;
+        }
+
+        .log-fn {
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 11.5px;
+        }
+
+        .log-fn.fn-sys { background: rgba(255, 71, 87, 0.2); color: var(--color-sys); }
+        .log-fn.fn-ir  { background: rgba(0, 210, 211, 0.2); color: var(--color-ir); }
+        .log-fn.fn-slider-1 { background: rgba(46, 213, 115, 0.2); color: var(--color-slider-1); }
+        .log-fn.fn-slider-2 { background: rgba(255, 165, 2, 0.2); color: var(--color-slider-2); }
+        .log-fn.fn-none { background: rgba(255, 255, 255, 0.05); color: #7f8c8d; }
+
+        .log-empty {
+            color: #4b5568;
+            font-style: italic;
+            text-align: center;
+            margin: auto;
         }
     </style>
 </head>
@@ -231,7 +384,7 @@
 
     <header>
         <h1>街机 32 键独立映射布局图 (CHUNITHM)</h1>
-        <p class="subtitle">已适配 32 Cell 独立无合并 Slider + AIR 红外感应 + F 区系统功能控制</p>
+        <p class="subtitle">瞬时点亮 + 0.5s 缓慢变暗淡出 | 实时原始按键记录面板</p>
     </header>
 
     <!-- 图例 -->
@@ -278,7 +431,7 @@
                 <div class="key" data-key="F12"><span class="main-label">F12</span></div>
             </div>
 
-            <!-- ROW 1: 数字区 -->
+            <!-- ROW 1: 数字行 -->
             <div class="row">
                 <div class="key" data-key="Backquote"><span class="main-label">~ `</span></div>
                 <div class="key fn-slider-1" data-key="Digit1"><span class="main-label">1</span><span class="fn-label">Cell 31</span></div>
@@ -361,29 +514,198 @@
         </div>
     </div>
 
-    <!-- 详细说明 -->
-    <div class="info-panel">
-        <strong>💡 32 键独立映射逻辑解析：</strong>
-        <ul>
-            <li><strong>上排触控点（奇数 Cell 31 ~ 1）：</strong> 映射为 <code>1 ~ =</code> (12键) 以及 <code>U, I, O, P</code> (4键)，由左至右平铺展开。</li>
-            <li><strong>下排触控点（偶数 Cell 32 ~ 2）：</strong> 映射为 <code>A ~ L</code> (9键) 以及 <code>Z ~ M</code> (7键)，覆盖主键盘核心手势区。</li>
-            <li><strong>系统控制键位：</strong> 原 <code>1, 2, 3</code> 已上移至顶部 <code>F1 (TEST)</code>, <code>F2 (SERVICE)</code>, <code>F3 (COIN)</code>。</li>
-            <li><strong>实时按键测试：</strong> 支持全键盘实时按键高亮响应（已内置屏蔽 F1 弹出浏览器帮助）。</li>
-        </ul>
+    <!-- 原始输入记录面板 -->
+    <div class="log-panel">
+        <div class="log-header">
+            <div class="log-title">
+                <span>⌨️ 原始输入监控 (Raw Input Log)</span>
+                <span class="log-badge-count" id="log-count">0 次触发</span>
+            </div>
+            <div class="log-actions">
+                <button class="log-btn" id="btn-toggle-fold" style="display: none;">展开历史记录 (0)</button>
+                <button class="log-btn" id="btn-clear">清空</button>
+            </div>
+        </div>
+
+        <!-- 历史折叠区 (超出5行的部分折叠在此) -->
+        <div class="log-folded-container" id="log-folded-container">
+            <div id="folded-list" style="padding: 8px 12px;"></div>
+            <div class="fold-divider">▲ 以上为较早的历史输入记录 ▲</div>
+        </div>
+
+        <!-- 核心5行显示区 -->
+        <div class="log-content" id="log-recent-container">
+            <div class="log-empty" id="log-empty">按键时此处将实时显示输入键码及映射... (限制最近 5 行)</div>
+        </div>
     </div>
 
+    <!-- 说明文档 
+    <div class="info-panel">
+        <strong>💡 提示与说明：</strong>
+        <ul>
+            <li><strong>动画优化：</strong> 按下按键瞬间点亮无延迟；松开按键后具备 <code>0.5s</code> 的平滑缓慢变暗效果，极短促的敲击也清晰可见。</li>
+            <li><strong>5 行限制与折叠：</strong> 底部显示框固定容纳最新触发的 5 行操作；更多早前记录将自动移入上方折叠区，点击右上角「展开历史记录」即可随时查看。</li>
+        </ul>
+    </div>
+    -->
     <!-- 交互脚本 -->
     <script>
+        // 键盘映射字典
+        const keyMapInfo = {};
+        document.querySelectorAll('.key').forEach(el => {
+            const code = el.getAttribute('data-key');
+            if (!code) return;
+            const fnLabel = el.querySelector('.fn-label')?.textContent || '';
+            let type = 'none';
+            if (el.classList.contains('fn-sys')) type = 'sys';
+            else if (el.classList.contains('fn-ir')) type = 'ir';
+            else if (el.classList.contains('fn-slider-1')) type = 'slider-1';
+            else if (el.classList.contains('fn-slider-2')) type = 'slider-2';
+            keyMapInfo[code] = { fnLabel, type };
+        });
+
+        // 状态变量
+        const MAX_STORED = 200; // 最多保存的历史记录上限
+        let allLogs = [];
+        let isFoldExpanded = false;
+
+        const recentBox = document.getElementById('log-recent-container');
+        const foldedBox = document.getElementById('folded-list');
+        const foldedContainer = document.getElementById('log-folded-container');
+        const btnToggleFold = document.getElementById('btn-toggle-fold');
+        const btnClear = document.getElementById('btn-clear');
+        const logCount = document.getElementById('log-count');
+        const logEmpty = document.getElementById('log-empty');
+
+        function formatTime(date) {
+            const pad = (n, z = 2) => ('00' + n).slice(-z);
+            return `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}.${pad(date.getMilliseconds(), 3)}`;
+        }
+
+        function createLogLineElement(item) {
+            const line = document.createElement('div');
+            line.className = 'log-line';
+
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'log-time';
+            timeSpan.textContent = item.time;
+
+            const codeSpan = document.createElement('span');
+            codeSpan.className = 'log-code';
+            codeSpan.textContent = item.code;
+
+            const keySpan = document.createElement('span');
+            keySpan.className = 'log-key';
+            keySpan.textContent = `key: "${item.key}"`;
+
+            const fnSpan = document.createElement('span');
+            fnSpan.className = `log-fn fn-${item.type}`;
+            fnSpan.textContent = item.fnLabel ? `[ ${item.fnLabel} ]` : '[ 未绑定 ]';
+
+            line.appendChild(timeSpan);
+            line.appendChild(codeSpan);
+            line.appendChild(keySpan);
+            line.appendChild(fnSpan);
+            return line;
+        }
+
+        function renderLogs() {
+            if (allLogs.length === 0) {
+                recentBox.innerHTML = '';
+                recentBox.appendChild(logEmpty);
+                logEmpty.style.display = 'block';
+                foldedBox.innerHTML = '';
+                btnToggleFold.style.display = 'none';
+                logCount.textContent = '0 次触发';
+                return;
+            }
+
+            logEmpty.style.display = 'none';
+            logCount.textContent = `${allLogs.length} 次触发`;
+
+            // 分割为：旧记录 和 最近 5 行
+            const recentLogs = allLogs.slice(-5);
+            const olderLogs = allLogs.slice(0, -5);
+
+            // 渲染最近 5 条
+            recentBox.innerHTML = '';
+            recentLogs.forEach(log => {
+                recentBox.appendChild(createLogLineElement(log));
+            });
+
+            // 渲染折叠区
+            foldedBox.innerHTML = '';
+            if (olderLogs.length > 0) {
+                olderLogs.forEach(log => {
+                    foldedBox.appendChild(createLogLineElement(log));
+                });
+                btnToggleFold.style.display = 'inline-block';
+                btnToggleFold.textContent = isFoldExpanded 
+                    ? `收起旧记录 (${olderLogs.length})` 
+                    : `展开历史记录 (${olderLogs.length})`;
+            } else {
+                btnToggleFold.style.display = 'none';
+                foldedContainer.classList.remove('expanded');
+                isFoldExpanded = false;
+            }
+        }
+
+        // 切换折叠区域展开/收起
+        btnToggleFold.addEventListener('click', () => {
+            isFoldExpanded = !isFoldExpanded;
+            if (isFoldExpanded) {
+                foldedContainer.classList.add('expanded');
+                // 滚动到底部最新折叠项
+                setTimeout(() => {
+                    foldedContainer.scrollTop = foldedContainer.scrollHeight;
+                }, 50);
+            } else {
+                foldedContainer.classList.remove('expanded');
+            }
+            renderLogs();
+        });
+
+        // 清空日志
+        btnClear.addEventListener('click', () => {
+            allLogs = [];
+            isFoldExpanded = false;
+            foldedContainer.classList.remove('expanded');
+            renderLogs();
+        });
+
+        // 键盘监听事件
         window.addEventListener('keydown', (e) => {
-            // 屏蔽 F1~F3 等默认浏览器行为，防止弹出系统帮助
-            if (['F1', 'F2', 'F3'].includes(e.code)) {
+            // 屏蔽 F1~F3 等默认浏览器行为，防止弹出系统帮助或开发者功能
+            if (['F1', 'F2', 'F3', 'Tab'].includes(e.code)) {
                 e.preventDefault();
             }
+
+            // 点亮按键 (瞬时点亮)
             const el = document.querySelector(`.key[data-key="${e.code}"]`);
             if (el) el.classList.add('active');
+
+            // 获取按键绑定信息
+            const info = keyMapInfo[e.code] || { fnLabel: '', type: 'none' };
+
+            // 添加进日志列表
+            const logEntry = {
+                time: formatTime(new Date()),
+                code: e.code,
+                key: e.key,
+                fnLabel: info.fnLabel,
+                type: info.type
+            };
+
+            allLogs.push(logEntry);
+            if (allLogs.length > MAX_STORED) {
+                allLogs.shift();
+            }
+
+            renderLogs();
         });
 
         window.addEventListener('keyup', (e) => {
+            // 松开时移除 active 类，自动触发 CSS 设置的 0.5s 缓慢变暗
             const el = document.querySelector(`.key[data-key="${e.code}"]`);
             if (el) el.classList.remove('active');
         });
