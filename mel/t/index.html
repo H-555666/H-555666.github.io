@@ -82,9 +82,9 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding-top: 12px;
-  padding-bottom: 12px;
+  gap: 12px;
+  padding-top: 7px;
+  padding-bottom: 7px;
   flex-wrap: wrap;
 }
 
@@ -178,9 +178,9 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 7px;
-  padding-bottom: 7px;
+  gap: 10px;
+  padding-top: 5px;
+  padding-bottom: 5px;
   flex-wrap: wrap;
 }
 
@@ -541,8 +541,8 @@ code {
 
 /* Main Content */
 .container {
-  padding-top: 22px;
-  padding-bottom: 40px;
+  padding-top: 14px;
+  padding-bottom: 34px;
 }
 
 .view-panel {
@@ -1038,6 +1038,411 @@ code {
   color: #92400e;
   font-size: 0.76rem;
   font-weight: 700;
+}
+
+/* Metro Tunnel (Cranbourne / Pakenham) Badges & Smooth Stage Transition */
+.zone-metro-tunnel {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+}
+
+.mt-tram-badge-row {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0369a1;
+  font-size: 0.79rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.77rem;
+}
+
+.pattern-card-actions {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.toggle-alt-highlight {
+  background: #f0f9ff;
+  border: 1px solid #7dd3fc;
+  color: #0369a1;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.auto-hide-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-sm);
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #075985;
+  font-size: 0.8rem;
+}
+
+.frankston-stage {
+  margin-top: 16px;
+  transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.frankston-stage .frankston-layout {
+  margin-top: 0;
+  transition: grid-template-columns 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.frankston-layout.alt-split {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+
+.stage-top-slot {
+  margin-bottom: 14px;
+}
+
+.stage-bottom-slot {
+  margin-top: 16px;
+}
+
+.inspector-top-banner {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 1px solid #93c5fd;
+  border-left: 5px solid var(--ptv-blue);
+}
+
+.inspector-kicker {
+  font-size: 0.71rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ptv-blue);
+}
+
+.pattern-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.alt-corridor-panel {
+  border-top: 4px solid #0072ce;
+  animation: smoothFadeOnly 0.28s ease both;
+}
+
+@keyframes smoothFadeOnly {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.alt-status-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: #0f172a;
+  color: #7dd3fc;
+  font-size: 0.78rem;
+}
+
+.alt-dep-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.alt-dep-chip {
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.smooth-enter {
+  animation: smoothStageIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes smoothStageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Full-Day Pattern Schedule Modal */
+.modal-card-wide {
+  max-width: 680px;
+}
+
+.sched-modal-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  margin-bottom: 10px;
+}
+
+.sched-table-wrap {
+  max-height: 430px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.sched-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.sched-table th,
+.sched-table td {
+  padding: 8px 11px;
+  border-bottom: 1px solid #edf2f7;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.sched-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-subtle);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  border-bottom: 2px solid var(--border-strong);
+  z-index: 2;
+}
+
+.sched-table tr.is-next-run {
+  background: #ecfdf5;
+}
+
+.sched-time-cell {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.next-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--frankston);
+  color: #fff;
+  font-size: 0.67rem;
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .pattern-cards-grid,
+  .alt-dep-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Compact Toolbar, Cookie Origin Presets, Bottom Section Headers & Caulfield Transfer Cards */
+.compact-toolbar {
+  padding: 12px 16px;
+}
+
+.origin-dir-row {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.25fr) auto minmax(210px, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.dest-click-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px dashed var(--border-strong);
+}
+
+.origin-presets-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.preset-origin-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  overflow: hidden;
+}
+
+.preset-origin-chip.active {
+  border-color: var(--frankston);
+  background: var(--frankston-soft);
+}
+
+.preset-origin-pick {
+  border: 0;
+  background: transparent;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 650;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.preset-origin-chip.active .preset-origin-pick {
+  color: var(--frankston-dark);
+}
+
+.preset-origin-del {
+  border: 0;
+  background: transparent;
+  padding: 3px 7px 3px 2px;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.preset-origin-del:hover {
+  color: var(--express-red);
+}
+
+.ep-tag {
+  font-size: 0.63rem;
+  font-weight: 850;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #fff;
+}
+
+.ep-origin {
+  background: var(--frankston);
+}
+
+.ep-dest {
+  background: var(--express-red);
+}
+
+.mt-align-spacer {
+  height: 0;
+  transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.caulfield-align-row {
+  background: #f0f9ff;
+}
+
+.transfer-rec-box {
+  margin-top: 12px;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.feeder-summary {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.connecting-runs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.connecting-run-card {
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.connecting-run-card.best-connect {
+  border-color: #38bdf8;
+  background: #f0f9ff;
+}
+
+.saved-time-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.saved-time-badge.faster {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.saved-time-badge.same {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.saved-time-badge.slower {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.section-footer-box {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.section-footer-box h2 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+.section-footer-box p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.section-bottom-banner {
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 960px) {
+  .origin-dir-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Right Analysis Cards */
@@ -1630,6 +2035,17 @@ code {
     </div>
   </footer>
 
+  <!-- Full-Day Stopping Pattern Schedule Modal -->
+  <div id="pattern-schedule-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sched-modal-title">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h2 id="sched-modal-title">Full Day Schedule</h2>
+        <button type="button" class="modal-close" id="sched-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="sched-modal-body"></div>
+    </div>
+  </div>
+
   <script>
 (() => {
 'use strict';
@@ -1848,6 +2264,63 @@ const FRANKSTON_PATTERNS = [
 const STATION_BY_ID = new Map(FRANKSTON_STATIONS.map((s, idx) => [s.id, { ...s, index: idx }]));
 const PATTERN_BY_ID = new Map(FRANKSTON_PATTERNS.map((p) => [p.id, p]));
 
+/**
+ * 2026 Metro Tunnel Alternate Fast Corridor from Caulfield:
+ * Cranbourne Line & Pakenham Line run express Caulfield -> Anzac -> Town Hall -> State Library
+ * ALL DAY (bypassing Malvern, Armadale, Toorak, Hawksburn, South Yarra, and Richmond).
+ */
+const CAULFIELD_METRO_TUNNEL = {
+  color: '#0072CE',
+  lines: [
+    { id: 'cranbourne', code: 'CRB', name: 'Cranbourne Line', color: '#0072CE' },
+    { id: 'pakenham', code: 'PKM', name: 'Pakenham Line', color: '#0284C7' },
+  ],
+  skippedFrankstonStops: ['Malvern', 'Armadale', 'Toorak', 'Hawksburn', 'South Yarra', 'Richmond'],
+  timeSavedVsFrankstonLocalMin: 9,
+  stations: [
+    {
+      id: 'mt-caulfield',
+      name: 'Caulfield',
+      zone: '1',
+      minFromCaulfield: 0,
+      isInterchange: true,
+      noteEn: 'Cross-platform interchange from Frankston Line to Cranbourne / Pakenham Metro Tunnel trains',
+      noteZh: '自 Frankston Line 同站换乘 Cranbourne / Pakenham Metro Tunnel 快线',
+      tramConnections: [],
+    },
+    {
+      id: 'mt-anzac',
+      name: 'Anzac',
+      zone: '1',
+      minFromCaulfield: 8,
+      isInterchange: true,
+      noteEn: 'St Kilda Road / Shrine of Remembrance / Royal Botanic Gardens precinct',
+      noteZh: '直达 St Kilda Road、Shrine of Remembrance 与皇家植物园片区',
+      tramConnections: ['St Kilda Rd Trams'],
+    },
+    {
+      id: 'mt-town-hall',
+      name: 'Town Hall',
+      zone: '1',
+      minFromCaulfield: 11,
+      isInterchange: true,
+      noteEn: 'Direct underground link to Flinders Street Station, Federation Square & Collins Street',
+      noteZh: '地下直连 Flinders Street Station、Federation Square 与 Collins Street',
+      tramConnections: ['Route 109 (Stop 6 Town Hall)', 'Route 35 (Stop 5 Flinders St)', 'Route 96 (Stop 5 Bourke Mall · Walk)'],
+    },
+    {
+      id: 'mt-state-library',
+      name: 'State Library',
+      zone: '1',
+      minFromCaulfield: 14,
+      isInterchange: true,
+      noteEn: 'Direct underground link to Melbourne Central Station & State Library Victoria',
+      noteZh: '地下直连 Melbourne Central Station 与 State Library Victoria 穹顶图书馆',
+      tramConnections: ['Route 35 (Stop 5/6 Melbourne Central & State Library)', 'Route 96 (Stop 5 Bourke Mall · Walk)'],
+    },
+  ],
+};
+
 /* === src/data/route35Data.js === */
 /**
  * Curated 2026 Yarra Trams — Route 35 (City Circle) Dataset
@@ -2004,6 +2477,7 @@ const ROUTE35_STOPS = [
     x: 440,
     y: 96,
     frankstonTransferId: 'melbourne-central',
+    metroTunnelTransfer: 'State Library (Cranbourne / Pakenham Lines)',
     isScenicHighlight: true,
     scenicTagEn: 'Glass Cone Dome',
     scenicTagZh: '玻璃锥塔奇观',
@@ -2021,6 +2495,7 @@ const ROUTE35_STOPS = [
     x: 516,
     y: 96,
     frankstonTransferId: 'melbourne-central',
+    metroTunnelTransfer: 'State Library (Cranbourne / Pakenham Lines)',
     isScenicHighlight: true,
     scenicTagEn: 'Iconic Dome',
     scenicTagZh: '最美穹顶图书馆',
@@ -2157,6 +2632,7 @@ const ROUTE35_STOPS = [
     x: 498,
     y: 314,
     frankstonTransferId: 'flinders-street',
+    metroTunnelTransfer: 'Town Hall (Cranbourne / Pakenham Lines)',
     isScenicHighlight: true,
     scenicTagEn: 'Melbourne Icon',
     scenicTagZh: '城市头号地标',
@@ -2174,6 +2650,7 @@ const ROUTE35_STOPS = [
     x: 422,
     y: 314,
     frankstonTransferId: 'flinders-street',
+    metroTunnelTransfer: 'Town Hall (Cranbourne / Pakenham Lines)',
     isScenicHighlight: true,
     scenicTagEn: 'Coffee Laneways',
     scenicTagZh: '咖啡小巷',
@@ -2355,8 +2832,8 @@ const LIGHT_RAIL_TRAMS = {
       { id: '109-12', stopNumber: '12', name: "St Vincent's Plaza / Victoria Pde", street: 'Victoria Parade', section: 'Kew & Inner East', zone: '1', inFreeZone: false, isLightRail: false, minFromStart: 40, frankstonTransferId: null, sharedWith: ['route35'], isScenicHighlight: true, scenicTagEn: 'Cathedral & Parks', scenicTagZh: '大教堂与花园', landmarks: ["St Patrick's Cathedral", 'Fitzroy Gardens (North)'], descEn: 'Sweeping approach past Fitzroy Gardens elms and St Patrick\'s Cathedral spires.', descZh: '穿行于 Fitzroy Gardens 百年榆树与 St Patrick\'s Cathedral 尖塔之间。' },
       { id: '109-10', stopNumber: '10', name: 'Parliament Station / Macarthur St', street: 'Macarthur Street', section: 'Kew & Inner East', zone: '1', inFreeZone: false, isLightRail: false, minFromStart: 42, frankstonTransferId: 'parliament', sharedWith: ['route35', 'route96'], isScenicHighlight: true, scenicTagEn: 'Grand Parliament', scenicTagZh: '议会古典区', landmarks: ['Parliament House', 'Treasury Gardens', 'Old Treasury Building'], descEn: 'Dramatic turn past golden-stone Parliament House and Treasury Gardens into Collins Street.', descZh: '绕经 Parliament House 与 Treasury Gardens 转入墨尔本最优雅的 Collins Street。' },
       { id: '109-8', stopNumber: '8', name: 'Spring St / Collins St', street: 'Collins Street', section: 'CBD Free Tram Zone', zone: 'free', inFreeZone: true, isLightRail: false, minFromStart: 44, frankstonTransferId: 'parliament', sharedWith: [], isScenicHighlight: true, scenicTagEn: 'Paris End', scenicTagZh: '巴黎风情段', landmarks: ['Paris End of Collins Street', 'Treasury Place', 'Boutique Luxury Houses'], descEn: 'Iconic tree-lined "Paris End" of Collins Street with historic facades, cafes, and luxury ateliers.', descZh: '著名的 Collins Street“巴黎端”，法式梧桐树影与百年历史立面相映成趣。' },
-      { id: '109-6', stopNumber: '6', name: 'Melbourne Town Hall / Collins St', street: 'Collins Street', section: 'CBD Free Tram Zone', zone: 'free', inFreeZone: true, isLightRail: false, minFromStart: 46, frankstonTransferId: 'flinders-street', sharedWith: [], isScenicHighlight: true, scenicTagEn: 'Heritage Arcades', scenicTagZh: '百年拱廊街', landmarks: ['Melbourne Town Hall', 'The Block Arcade', 'Regent Theatre'], descEn: 'Heart of Victorian Melbourne: mosaic-floored Block Arcade, Melbourne Town Hall, and grand theatres.', descZh: '直达马赛克地面百年商业拱廊 The Block Arcade 与 Melbourne Town Hall 市政厅。' },
-      { id: '109-5', stopNumber: '5', name: 'Elizabeth St / Collins St', street: 'Collins Street', section: 'CBD Free Tram Zone', zone: 'free', inFreeZone: true, isLightRail: false, minFromStart: 48, frankstonTransferId: 'flinders-street', sharedWith: [], isScenicHighlight: false, scenicTagEn: 'City Heart', scenicTagZh: '金融商业街', landmarks: ['Royal Arcade (Walk)', '333 Collins Street Cathedral Hall'], descEn: 'Surrounded by soaring 19th-century banking halls and hidden laneway coffee bars.', descZh: '两旁林立 19 世纪金融穹顶大厅与复古咖啡巷。' },
+      { id: '109-6', stopNumber: '6', name: 'Melbourne Town Hall / Collins St', street: 'Collins Street', section: 'CBD Free Tram Zone', zone: 'free', inFreeZone: true, isLightRail: false, minFromStart: 46, frankstonTransferId: 'flinders-street', metroTunnelTransfer: 'Town Hall (Cranbourne / Pakenham Lines)', sharedWith: [], isScenicHighlight: true, scenicTagEn: 'Heritage Arcades', scenicTagZh: '百年拱廊街', landmarks: ['Melbourne Town Hall', 'The Block Arcade', 'Regent Theatre'], descEn: 'Heart of Victorian Melbourne: mosaic-floored Block Arcade, Melbourne Town Hall, and grand theatres.', descZh: '直达马赛克地面百年商业拱廊 The Block Arcade 与 Melbourne Town Hall 市政厅。' },
+      { id: '109-5', stopNumber: '5', name: 'Elizabeth St / Collins St', street: 'Collins Street', section: 'CBD Free Tram Zone', zone: 'free', inFreeZone: true, isLightRail: false, minFromStart: 48, frankstonTransferId: 'flinders-street', metroTunnelTransfer: 'Town Hall (Cranbourne / Pakenham Lines)', sharedWith: [], isScenicHighlight: false, scenicTagEn: 'City Heart', scenicTagZh: '金融商业街', landmarks: ['Royal Arcade (Walk)', '333 Collins Street Cathedral Hall'], descEn: 'Surrounded by soaring 19th-century banking halls and hidden laneway coffee bars.', descZh: '两旁林立 19 世纪金融穹顶大厅与复古咖啡巷。' },
       { id: '109-3', stopNumber: '3', name: 'William St / Collins St', street: 'Collins Street', section: 'CBD Free Tram Zone', zone: 'free', inFreeZone: true, isLightRail: false, minFromStart: 50, frankstonTransferId: null, sharedWith: [], isScenicHighlight: true, scenicTagEn: 'Gothic & Skyline', scenicTagZh: '哥特金融地标', landmarks: ['Former ANZ Gothic Bank', 'Rialto Towers'], descEn: 'Architectural contrast between Venetian-Gothic sandstone banks and glass skyscrapers.', descZh: '威尼斯哥特风格古银行与 Rialto 摩天楼同框的建筑美学走廊。' },
       { id: '109-1', stopNumber: '1', name: 'Southern Cross Station / Collins St', street: 'Collins Street', section: 'CBD Free Tram Zone', zone: 'free', inFreeZone: true, isLightRail: false, minFromStart: 52, frankstonTransferId: 'southern-cross', sharedWith: ['route96'], isScenicHighlight: false, scenicTagEn: 'Wave Roof Hub', scenicTagZh: '波浪穹顶站', landmarks: ['Southern Cross Station Wave Roof', 'Marvel Stadium (Walk)'], descEn: 'Award-winning undulating roof of Southern Cross Station on the western city rim.', descZh: '欣赏荣获建筑大奖的 Southern Cross Station 波浪形屋顶。' },
       { id: '109-124', stopNumber: '124', name: 'Batman Park / Spencer St', street: 'Spencer Street', section: 'CBD Free Tram Zone', zone: 'free', inFreeZone: true, isLightRail: false, minFromStart: 54, frankstonTransferId: 'southern-cross', sharedWith: ['route96', 'route35'], isScenicHighlight: true, scenicTagEn: 'Yarra Crossing', scenicTagZh: '亚拉河大桥景', landmarks: ['Batman Park', 'Yarra River Promenade', 'SEA LIFE Aquarium (Walk)'], descEn: 'Scenic river crossing ahead! Last Free Tram Zone stop on Route 109 before Southbank.', descZh: '即将驶上跨河大桥饱览 Yarra River 河景（此处为 Route 109 免费区边界）。' },
@@ -2405,7 +2882,7 @@ const LIGHT_RAIL_TRAMS = {
       { id: '96-10', stopNumber: '10', name: 'Parliament Station / Nicholson St', street: 'Nicholson Street', section: 'CBD Free Tram Zone', zone: 'free', inFreeZone: true, isLightRail: false, minFromStart: 17, frankstonTransferId: 'parliament', sharedWith: ['route35', 'route109'], isScenicHighlight: true, scenicTagEn: 'Cathedral Edge', scenicTagZh: '教堂与公园', landmarks: ["St Patrick's Cathedral", 'Parliament Gardens'], descEn: 'Enter the CBD Free Tram Zone alongside Parliament Gardens and Gothic cathedral spires.', descZh: '步入 CBD Free Tram Zone，窗外即见哥特式大教堂与议会花园。' },
       { id: '96-9', stopNumber: '9', name: 'Spring St / Bourke St', street: 'Bourke Street', section: 'CBD Free Tram Zone', zone: 'free', inFreeZone: true, isLightRail: false, minFromStart: 19, frankstonTransferId: 'parliament', sharedWith: ['route35'], isScenicHighlight: true, scenicTagEn: 'Theatre District', scenicTagZh: '议会与百年剧院', landmarks: ['Parliament House', 'Princess Theatre', 'Pellegrini\'s Espresso Bar'], descEn: 'Iconic sweeping turn past Parliament House steps into Melbourne historic theatre strip.', descZh: '紧贴 Parliament House 石阶拐入 Bourke Street 百年剧院与老牌意式咖啡街。' },
       { id: '96-7', stopNumber: '7', name: 'Russell St / Bourke St', street: 'Bourke Street', section: 'CBD Free Tram Zone', zone: 'free', inFreeZone: true, isLightRail: false, minFromStart: 21, frankstonTransferId: null, sharedWith: [], isScenicHighlight: true, scenicTagEn: 'Chinatown', scenicTagZh: '百年唐人街', landmarks: ['Melbourne Chinatown (Little Bourke St)', 'Chinese Museum'], descEn: 'Steps from Australia oldest Chinatown (est. 1850s), glowing red arches, and late-night dumpling alleys.', descZh: '步行半分钟即达 1850 年代建立的墨尔本百年唐人街牌楼与美食巷弄。' },
-      { id: '96-5', stopNumber: '5', name: 'Bourke Street Mall / Bourke St', street: 'Bourke Street', section: 'CBD Free Tram Zone', zone: 'free', inFreeZone: true, isLightRail: false, minFromStart: 23, frankstonTransferId: 'melbourne-central', sharedWith: [], isScenicHighlight: true, scenicTagEn: 'Pedestrian Mall', scenicTagZh: '步行街与百货', landmarks: ['Bourke Street Mall', 'Royal Arcade', 'Myer Melbourne', 'Buskers'], descEn: 'Car-free tram-only pedestrian mall filled with street musicians, historic Myer windows, and Royal Arcade.', descZh: '仅限电车与行人的墨尔本核心步行街，街头艺人、百年 Royal Arcade 与经典百货橱窗云集。' },
+      { id: '96-5', stopNumber: '5', name: 'Bourke Street Mall / Bourke St', street: 'Bourke Street', section: 'CBD Free Tram Zone', zone: 'free', inFreeZone: true, isLightRail: false, minFromStart: 23, frankstonTransferId: 'melbourne-central', metroTunnelTransfer: 'Town Hall / State Library (Cranbourne / Pakenham · Short Walk)', sharedWith: [], isScenicHighlight: true, scenicTagEn: 'Pedestrian Mall', scenicTagZh: '步行街与百货', landmarks: ['Bourke Street Mall', 'Royal Arcade', 'Myer Melbourne', 'Buskers'], descEn: 'Car-free tram-only pedestrian mall filled with street musicians, historic Myer windows, and Royal Arcade.', descZh: '仅限电车与行人的墨尔本核心步行街，街头艺人、百年 Royal Arcade 与经典百货橱窗云集。' },
       { id: '96-3', stopNumber: '3', name: 'William St / Bourke St', street: 'Bourke Street', section: 'CBD Free Tram Zone', zone: 'free', inFreeZone: true, isLightRail: false, minFromStart: 25, frankstonTransferId: null, sharedWith: [], isScenicHighlight: false, scenicTagEn: 'Historic Legal Quarter', scenicTagZh: '历史法政街区', landmarks: ['Supreme Court of Victoria', 'Hardware Lane (Walk)'], descEn: 'Close to European-style alfresco dining laneway Hardware Lane and historic courthouses.', descZh: '邻近人气露天餐饮巷 Hardware Lane 与维多利亚最高法院历史建筑。' },
       { id: '96-1', stopNumber: '1', name: 'Southern Cross Station / Bourke St', street: 'Bourke Street', section: 'CBD Free Tram Zone', zone: 'free', inFreeZone: true, isLightRail: false, minFromStart: 27, frankstonTransferId: 'southern-cross', sharedWith: ['route109'], isScenicHighlight: false, scenicTagEn: 'Docklands Bridge', scenicTagZh: '体育场天桥', landmarks: ['Marvel Stadium Concourse', 'Southern Cross Station'], descEn: 'Direct skybridge access to Marvel Stadium and Docklands waterfront.', descZh: '天桥直连 Marvel Stadium 体育场与 Docklands 海港。' },
       { id: '96-124', stopNumber: '124', name: 'Batman Park / Spencer St', street: 'Spencer Street', section: 'CBD Free Tram Zone', zone: 'free', inFreeZone: true, isLightRail: false, minFromStart: 29, frankstonTransferId: 'southern-cross', sharedWith: ['route109', 'route35'], isScenicHighlight: true, scenicTagEn: 'Riverfront', scenicTagZh: '河岸公园', landmarks: ['Batman Park', 'SEA LIFE Melbourne Aquarium (Walk)'], descEn: 'Turns south over the Yarra River bridge alongside Route 109 with shimmering water views.', descZh: '与 Route 109 并线南行跨过 Yarra River 大桥，饱览两岸天际线。' },
@@ -3686,6 +4163,415 @@ function simulateLinearTramDepartures({
   };
 }
 
+/**
+ * Generate the full-day (00:00-23:59) timetable for a specific Frankston stopping pattern
+ * at a chosen station (typically the station selected on the left matrix).
+ * Guaranteed mathematically aligned with `predictFrankstonTrainPositions`, so clicking
+ * "Start From Here" places the train directly at the selected station in its pattern column.
+ */
+function generateFullDayPatternSchedule({
+  patternId,
+  stationId = 'cheltenham',
+  dayType = 'weekday',
+  preferredDirection = 'all',
+} = {}) {
+  const pattern = PATTERN_BY_ID.get(patternId) || FRANKSTON_PATTERNS[0];
+  const requestedStation = STATION_BY_ID.get(stationId) || STATION_BY_ID.get('cheltenham');
+  const stopSet = new Set(pattern.stoppedIds);
+  const stationSkipped = !stopSet.has(requestedStation.id);
+
+  // If the selected station is skipped by this express pattern, fall back to nearest major stop
+  const displayStation = stationSkipped
+    ? (stopSet.has('caulfield') ? STATION_BY_ID.get('caulfield') : STATION_BY_ID.get('flinders-street'))
+    : requestedStation;
+
+  const totalStations = FRANKSTON_STATIONS.length;
+  const fullDuration = Math.max(48, 72 - pattern.minutesSavedFullRun);
+  const dirs = preferredDirection === 'inbound' || preferredDirection === 'outbound'
+    ? [preferredDirection]
+    : pattern.direction === 'both'
+      ? ['inbound', 'outbound']
+      : [pattern.direction];
+
+  const isWeekendDay = dayType === 'weekend' || dayType === 'nightNetwork';
+  const runs = [];
+  const seen = new Set();
+
+  for (const direction of dirs) {
+    // Scan origin departures across 00:00..23:55 minute-by-minute using active regime slots
+    for (let minute = 0; minute < 1440; minute += 1) {
+      // Determine regime dayType at this minute of the selected day
+      const effectiveDayType = isWeekendDay
+        ? (minute < 5 * 60 ? 'nightNetwork' : 'weekend')
+        : 'weekday';
+
+      // Mon-Fri overnight pause 01:00-04:45
+      if (effectiveDayType === 'weekday' && minute >= 60 && minute < 4 * 60 + 45) continue;
+
+      const regime = getFrankstonServiceCycle(minute, effectiveDayType, direction);
+      const headway = regime.headway;
+      const dirOffset = direction === 'inbound' ? 0 : Math.floor(headway / 2);
+
+      if ((minute - dirOffset) % headway !== 0) continue;
+      const slot = Math.floor((minute - dirOffset) / headway);
+      const activePatternId = regime.cycle[((slot % regime.cycle.length) + regime.cycle.length) % regime.cycle.length];
+      if (activePatternId !== pattern.id) continue;
+
+      // Exact travel offset from origin to displayStation (inverse of predictFrankstonTrainPositions)
+      const progress = direction === 'inbound'
+        ? (totalStations - 1 - displayStation.index) / (totalStations - 1)
+        : displayStation.index / (totalStations - 1);
+      const stationDepMin = Math.round(minute + fullDuration * progress);
+      if (stationDepMin < 0 || stationDepMin >= 1440) continue;
+
+      const key = `${direction}-${stationDepMin}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      runs.push({
+        direction,
+        stationDepMin,
+        stationDepTime: formatMinutesToHHMM(stationDepMin),
+        originDepTime: formatMinutesToHHMM(minute),
+        etaTerminus: formatMinutesToHHMM(minute + fullDuration),
+        terminusName: direction === 'inbound' ? 'Flinders Street' : 'Frankston',
+        viaCityLoop: pattern.viaCityLoop,
+      });
+    }
+  }
+
+  runs.sort((a, b) => a.stationDepMin - b.stationDepMin || a.direction.localeCompare(b.direction));
+
+  return {
+    pattern,
+    requestedStation,
+    displayStation,
+    stationSkipped,
+    isWeekendDay,
+    runs,
+  };
+}
+
+/**
+ * Predict live Cranbourne / Pakenham Metro Tunnel alternate corridor trains & next departures
+ * from Caulfield -> Anzac -> Town Hall -> State Library.
+ */
+function simulateCaulfieldMetroTunnel({
+  clockMinutes = 13 * 60 + 30,
+  dayType = 'weekday',
+} = {}) {
+  const isNightNet = dayType === 'nightNetwork';
+  const isOvernightClosed = !isNightNet && clockMinutes >= 60 && clockMinutes < 4 * 60 + 50;
+
+  if (isOvernightClosed) {
+    return {
+      isOperating: false,
+      headway: 0,
+      statusEn: 'Overnight Metro Tunnel pause (Mon–Fri · First train ~04:55)',
+      statusZh: '工作日凌晨停运（首班约 04:55；周五/周六凌晨有通宵车）',
+      activeTrains: [],
+      nextDepartures: [],
+    };
+  }
+
+  let headway = 6;
+  let statusEn = 'Turn-Up-and-Go All Day · Combined every ~6 min via Metro Tunnel';
+  let statusZh = '全天高频直达 · Cranbourne + Pakenham 联发约每 6 分钟一班直通 Metro Tunnel';
+
+  if (isNightNet) {
+    headway = 30;
+    statusEn = 'Night Network Active · Combined every 30 min via Metro Tunnel';
+    statusZh = '周末通宵运营中 · 经 Metro Tunnel 约每 30 分钟一班';
+  } else if (
+    dayType === 'weekday' &&
+    ((clockMinutes >= 7 * 60 && clockMinutes <= 9 * 60 + 30) ||
+      (clockMinutes >= 16 * 60 && clockMinutes <= 19 * 60))
+  ) {
+    headway = 4;
+    statusEn = 'Peak High-Frequency · Combined every ~4 min via Metro Tunnel';
+    statusZh = '高峰超高频 · Cranbourne + Pakenham 联发约每 4 分钟一班';
+  } else if (clockMinutes >= 21 * 60 || clockMinutes < 6 * 60 + 30) {
+    headway = 12;
+    statusEn = 'Evening Service · Combined every ~12 min via Metro Tunnel';
+    statusZh = '晚间/清晨时段 · 约每 12 分钟一班直通 Metro Tunnel';
+  }
+
+  const mtStations = CAULFIELD_METRO_TUNNEL.stations;
+  const lines = CAULFIELD_METRO_TUNNEL.lines;
+  const fullMin = 14; // Caulfield -> State Library
+
+  // Active trains on Caulfield <-> State Library
+  const activeTrains = [];
+  for (const direction of ['inbound', 'outbound']) {
+    const offset = direction === 'inbound' ? 0 : Math.floor(headway / 2);
+    const startSlot = Math.floor((clockMinutes - fullMin - offset) / headway);
+    const endSlot = Math.floor((clockMinutes - offset) / headway);
+
+    for (let slot = startSlot; slot <= endSlot; slot += 1) {
+      const depMin = slot * headway + offset;
+      const elapsed = clockMinutes - depMin;
+      if (elapsed < 0 || elapsed >= fullMin) continue;
+
+      const line = lines[((slot % 2) + 2) % 2];
+      const targetMin = direction === 'inbound' ? elapsed : fullMin - elapsed;
+      let nearest = mtStations[0];
+      let bestDist = Infinity;
+      for (const st of mtStations) {
+        const dist = Math.abs(st.minFromCaulfield - targetMin);
+        if (dist < bestDist) {
+          bestDist = dist;
+          nearest = st;
+        }
+      }
+
+      activeTrains.push({
+        id: `mt-${direction}-${line.code}-${slot}`,
+        direction,
+        line,
+        stationId: nearest.id,
+        stationName: nearest.name,
+        etaCity: formatMinutesToHHMM(depMin + 11),
+      });
+    }
+  }
+
+  // Next 4 upcoming inbound departures from Caulfield -> Anzac -> Town Hall -> State Library
+  const firstSlot = Math.ceil(clockMinutes / headway);
+  const nextDepartures = [];
+  for (let i = 0; i < 4; i += 1) {
+    const slot = firstSlot + i;
+    const depMin = slot * headway;
+    const line = lines[((slot % 2) + 2) % 2];
+    nextDepartures.push({
+      line,
+      depTime: formatMinutesToHHMM(depMin),
+      waitMinutes: Math.max(0, depMin - clockMinutes),
+      arrAnzac: formatMinutesToHHMM(depMin + 8),
+      arrTownHall: formatMinutesToHHMM(depMin + 11),
+      arrStateLibrary: formatMinutesToHHMM(depMin + 14),
+    });
+  }
+
+  return {
+    isOperating: true,
+    headway,
+    statusEn,
+    statusZh,
+    activeTrains,
+    nextDepartures: nextDepartures.slice(0, 2),
+  };
+}
+
+/**
+ * Find the fastest real upcoming Frankston Line inbound train from `originId` to `Caulfield`
+ * departing at or after `clockMinutes`, then compute connecting Cranbourne / Pakenham
+ * Metro Tunnel departures after arriving at `Caulfield` (+2 min cross-platform transfer),
+ * plus accurate time saved vs. staying on Frankston direct to destination (or Melbourne Central
+ * when the destination is on the Metro Tunnel alternate line).
+ */
+function simulateCaulfieldTransferPlan({
+  originId = 'frankston',
+  destStationId = '',
+  altDestId = '',
+  direction = 'inbound',
+  clockMinutes = 13 * 60 + 30,
+  dayType = 'weekday',
+} = {}) {
+  const origin = STATION_BY_ID.get(originId);
+  const caulfield = STATION_BY_ID.get('caulfield');
+  if (!origin || !caulfield) return null;
+
+  // Transfer from Frankston inbound to Caulfield Metro Tunnel only applies when heading inbound
+  // from a station south of Caulfield (or starting at Caulfield).
+  if (direction !== 'inbound' || origin.index < caulfield.index) {
+    return {
+      applicable: false,
+      reasonEn: direction !== 'inbound'
+        ? 'Switch direction to Inbound (to City) to calculate Caulfield -> Metro Tunnel transfer connections.'
+        : `${origin.name} is already north of Caulfield — no Caulfield transfer needed.`,
+      reasonZh: direction !== 'inbound'
+        ? '请切换方向为「进城 (Inbound)」以推算自 Caulfield 换乘 Metro Tunnel 的真实接驳班次。'
+        : `${origin.name} 位于 Caulfield 以北，无需在 Caulfield 换乘 Metro Tunnel。`,
+      origin,
+      connectingDepartures: [],
+    };
+  }
+
+  // Overnight Mon-Fri pause check
+  const isNightNet = dayType === 'nightNetwork';
+  if (!isNightNet && clockMinutes >= 60 && clockMinutes < 4 * 60 + 45) {
+    return {
+      applicable: false,
+      reasonEn: 'Overnight service pause — no active Frankston / Metro Tunnel connections.',
+      reasonZh: '当前为工作日凌晨停运时段，暂无接驳班次。',
+      origin,
+      connectingDepartures: [],
+    };
+  }
+
+  const totalStations = FRANKSTON_STATIONS.length;
+  let bestFeeder = null;
+
+  if (origin.id === 'caulfield') {
+    bestFeeder = {
+      isDirectAtCaulfield: true,
+      depOriginMin: clockMinutes,
+      depOriginTime: formatMinutesToHHMM(clockMinutes),
+      arrCaulfieldMin: clockMinutes,
+      arrCaulfieldTime: formatMinutesToHHMM(clockMinutes),
+      pattern: null,
+      directArrFlindersMin: clockMinutes + estimateBaselineMinutes(caulfield, STATION_BY_ID.get('flinders-street')),
+      directArrCentralMin: clockMinutes + estimateBaselineMinutes(caulfield, STATION_BY_ID.get('melbourne-central')),
+    };
+  } else {
+    // Scan real Frankston inbound departures over the next 65 minutes across the active service cycle
+    const regime = getFrankstonServiceCycle(clockMinutes, dayType, 'inbound');
+    const headway = regime.headway;
+    // Check upcoming real train slots departing Frankston origin
+    const lookbackMin = 75;
+    const startSlot = Math.floor((clockMinutes - lookbackMin) / headway);
+    const endSlot = Math.floor((clockMinutes + 65) / headway);
+
+    for (let slot = startSlot; slot <= endSlot; slot += 1) {
+      const depFrankstonMin = slot * headway;
+      const patternId = regime.cycle[((slot % regime.cycle.length) + regime.cycle.length) % regime.cycle.length];
+      const pattern = PATTERN_BY_ID.get(patternId) || FRANKSTON_PATTERNS[FRANKSTON_PATTERNS.length - 1];
+      const stopSet = new Set(pattern.stoppedIds);
+      if (!stopSet.has(origin.id) || !stopSet.has('caulfield')) continue;
+
+      const fullDuration = Math.max(48, 72 - pattern.minutesSavedFullRun);
+      const originProgress = (totalStations - 1 - origin.index) / (totalStations - 1);
+      const caulfieldProgress = (totalStations - 1 - caulfield.index) / (totalStations - 1);
+
+      const depOriginMin = Math.round(depFrankstonMin + fullDuration * originProgress);
+      if (depOriginMin < clockMinutes) continue;
+
+      const arrCaulfieldMin = Math.round(depFrankstonMin + fullDuration * caulfieldProgress);
+
+      // Compute when this exact same Frankston train reaches Melbourne Central & Flinders Street
+      const flindersArrMin = Math.round(depFrankstonMin + fullDuration);
+      const melbCentral = STATION_BY_ID.get('melbourne-central');
+      const centralProgress = (totalStations - 1 - melbCentral.index) / (totalStations - 1);
+      const centralArrMin = pattern.viaCityLoop
+        ? Math.round(depFrankstonMin + fullDuration * centralProgress)
+        : flindersArrMin + 6; // Direct express to Flinders St + loop/walk to Central
+
+      if (!bestFeeder || arrCaulfieldMin < bestFeeder.arrCaulfieldMin) {
+        bestFeeder = {
+          isDirectAtCaulfield: false,
+          depOriginMin,
+          depOriginTime: formatMinutesToHHMM(depOriginMin),
+          arrCaulfieldMin,
+          arrCaulfieldTime: formatMinutesToHHMM(arrCaulfieldMin),
+          pattern,
+          directArrFlindersMin: flindersArrMin,
+          directArrCentralMin: centralArrMin,
+          depFrankstonMin,
+          fullDuration,
+        };
+      }
+    }
+  }
+
+  if (!bestFeeder) {
+    return {
+      applicable: false,
+      reasonEn: 'No upcoming Frankston train found within 65 minutes.',
+      reasonZh: '未来 65 分钟内未查到匹配接驳车次。',
+      origin,
+      connectingDepartures: [],
+    };
+  }
+
+  // Realistic 2-minute cross-platform transfer at Caulfield (0 min if already starting at Caulfield)
+  const transferBuffer = bestFeeder.isDirectAtCaulfield ? 0 : 2;
+  const readyAtCaulfieldMin = bestFeeder.arrCaulfieldMin + transferBuffer;
+  const mtAtArrival = simulateCaulfieldMetroTunnel({
+    clockMinutes: readyAtCaulfieldMin,
+    dayType,
+  });
+
+  // Determine comparison target & Metro Tunnel arrival station
+  const mtStations = CAULFIELD_METRO_TUNNEL.stations;
+  const altDestStation = altDestId ? mtStations.find((s) => s.id === altDestId) : null;
+  const frankDestStation = destStationId ? STATION_BY_ID.get(destStationId) : null;
+
+  let compareMode = 'none'; // 'alt-vs-central' | 'frankston-cbd' | 'none'
+  let compareLabelEn = '';
+  let compareLabelZh = '';
+  let targetMtOffsetMin = 11; // Default Town Hall (11m)
+  let directDestArrMin = null;
+
+  if (altDestStation && altDestStation.id !== 'mt-caulfield') {
+    // Destination is on Cranbourne/Pakenham alternate line -> compare vs Frankston direct to Melbourne Central
+    compareMode = 'alt-vs-central';
+    targetMtOffsetMin = altDestStation.minFromCaulfield;
+    directDestArrMin = bestFeeder.directArrCentralMin;
+    compareLabelEn = `vs Frankston direct to Melbourne Central (${formatMinutesToHHMM(directDestArrMin)})`;
+    compareLabelZh = `对比 Frankston 直达 Melbourne Central (${formatMinutesToHHMM(directDestArrMin)})`;
+  } else if (
+    !bestFeeder.isDirectAtCaulfield &&
+    frankDestStation &&
+    frankDestStation.isCityLoop
+  ) {
+    // Destination is a CBD Frankston station (Flinders St / Melbourne Central / etc.)
+    compareMode = 'frankston-cbd';
+    const useStateLibrary = ['melbourne-central', 'flagstaff', 'parliament'].includes(frankDestStation.id);
+    targetMtOffsetMin = useStateLibrary ? 14 : 11; // State Library (14m) or Town Hall (11m)
+    const destProgress = (totalStations - 1 - frankDestStation.index) / (totalStations - 1);
+    directDestArrMin = frankDestStation.id === 'flinders-street'
+      ? bestFeeder.directArrFlindersMin
+      : bestFeeder.pattern.viaCityLoop
+        ? Math.round(bestFeeder.depFrankstonMin + bestFeeder.fullDuration * destProgress)
+        : bestFeeder.directArrFlindersMin + 6;
+    compareLabelEn = `vs Frankston direct to ${frankDestStation.name} (${formatMinutesToHHMM(directDestArrMin)})`;
+    compareLabelZh = `对比 Frankston 直达 ${frankDestStation.name} (${formatMinutesToHHMM(directDestArrMin)})`;
+  }
+
+  // Generate 3 connecting Metro Tunnel trains departing Caulfield >= readyAtCaulfieldMin
+  const headway = mtAtArrival.headway || 6;
+  const lines = CAULFIELD_METRO_TUNNEL.lines;
+  const firstSlot = Math.ceil(readyAtCaulfieldMin / headway);
+  const connectingDepartures = [];
+
+  if (mtAtArrival.isOperating) {
+    for (let i = 0; i < 3; i += 1) {
+      const slot = firstSlot + i;
+      const depMin = slot * headway;
+      const line = lines[((slot % 2) + 2) % 2];
+      const waitAtCaulfield = depMin - bestFeeder.arrCaulfieldMin;
+      const arrTargetMin = depMin + targetMtOffsetMin;
+      const savedMin = directDestArrMin !== null ? directDestArrMin - arrTargetMin : null;
+
+      connectingDepartures.push({
+        line,
+        depMin,
+        depTime: formatMinutesToHHMM(depMin),
+        waitAtCaulfield,
+        arrAnzac: formatMinutesToHHMM(depMin + 8),
+        arrTownHall: formatMinutesToHHMM(depMin + 11),
+        arrStateLibrary: formatMinutesToHHMM(depMin + 14),
+        arrTargetTime: formatMinutesToHHMM(arrTargetMin),
+        savedMin,
+      });
+    }
+  }
+
+  return {
+    applicable: true,
+    origin,
+    feeder: bestFeeder,
+    transferBuffer,
+    readyAtCaulfieldTime: formatMinutesToHHMM(readyAtCaulfieldMin),
+    compareMode,
+    compareLabelEn,
+    compareLabelZh,
+    altDestStation,
+    frankDestStation,
+    connectingDepartures,
+  };
+}
+
 /* === src/views/frankstonView.js === */
 function zoneBadgeHtml(zone) {
   if (zone === '1') return '<span class="zone-badge zone-1">Zone 1</span>';
@@ -3701,29 +4587,229 @@ function patternSummary(p, lang) {
   return lang === 'en' ? p.expressSummaryEn : `${p.expressSummaryZh} (${p.expressSummaryEn})`;
 }
 
+function renderCaulfieldAltPanel(mtSim, transferPlan, frankston, lang, clock) {
+  const mt = CAULFIELD_METRO_TUNNEL;
+  const activeByStation = new Map();
+  for (const tr of mtSim.activeTrains) {
+    if (!activeByStation.has(tr.stationId)) activeByStation.set(tr.stationId, []);
+    activeByStation.get(tr.stationId).push(tr);
+  }
+
+  return `
+    <div class="card alt-corridor-panel" id="caulfield-alt-panel">
+      <div class="card-title" style="margin-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+          <span class="pattern-code-pill" style="background:#0072CE;">CRB / PKM</span>
+          <span>${L(lang, 'Caulfield 备选快线 · Cranbourne / Pakenham', 'Caulfield Alt · Cranbourne / Pakenham')}</span>
+        </div>
+        <span class="zone-badge zone-metro-tunnel">Metro Tunnel</span>
+      </div>
+
+      <div class="alt-status-strip">
+        <span>${lang === 'en' ? mtSim.statusEn : mtSim.statusZh}</span>
+        <strong>${clock.weekdayEn} ${clock.formattedTime}</strong>
+      </div>
+
+      <!-- Compact Next 2 Immediate Departures from Caulfield (Strictly 2 slots!) -->
+      ${mtSim.nextDepartures.length > 0 ? `
+        <div style="margin-top:8px;">
+          <div style="font-size:0.74rem;font-weight:750;color:var(--ink-soft);margin-bottom:5px;">
+            ${L(lang, 'Caulfield 即刻下一班（2 班）· Immediate Next from Caulfield:', 'Immediate Next from Caulfield (2 runs):')}
+          </div>
+          <div class="alt-dep-grid">
+            ${mtSim.nextDepartures.slice(0, 2).map((d) => `
+              <div class="alt-dep-chip">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                  <span class="pattern-code-pill" style="background:${d.line.color};font-size:0.65rem;">${d.line.code}</span>
+                  <strong style="font-variant-numeric:tabular-nums;font-size:0.85rem;">${d.depTime}</strong>
+                  <span style="font-size:0.72rem;color:var(--frankston-dark);font-weight:750;">${d.waitMinutes === 0 ? 'NOW' : `${d.waitMinutes}m`}</span>
+                </div>
+                <div style="font-size:0.7rem;color:var(--ink-soft);margin-top:2px;">
+                  Town Hall ${d.arrTownHall} · State Library ${d.arrStateLibrary}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
+
+      <!-- Dynamic Vertical Spacer to align Caulfield row horizontally with Left Matrix Caulfield row -->
+      <div id="mt-caulfield-spacer" class="mt-align-spacer"></div>
+
+      <!-- Clickable Metro Tunnel Corridor Table (State Library -> Town Hall -> Anzac -> Caulfield) -->
+      <div class="matrix-scroll" id="mt-corridor-table-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th class="station-col" style="min-width:165px;">${L(lang, '点击站点设为终点 · Click to Set Dest', 'Click Station to Set Dest')}</th>
+              <th style="width:66px;">
+                <span class="pattern-code-pill" style="background:#0072CE;">CRB</span>
+                <div class="pattern-th-name">Cranbourne</div>
+              </th>
+              <th style="width:66px;">
+                <span class="pattern-code-pill" style="background:#0284C7;">PKM</span>
+                <div class="pattern-th-name">Pakenham</div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            ${mt.stations.slice().reverse().map((st) => {
+              const trainsHere = activeByStation.get(st.id) || [];
+              const crbTrains = trainsHere.filter((tr) => tr.line.id === 'cranbourne');
+              const pkmTrains = trainsHere.filter((tr) => tr.line.id === 'pakenham');
+              const isSelectedAlt = frankston.altDestId === st.id;
+              const isCaulfieldRow = st.id === 'mt-caulfield';
+              return `
+                <tr class="matrix-row mt-row-clickable ${isSelectedAlt ? 'is-endpoint is-selected-station' : ''} ${isCaulfieldRow ? 'caulfield-align-row' : ''}" data-mt-station="${st.id}">
+                  <td class="station-cell" style="flex-direction:column;align-items:flex-start;gap:2px;">
+                    <div style="display:flex;align-items:center;gap:6px;width:100%;justify-content:space-between;">
+                      <strong class="station-name major-hub">${st.name}</strong>
+                      <span style="font-size:0.71rem;color:var(--ink-soft);">+${st.minFromCaulfield}m</span>
+                    </div>
+                    ${st.tramConnections.length > 0 ? `
+                      <div style="display:flex;gap:3px;flex-wrap:wrap;">
+                        ${st.tramConnections.slice(0, 2).map((tc) => `<span class="r35-mini-tag">${tc}</span>`).join('')}
+                      </div>
+                    ` : ''}
+                  </td>
+                  ${[
+                    { color: '#0072CE', list: crbTrains },
+                    { color: '#0284C7', list: pkmTrains },
+                  ].map((col) => `
+                    <td class="rail-cell">
+                      <span class="rail-track" style="background:${col.color};"></span>
+                      ${col.list.length > 0
+                        ? `<div class="live-train-stack">
+                            ${col.list.map((tr) => `<span class="live-train-pill ${tr.direction}" style="--train-color:${col.color};" title="${tr.line.name} ${tr.direction} at ${st.name}">${tr.direction === 'inbound' ? '&#9650;' : '&#9660;'}</span>`).join('')}
+                          </div>`
+                        : `<span class="rail-stop-dot hub" style="color:${col.color};"></span>`}
+                    </td>
+                  `).join('')}
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Real-Trip Transfer Recommendation (Aligned neatly below Caulfield alongside southern Frankston stops!) -->
+      <div class="transfer-rec-box" id="caulfield-transfer-rec">
+        <div style="font-size:0.82rem;font-weight:800;color:var(--ink);margin-bottom:6px;">
+          ${L(lang, '基于真实车次的 Caulfield 接驳推荐 · Real-Train Caulfield Connection', 'Real-Train Caulfield Transfer Recommendation')}
+        </div>
+
+        ${!transferPlan || !transferPlan.applicable ? `
+          <div style="font-size:0.8rem;color:var(--ink-muted);">
+            ${transferPlan ? (lang === 'en' ? transferPlan.reasonEn : transferPlan.reasonZh) : ''}
+          </div>
+        ` : `
+          <div class="feeder-summary">
+            ${transferPlan.feeder.isDirectAtCaulfield
+              ? L(
+                  lang,
+                  `当前从 <strong>Caulfield</strong> 直接出发（${transferPlan.feeder.depOriginTime}）。`,
+                  `Departing directly from <strong>Caulfield</strong> at ${transferPlan.feeder.depOriginTime}.`
+                )
+              : L(
+                  lang,
+                  `自 <strong>${transferPlan.origin.name}</strong> 乘最快实发列车（<strong>${transferPlan.feeder.pattern.code}</strong> · <code>${transferPlan.feeder.depOriginTime}</code> 发车）→ 预计 <strong><code>${transferPlan.feeder.arrCaulfieldTime}</code></strong> 抵达 <strong>Caulfield</strong>（+${transferPlan.transferBuffer}m 换乘，<code>${transferPlan.readyAtCaulfieldTime}</code> 可登车）：`,
+                  `Fastest real train from <strong>${transferPlan.origin.name}</strong> (<strong>${transferPlan.feeder.pattern.code}</strong> dep <code>${transferPlan.feeder.depOriginTime}</code>) arrives <strong>Caulfield</strong> at <strong><code>${transferPlan.feeder.arrCaulfieldTime}</code></strong> (+${transferPlan.transferBuffer}m transfer, ready <code>${transferPlan.readyAtCaulfieldTime}</code>):`
+                )}
+          </div>
+
+          ${transferPlan.compareMode !== 'none' ? `
+            <div style="font-size:0.75rem;color:#0369a1;margin:4px 0 8px;font-weight:650;">
+              ${lang === 'en' ? transferPlan.compareLabelEn : transferPlan.compareLabelZh}
+            </div>
+          ` : ''}
+
+          <div class="connecting-runs-list">
+            ${transferPlan.connectingDepartures.map((c, idx) => {
+              const savedBadge = c.savedMin !== null
+                ? (c.savedMin > 0
+                  ? `<span class="saved-time-badge faster">${L(lang, `省 ${c.savedMin} min`, `Saves ${c.savedMin} min`)}</span>`
+                  : c.savedMin === 0
+                    ? `<span class="saved-time-badge same">${L(lang, '耗时相同', 'Same time')}</span>`
+                    : `<span class="saved-time-badge slower">${L(lang, `慢 ${Math.abs(c.savedMin)} min`, `${Math.abs(c.savedMin)} min slower`)}</span>`)
+                : '';
+
+              return `
+                <div class="connecting-run-card ${idx === 0 ? 'best-connect' : ''}">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <span class="pattern-code-pill" style="background:${c.line.color};font-size:0.66rem;">${c.line.code}</span>
+                      <strong style="font-variant-numeric:tabular-nums;font-size:0.88rem;">${c.depTime}</strong>
+                      <span style="font-size:0.74rem;color:var(--ink-soft);">
+                        (${L(lang, `换乘等 ${c.waitAtCaulfield}m`, `${c.waitAtCaulfield}m transfer`)})
+                      </span>
+                    </div>
+                    ${savedBadge}
+                  </div>
+                  <div style="font-size:0.73rem;color:var(--ink-muted);margin-top:3px;font-variant-numeric:tabular-nums;">
+                    Anzac ${c.arrAnzac} · Town Hall ${c.arrTownHall} · State Library ${c.arrStateLibrary}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+
+        <div style="font-size:0.73rem;color:var(--ink-soft);margin-top:8px;">
+          <strong>${L(lang, '跳过 Frankston 内段 6 站：', 'Skips 6 Frankston inner stops:')}</strong>
+          ${mt.skippedFrankstonStops.map((name) => `<span class="skipped-chip">${name}</span>`).join(' ')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function renderFrankstonView(container, state, callbacks) {
-  const { lang, frankston, clock } = state;
+  const { lang, frankston, clock, originPresets } = state;
   const fText = I18N.frankston;
+
+  const isAltDestSelected = Boolean(frankston.altDestId);
+  const activeFrankDestId = isAltDestSelected ? '' : frankston.destId;
 
   const query = queryFrankstonPatterns({
     originId: frankston.originId,
-    destId: frankston.destId,
+    destId: activeFrankDestId,
     direction: frankston.direction,
     expressOnly: frankston.expressOnly,
   });
 
-  // Predict all active trains at current custom date & time
   const allLiveTrains = predictFrankstonTrainPositions({
     clockMinutes: clock.clockMinutes,
     dayType: clock.dayType,
   });
 
-  const visibleTrains = allLiveTrains.filter((tr) => {
-    if (frankston.direction !== 'all' && tr.direction !== frankston.direction) return false;
-    return true;
-  });
+  const visibleTrains = allLiveTrains.filter((tr) => tr.direction === frankston.direction);
+  const hasActiveExpress = allLiveTrains.some((tr) => tr.pattern.isExpress);
 
-  // Map trains by `${stationId}::${patternId}` so each express train lands in its own express column!
+  const effectiveShowExpressCols =
+    frankston.showExpressColsOverride !== null
+      ? frankston.showExpressColsOverride
+      : hasActiveExpress;
+
+  const effectiveShowCaulfieldAlt =
+    frankston.showCaulfieldAltOverride !== null
+      ? frankston.showCaulfieldAltOverride
+      : !hasActiveExpress;
+
+  const mtSim = effectiveShowCaulfieldAlt
+    ? simulateCaulfieldMetroTunnel({ clockMinutes: clock.clockMinutes, dayType: clock.dayType })
+    : null;
+
+  const transferPlan = effectiveShowCaulfieldAlt
+    ? simulateCaulfieldTransferPlan({
+        originId: frankston.originId,
+        destStationId: activeFrankDestId,
+        altDestId: frankston.altDestId,
+        direction: frankston.direction,
+        clockMinutes: clock.clockMinutes,
+        dayType: clock.dayType,
+      })
+    : null;
+
   const trainsByCell = new Map();
   for (const tr of visibleTrains) {
     const key = `${tr.currentStationId}::${tr.patternId}`;
@@ -3733,12 +4819,12 @@ function renderFrankstonView(container, state, callbacks) {
 
   const expressTrainCount = visibleTrains.filter((tr) => tr.pattern.isExpress).length;
   const localTrainCount = visibleTrains.length - expressTrainCount;
+  const effectiveShowLocal = !effectiveShowExpressCols ? true : frankston.showAllStopsRef;
 
   const matrixPatterns = FRANKSTON_PATTERNS.filter((p) => {
-    if (!p.isExpress) return frankston.showAllStopsRef;
-    if (frankston.direction !== 'all' && p.direction !== 'both' && p.direction !== frankston.direction) {
-      return false;
-    }
+    if (!p.isExpress) return effectiveShowLocal;
+    if (!effectiveShowExpressCols) return false;
+    if (p.direction !== 'both' && p.direction !== frankston.direction) return false;
     return true;
   });
 
@@ -3755,45 +4841,297 @@ function renderFrankstonView(container, state, callbacks) {
     return `<option value="${st.id}">${st.name} ${tag}</option>`;
   }).join('');
 
-  const inspectedStation = frankston.selectedStationId
-    ? STATION_BY_ID.get(frankston.selectedStationId)
+  const altDestObj = isAltDestSelected
+    ? CAULFIELD_METRO_TUNNEL.stations.find((s) => s.id === frankston.altDestId)
     : null;
+  const inspectedFrankStation = STATION_BY_ID.get(frankston.selectedStationId || frankston.destId || 'cheltenham');
+  const originStationObj = STATION_BY_ID.get(frankston.originId);
+
+  const isCurrentOriginSaved = originPresets.includes(frankston.originId);
+
+  const inspectorHtml = altDestObj ? `
+    <div class="station-inspector ${effectiveShowCaulfieldAlt ? 'inspector-top-banner smooth-enter' : ''}" id="frankston-station-inspector">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="inspector-kicker">${L(lang, '当前所选备选快线终点 · Selected Alt Destination', 'Selected Metro Tunnel Destination')}</span>
+          <strong style="font-size:1rem;">${altDestObj.name}</strong>
+          <span class="zone-badge zone-metro-tunnel">Cranbourne / Pakenham</span>
+          <span class="zone-badge zone-1">Zone 1</span>
+        </div>
+        <span style="font-size:0.76rem;color:var(--ink-soft);">+${altDestObj.minFromCaulfield} min from Caulfield</span>
+      </div>
+      <p style="margin:5px 0 0;font-size:0.82rem;color:var(--ink-muted);">
+        ${lang === 'en' ? altDestObj.noteEn : `${altDestObj.noteZh} · ${altDestObj.noteEn}`}
+      </p>
+    </div>
+  ` : inspectedFrankStation ? `
+    <div class="station-inspector ${effectiveShowCaulfieldAlt ? 'inspector-top-banner smooth-enter' : ''}" id="frankston-station-inspector">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="inspector-kicker">${L(lang, '当前选中车站（终点） · Selected Destination', 'Selected Station / Destination')}</span>
+          <strong style="font-size:1rem;">${inspectedFrankStation.name}</strong>
+          ${zoneBadgeHtml(inspectedFrankStation.zone)}
+        </div>
+        <span style="font-size:0.76rem;color:var(--ink-soft);">${inspectedFrankStation.kmFromFlinders} km from Flinders Street</span>
+      </div>
+      <p style="margin:5px 0 0;font-size:0.82rem;color:var(--ink-muted);">
+        ${lang === 'en' ? inspectedFrankStation.notesEn : `${inspectedFrankStation.notesZh} · ${inspectedFrankStation.notesEn}`}
+      </p>
+    </div>
+  ` : '';
+
+  const fareBannerHtml = query.hasPair && query.mykiZone ? `
+    <div class="fare-banner">
+      <div>
+        <div style="font-size:0.78rem;color:var(--ink-soft);font-weight:700;">
+          ${query.origin.name} &#8594; ${query.dest.name} (${frankston.direction === 'inbound' ? L(lang, 'Inbound · 进城', 'Inbound to City') : L(lang, 'Outbound · 出城', 'Outbound to Frankston')})
+        </div>
+        <div style="font-weight:750;font-size:0.94rem;margin-top:2px;">
+          Myki: ${lang === 'en' ? query.mykiZone.labelEn : `${query.mykiZone.labelZh} (${query.mykiZone.labelEn})`}
+        </div>
+        <div style="font-size:0.79rem;color:var(--ink-muted);margin-top:2px;">
+          ${lang === 'en' ? query.mykiZone.detailEn : query.mykiZone.detailZh}
+        </div>
+      </div>
+      <button type="button" class="btn-outline" id="f-jump-dep" style="white-space:nowrap;">
+        ${L(lang, '查看发车 · Departures', 'View Departures')}
+      </button>
+    </div>
+  ` : '';
+
+  const scheduleRefStationName = inspectedFrankStation ? inspectedFrankStation.name : 'Caulfield';
+
+  const matchingServicesHtml = `
+    <div class="card">
+      <div class="card-title">
+        <span>${t(fText.matchingPatterns, lang)}</span>
+        <span style="font-size:0.8rem;color:var(--ink-soft);">${query.results.length} ${L(lang, '种别 / patterns', 'patterns')}</span>
+      </div>
+
+      ${query.results.length === 0 ? `
+        <div class="warn-box">
+          ${t(fText.noExpressTip, lang)}
+          <div style="margin-top:8px;">
+            <button type="button" class="btn-outline" id="f-enable-local-fallback">
+              ${L(lang, '包含 Stopping All Stations 普通车 · Include Local', 'Include Stopping All Stations (Local)')}
+            </button>
+          </div>
+        </div>
+      ` : `
+        <div class="${effectiveShowCaulfieldAlt ? 'pattern-cards-grid' : 'analysis-stack'}">
+          ${query.results.map((item) => {
+            const p = item.pattern;
+            const activeCount = visibleTrains.filter((tr) => tr.patternId === p.id).length;
+            return `
+              <article class="pattern-card" style="border-left-color:${p.color};">
+                <div class="pattern-card-head">
+                  <div>
+                    <h3 class="pattern-card-title">${patternTitle(p, lang)}</h3>
+                    <div class="pattern-card-sub">${lang === 'en' ? p.operatingWindowEn : p.operatingWindowZh}</div>
+                  </div>
+                  <span class="pattern-code-pill" style="background:${p.color};">${p.code}</span>
+                </div>
+                <div style="font-size:0.82rem;color:var(--ink-muted);">
+                  ${patternSummary(p, lang)}
+                </div>
+                <div class="metrics-row">
+                  <span class="metric-pill highlight">
+                    ${item.skippedCount > 0
+                      ? L(lang, `跨 ${item.skippedCount} 站 · Skips ${item.skippedCount}`, `Skips ${item.skippedCount} stops`)
+                      : L(lang, '不跨站 · All Stops', 'All Stops')}
+                  </span>
+                  <span class="metric-pill">~${item.estimatedMinutes} min</span>
+                  ${item.minutesSaved > 0 ? `
+                    <span class="metric-pill" style="color:var(--express-red);border-color:#fecaca;background:#fef2f2;">
+                      ${L(lang, `省时 ~${item.minutesSaved} min`, `Saves ~${item.minutesSaved} min`)}
+                    </span>
+                  ` : ''}
+                  <span class="metric-pill">
+                    ${activeCount > 0
+                      ? L(lang, `此刻在途 ${activeCount} 列`, `${activeCount} running now`)
+                      : L(lang, '此时段未开行', 'Not running now')}
+                  </span>
+                </div>
+                ${item.skippedStations.length > 0 ? `
+                  <div style="font-size:0.75rem;font-weight:650;color:var(--ink-soft);margin-top:5px;">
+                    ${t(fText.skippedStations, lang)} (${item.skippedStations.length}):
+                  </div>
+                  <div class="skipped-list">
+                    ${item.skippedStations.map((s) => `<span class="skipped-chip">${s.name}</span>`).join('')}
+                  </div>
+                ` : ''}
+                <div class="pattern-card-actions">
+                  <button type="button" class="btn-outline btn-sm" data-open-schedule="${p.id}">
+                    &#128337; ${L(lang, `查看当天所有 ${p.code} 班次 (${scheduleRefStationName})`, `View All ${p.code} Runs Today (${scheduleRefStationName})`)}
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `}
+    </div>
+  `;
+
+  const matrixCardHtml = `
+    <div class="card">
+      <div class="card-title" style="margin-bottom:8px;">
+        <span>${t(fText.matrixTitle, lang)}</span>
+        <span class="live-pos-summary">
+          ${visibleTrains.length > 0
+            ? L(
+                lang,
+                `${clock.weekdayEn} ${clock.formattedTime}：${visibleTrains.length} 列车（快 ${expressTrainCount} · 普 ${localTrainCount}）`,
+                `${clock.weekdayEn} ${clock.formattedTime}: ${visibleTrains.length} trains (${expressTrainCount} Express · ${localTrainCount} Local)`
+              )
+            : L(
+                lang,
+                `${clock.weekdayEn} ${clock.formattedTime}：停运时段`,
+                `${clock.weekdayEn} ${clock.formattedTime}: Overnight pause`
+              )}
+        </span>
+      </div>
+
+      ${!hasActiveExpress && !effectiveShowExpressCols ? `
+        <div class="auto-hide-notice">
+          <span>${L(
+            lang,
+            '当前时间无 Frankston 快车，已自动隐藏快车列并展开 Caulfield 备选快线。',
+            'No Frankston Express now — express columns auto-hidden & Caulfield Alt shown.'
+          )}</span>
+          <button type="button" class="btn-outline btn-sm" id="f-quick-show-express">
+            ${L(lang, '显示快车停站', 'Show Express')}
+          </button>
+        </div>
+      ` : ''}
+
+      <div class="matrix-legend">
+        <span>${t(fText.legendHub, lang)}</span>
+        <span>${t(fText.legendStop, lang)}</span>
+        <span>${t(fText.legendPass, lang)}</span>
+        <span class="train-legend-badge up">${t(fText.legendTrainUp, lang)}</span>
+        <span class="train-legend-badge down">${t(fText.legendTrainDown, lang)}</span>
+      </div>
+
+      <div class="matrix-scroll">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th class="station-col">${L(lang, '点选终点站 · Click to Set Dest', 'Station (Click for Dest)')}</th>
+              ${matrixPatterns.map((p) => {
+                const colCount = visibleTrains.filter((tr) => tr.patternId === p.id).length;
+                return `
+                  <th>
+                    <button type="button" class="pattern-th-btn ${frankston.selectedPatternId === p.id ? 'selected' : ''}" data-pattern-col="${p.id}">
+                      <span class="pattern-code-pill" style="background:${p.color};">${p.code}</span>
+                      <span class="pattern-th-name">${lang === 'en' ? p.nameEn : p.nameZh.split('（')[0]}</span>
+                      <span class="col-train-count ${colCount > 0 ? 'has-trains' : ''}">
+                        ${colCount > 0 ? `${colCount} ${L(lang, '列', 'run')}` : '0'}
+                      </span>
+                    </button>
+                  </th>
+                `;
+              }).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${visibleStations.map((st) => {
+              const idx = STATION_BY_ID.get(st.id).index;
+              const isOrigin = st.id === frankston.originId;
+              const isDest = !isAltDestSelected && st.id === frankston.destId;
+              const inSpan = query.hasPair && idx > lowIdx && idx < highIdx;
+              const isSelected = !isAltDestSelected && st.id === (inspectedFrankStation?.id || '');
+              return `
+                <tr class="matrix-row ${inSpan ? 'in-trip-span' : ''} ${isOrigin || isDest ? 'is-endpoint' : ''} ${isSelected ? 'is-selected-station' : ''}" data-station-row="${st.id}">
+                  <td class="station-cell">
+                    <div class="station-name-wrap">
+                      <span class="station-name ${st.isMajorHub ? 'major-hub' : ''}">${st.name}</span>
+                      ${isOrigin ? `<span class="ep-tag ep-origin">${L(lang, '起', 'ORG')}</span>` : ''}
+                      ${isDest ? `<span class="ep-tag ep-dest">${L(lang, '终', 'DST')}</span>` : ''}
+                      ${st.isCityLoop ? '<span class="loop-tag">Loop</span>' : ''}
+                      ${st.id === 'caulfield' ? '<span class="zone-badge zone-metro-tunnel" style="font-size:0.62rem;padding:1px 5px;">CRB/PKM</span>' : ''}
+                    </div>
+                    ${zoneBadgeHtml(st.zone)}
+                  </td>
+                  ${matrixPatterns.map((p) => {
+                    const stops = p.stoppedIds.includes(st.id);
+                    const colHi = frankston.selectedPatternId === p.id;
+                    const cellTrains = trainsByCell.get(`${st.id}::${p.id}`) || [];
+                    return `
+                      <td class="rail-cell ${colHi ? 'col-highlighted' : ''} ${cellTrains.length > 0 ? 'has-live-train' : ''}">
+                        <span class="rail-track ${stops ? '' : 'pass-through'}" style="background:${p.color};"></span>
+                        ${cellTrains.length > 0
+                          ? `<div class="live-train-stack">
+                              ${cellTrains.map((tr) => {
+                                const arrow = tr.direction === 'inbound' ? '&#9650;' : '&#9660;';
+                                const statusTxt = tr.stopsHere
+                                  ? L(lang, '停靠/进站', 'Stopping')
+                                  : L(lang, '跨站通过', 'Passing Express');
+                                const tooltip = `${tr.pattern.code} ${tr.direction === 'inbound' ? 'Inbound -> Flinders Street' : 'Outbound -> Frankston'} | ${statusTxt}: ${st.name} | Next stop: ${tr.nextStopName} | ETA ${tr.terminusName}: ${tr.etaTerminus}`;
+                                return `<span class="live-train-pill ${tr.direction} ${tr.stopsHere ? '' : 'passing'}" style="--train-color:${p.color};" title="${tooltip}">${arrow}${tr.stopsHere ? '' : '&#9889;'}</span>`;
+                              }).join('')}
+                            </div>`
+                          : (stops
+                            ? `<span class="rail-stop-dot ${st.isMajorHub ? 'hub' : ''}" style="color:${p.color};" title="${st.name}: Stops (${p.nameEn})"></span>`
+                            : `<span class="rail-pass-arrow" title="${st.name}: Express Pass-through">|</span>`)}
+                      </td>
+                    `;
+                  }).join('')}
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
 
   container.innerHTML = `
-    <div class="section-header">
-      <h2>${t(fText.heading, lang)}</h2>
-      <p>${t(fText.sub, lang)}</p>
-    </div>
-
-    <div class="card">
-      <div class="filter-bar">
-        <div class="field-group">
+    <div class="card compact-toolbar">
+      <div class="origin-dir-row">
+        <div class="field-group origin-select-wrap">
           <label for="f-origin">${t(fText.origin, lang)}</label>
-          <select id="f-origin">
-            <option value="">${t(fText.anyStation, lang)}</option>
-            ${stationOptions}
-          </select>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <select id="f-origin">${stationOptions}</select>
+            <button type="button" id="f-save-preset" class="btn-outline btn-sm" title="${L(lang, '保存当前起点到常用预设（存 Cookie）', 'Save origin to Cookie presets')}" ${isCurrentOriginSaved ? 'disabled' : ''}>
+              ${isCurrentOriginSaved ? L(lang, '已存预设', 'Saved') : L(lang, '+ 存为预设', '+ Save Preset')}
+            </button>
+          </div>
         </div>
 
-        <button type="button" id="f-swap" class="swap-btn" title="${L(lang, '互换起终点 · Swap', 'Swap Origin & Destination')}">&#8644;</button>
-
         <div class="field-group">
-          <label for="f-dest">${t(fText.destination, lang)}</label>
-          <select id="f-dest">
-            <option value="">${t(fText.anyStation, lang)}</option>
-            ${stationOptions}
-          </select>
+          <label>${t(fText.directionLabel, lang)}</label>
+          <div class="chip-group">
+            <button type="button" class="chip ${frankston.direction === 'inbound' ? 'active' : ''}" data-f-dir="inbound">&#9650; ${t(fText.dirInbound, lang)}</button>
+            <button type="button" class="chip ${frankston.direction === 'outbound' ? 'active' : ''}" data-f-dir="outbound">&#9660; ${t(fText.dirOutbound, lang)}</button>
+          </div>
+        </div>
+
+        <div class="dest-click-pill">
+          <span style="font-size:0.72rem;color:var(--ink-soft);font-weight:700;">${L(lang, '当前终点（点击下方图点选）', 'Destination (Click Diagram Below)')}</span>
+          <strong style="font-size:0.86rem;color:var(--ink);">
+            ${originStationObj ? originStationObj.name : ''} &#8594; ${altDestObj ? `${altDestObj.name} (Metro Tunnel)` : (inspectedFrankStation ? inspectedFrankStation.name : 'Flinders Street')}
+          </strong>
         </div>
       </div>
 
-      <div class="chip-row">
-        <div class="chip-group">
-          <span class="chip-label">${t(fText.directionLabel, lang)}:</span>
-          <button type="button" class="chip ${frankston.direction === 'all' ? 'active' : ''}" data-f-dir="all">${t(fText.dirAll, lang)}</button>
-          <button type="button" class="chip ${frankston.direction === 'inbound' ? 'active' : ''}" data-f-dir="inbound">${t(fText.dirInbound, lang)}</button>
-          <button type="button" class="chip ${frankston.direction === 'outbound' ? 'active' : ''}" data-f-dir="outbound">${t(fText.dirOutbound, lang)}</button>
-        </div>
+      <!-- Cookie-Backed Origin Preset Chips -->
+      <div class="origin-presets-bar">
+        <span class="chip-label">${L(lang, '常用起点 (Cookie)：', 'Saved Origins (Cookie):')}</span>
+        ${originPresets.map((pid) => {
+          const st = STATION_BY_ID.get(pid);
+          if (!st) return '';
+          const active = frankston.originId === pid;
+          return `
+            <span class="preset-origin-chip ${active ? 'active' : ''}">
+              <button type="button" class="preset-origin-pick" data-pick-origin="${pid}">${st.name}</button>
+              ${originPresets.length > 1 ? `<button type="button" class="preset-origin-del" data-del-origin="${pid}" aria-label="Remove ${st.name}">&times;</button>` : ''}
+            </span>
+          `;
+        }).join('')}
+      </div>
 
+      <div class="chip-row" style="margin-top:6px;padding-top:7px;">
         <div class="chip-group">
           <span class="chip-label">${t(fText.zoneFilter, lang)}:</span>
           <button type="button" class="chip ${frankston.zoneFilter === 'all' ? 'active' : ''}" data-f-zone="all">All</button>
@@ -3804,231 +5142,76 @@ function renderFrankstonView(container, state, callbacks) {
 
         <div class="chip-group">
           <label class="toggle-check">
+            <input type="checkbox" id="f-show-express-cols" ${effectiveShowExpressCols ? 'checked' : ''} />
+            <span>${L(lang, '显示快车停站', 'Show Express Cols')}</span>
+          </label>
+          <label class="toggle-check">
+            <input type="checkbox" id="f-show-local" ${effectiveShowLocal ? 'checked' : ''} ${!effectiveShowExpressCols ? 'disabled' : ''} />
+            <span>${t(fText.showAllStopsRef, lang)}</span>
+          </label>
+          <label class="toggle-check">
             <input type="checkbox" id="f-express-only" ${frankston.expressOnly ? 'checked' : ''} />
             <span>${t(fText.expressOnly, lang)}</span>
           </label>
-          <label class="toggle-check">
-            <input type="checkbox" id="f-show-local" ${frankston.showAllStopsRef ? 'checked' : ''} />
-            <span>${t(fText.showAllStopsRef, lang)}</span>
+          <label class="toggle-check toggle-alt-highlight">
+            <input type="checkbox" id="f-show-caulfield-alt" ${effectiveShowCaulfieldAlt ? 'checked' : ''} />
+            <span>${L(lang, '显示 Caulfield 备选快线 (CRB/PKM)', 'Show Caulfield Alt (CRB/PKM)')}</span>
           </label>
         </div>
       </div>
     </div>
 
-    <div class="frankston-layout">
-      <!-- Left: Japanese Railway Stopping Pattern Matrix + Live Predicted Train Positions -->
-      <div class="card">
-        <div class="card-title">
-          <span>${t(fText.matrixTitle, lang)}</span>
-          <span class="live-pos-summary">
-            ${visibleTrains.length > 0
-              ? L(
-                  lang,
-                  `${clock.weekdayEn} ${clock.formattedTime} 在途预测：${visibleTrains.length} 列车（快车 ${expressTrainCount} · 普通 ${localTrainCount}）`,
-                  `${clock.weekdayEn} ${clock.formattedTime} Active Predicted: ${visibleTrains.length} trains (${expressTrainCount} Express · ${localTrainCount} Local)`
-                )
-              : L(
-                  lang,
-                  `${clock.weekdayEn} ${clock.formattedTime}：当前为停运时段（无在途列车）`,
-                  `${clock.weekdayEn} ${clock.formattedTime}: Overnight pause (no active trains)`
-                )}
-          </span>
+    <!-- Smooth Transitioning Stage -->
+    <div class="frankston-stage ${effectiveShowCaulfieldAlt ? 'alt-open' : ''}">
+      ${effectiveShowCaulfieldAlt ? `
+        <div class="stage-top-slot">${inspectorHtml}</div>
+        <div class="frankston-layout alt-split">
+          ${matrixCardHtml}
+          ${renderCaulfieldAltPanel(mtSim, transferPlan, frankston, lang, clock)}
         </div>
-
-        <div class="matrix-legend">
-          <span>${t(fText.legendHub, lang)}</span>
-          <span>${t(fText.legendStop, lang)}</span>
-          <span>${t(fText.legendPass, lang)}</span>
-          <span class="train-legend-badge up">${t(fText.legendTrainUp, lang)}</span>
-          <span class="train-legend-badge down">${t(fText.legendTrainDown, lang)}</span>
-        </div>
-
-        <div class="matrix-scroll">
-          <table class="matrix-table">
-            <thead>
-              <tr>
-                <th class="station-col">${L(lang, '车站与票区 · Station & Zone', 'Station & Zone')}</th>
-                ${matrixPatterns.map((p) => {
-                  const colCount = visibleTrains.filter((tr) => tr.patternId === p.id).length;
-                  return `
-                    <th>
-                      <button type="button" class="pattern-th-btn ${frankston.selectedPatternId === p.id ? 'selected' : ''}" data-pattern-col="${p.id}">
-                        <span class="pattern-code-pill" style="background:${p.color};">${p.code}</span>
-                        <span class="pattern-th-name">${lang === 'en' ? p.nameEn : p.nameZh.split('（')[0]}</span>
-                        <span class="col-train-count ${colCount > 0 ? 'has-trains' : ''}">
-                          ${colCount > 0 ? `${colCount} ${L(lang, '列', 'run')}` : '0'}
-                        </span>
-                      </button>
-                    </th>
-                  `;
-                }).join('')}
-              </tr>
-            </thead>
-            <tbody>
-              ${visibleStations.map((st) => {
-                const idx = STATION_BY_ID.get(st.id).index;
-                const isEndpoint = st.id === frankston.originId || st.id === frankston.destId;
-                const inSpan = query.hasPair && idx > lowIdx && idx < highIdx;
-                const isSelected = st.id === frankston.selectedStationId;
-                return `
-                  <tr class="matrix-row ${inSpan ? 'in-trip-span' : ''} ${isEndpoint ? 'is-endpoint' : ''} ${isSelected ? 'is-selected-station' : ''}" data-station-row="${st.id}">
-                    <td class="station-cell">
-                      <div class="station-name-wrap">
-                        <span class="station-name ${st.isMajorHub ? 'major-hub' : ''}">${st.name}</span>
-                        ${st.isCityLoop ? '<span class="loop-tag">Loop</span>' : ''}
-                      </div>
-                      ${zoneBadgeHtml(st.zone)}
-                    </td>
-                    ${matrixPatterns.map((p) => {
-                      const stops = p.stoppedIds.includes(st.id);
-                      const colHi = frankston.selectedPatternId === p.id;
-                      const cellTrains = trainsByCell.get(`${st.id}::${p.id}`) || [];
-                      return `
-                        <td class="rail-cell ${colHi ? 'col-highlighted' : ''} ${cellTrains.length > 0 ? 'has-live-train' : ''}">
-                          <span class="rail-track ${stops ? '' : 'pass-through'}" style="background:${p.color};"></span>
-                          ${cellTrains.length > 0
-                            ? `<div class="live-train-stack">
-                                ${cellTrains.map((tr) => {
-                                  const arrow = tr.direction === 'inbound' ? '&#9650;' : '&#9660;';
-                                  const statusTxt = tr.stopsHere
-                                    ? L(lang, '停靠/进站', 'Stopping')
-                                    : L(lang, '跨站通过', 'Passing Express');
-                                  const tooltip = `${tr.pattern.code} ${tr.direction === 'inbound' ? 'Inbound -> Flinders Street' : 'Outbound -> Frankston'} | ${statusTxt}: ${st.name} | Next stop: ${tr.nextStopName} | ETA ${tr.terminusName}: ${tr.etaTerminus}`;
-                                  return `<span class="live-train-pill ${tr.direction} ${tr.stopsHere ? '' : 'passing'}" style="--train-color:${p.color};" title="${tooltip}">${arrow}${tr.stopsHere ? '' : '&#9889;'}</span>`;
-                                }).join('')}
-                              </div>`
-                            : (stops
-                              ? `<span class="rail-stop-dot ${st.isMajorHub ? 'hub' : ''}" style="color:${p.color};" title="${st.name}: Stops (${p.nameEn})"></span>`
-                              : `<span class="rail-pass-arrow" title="${st.name}: Express Pass-through">|</span>`)}
-                        </td>
-                      `;
-                    }).join('')}
-                  </tr>
-                `;
-              }).join('')}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Right: Express Pattern Cards & Station Inspector -->
-      <div class="analysis-stack">
-        ${query.hasPair && query.mykiZone ? `
-          <div class="fare-banner">
-            <div>
-              <div style="font-size:0.78rem;color:var(--ink-soft);font-weight:700;">
-                ${query.origin.name} &#8594; ${query.dest.name} (${query.effectiveDirection === 'inbound' ? L(lang, 'Inbound · 进城', 'Inbound to City') : L(lang, 'Outbound · 出城', 'Outbound to Frankston')})
-              </div>
-              <div style="font-weight:750;font-size:0.95rem;margin-top:2px;">
-                Myki: ${lang === 'en' ? query.mykiZone.labelEn : `${query.mykiZone.labelZh} (${query.mykiZone.labelEn})`}
-              </div>
-              <div style="font-size:0.8rem;color:var(--ink-muted);margin-top:3px;">
-                ${lang === 'en' ? query.mykiZone.detailEn : query.mykiZone.detailZh}
-              </div>
-            </div>
-            <button type="button" class="btn-outline" id="f-jump-dep" style="white-space:nowrap;">
-              ${L(lang, '查看发车 · Departures', 'View Departures')}
-            </button>
+        <div class="stage-bottom-slot smooth-enter">
+          <div class="analysis-stack">
+            ${fareBannerHtml}
+            ${matchingServicesHtml}
           </div>
-        ` : ''}
-
-        ${inspectedStation ? `
-          <div class="station-inspector">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <strong>${inspectedStation.name}</strong>
-              <div style="display:flex;gap:6px;align-items:center;">
-                ${zoneBadgeHtml(inspectedStation.zone)}
-                <span style="font-size:0.76rem;color:var(--ink-soft);">${inspectedStation.kmFromFlinders} km from Flinders Street</span>
-              </div>
-            </div>
-            <p style="margin:6px 0 0;font-size:0.83rem;color:var(--ink-muted);">
-              ${lang === 'en' ? inspectedStation.notesEn : `${inspectedStation.notesZh} · ${inspectedStation.notesEn}`}
-            </p>
-          </div>
-        ` : ''}
-
-        <div class="card">
-          <div class="card-title">
-            <span>${t(fText.matchingPatterns, lang)}</span>
-            <span style="font-size:0.8rem;color:var(--ink-soft);">${query.results.length} ${L(lang, '种别 / patterns', 'patterns')}</span>
-          </div>
-
-          ${query.results.length === 0 ? `
-            <div class="warn-box">
-              ${t(fText.noExpressTip, lang)}
-              <div style="margin-top:8px;">
-                <button type="button" class="btn-outline" id="f-enable-local-fallback">
-                  ${L(lang, '包含 Stopping All Stations 普通车 · Include Local', 'Include Stopping All Stations (Local)')}
-                </button>
-              </div>
-            </div>
-          ` : `
-            <div class="analysis-stack">
-              ${query.results.map((item) => {
-                const p = item.pattern;
-                const activeCount = visibleTrains.filter((tr) => tr.patternId === p.id).length;
-                return `
-                  <article class="pattern-card" style="border-left-color:${p.color};">
-                    <div class="pattern-card-head">
-                      <div>
-                        <h3 class="pattern-card-title">${patternTitle(p, lang)}</h3>
-                        <div class="pattern-card-sub">${lang === 'en' ? p.operatingWindowEn : p.operatingWindowZh}</div>
-                      </div>
-                      <span class="pattern-code-pill" style="background:${p.color};">${p.code}</span>
-                    </div>
-                    <div style="font-size:0.83rem;color:var(--ink-muted);">
-                      ${patternSummary(p, lang)}
-                    </div>
-                    <div class="metrics-row">
-                      <span class="metric-pill highlight">
-                        ${item.skippedCount > 0
-                          ? L(lang, `跨 ${item.skippedCount} 站 · Skips ${item.skippedCount}`, `Skips ${item.skippedCount} stops`)
-                          : L(lang, '不跨站 · All Stops', 'All Stops')}
-                      </span>
-                      <span class="metric-pill">
-                        ~${item.estimatedMinutes} min
-                      </span>
-                      ${item.minutesSaved > 0 ? `
-                        <span class="metric-pill" style="color:var(--express-red);border-color:#fecaca;background:#fef2f2;">
-                          ${L(lang, `省时 ~${item.minutesSaved} min`, `Saves ~${item.minutesSaved} min`)}
-                        </span>
-                      ` : ''}
-                      <span class="metric-pill">
-                        ${activeCount > 0
-                          ? L(lang, `此刻在途 ${activeCount} 列`, `${activeCount} running now`)
-                          : L(lang, '此时段未开行', 'Not running now')}
-                      </span>
-                    </div>
-                    ${item.skippedStations.length > 0 ? `
-                      <div style="font-size:0.76rem;font-weight:650;color:var(--ink-soft);margin-top:6px;">
-                        ${t(fText.skippedStations, lang)} (${item.skippedStations.length}):
-                      </div>
-                      <div class="skipped-list">
-                        ${item.skippedStations.map((s) => `<span class="skipped-chip">${s.name}</span>`).join('')}
-                      </div>
-                    ` : ''}
-                  </article>
-                `;
-              }).join('')}
-            </div>
-          `}
         </div>
-      </div>
+      ` : `
+        <div class="frankston-layout">
+          ${matrixCardHtml}
+          <div class="analysis-stack">
+            ${fareBannerHtml}
+            ${inspectorHtml}
+            ${matchingServicesHtml}
+          </div>
+        </div>
+      `}
+    </div>
+
+    <!-- Route Overview moved cleanly to bottom of page -->
+    <div class="section-footer-box">
+      <h2>${t(fText.heading, lang)}</h2>
+      <p>${t(fText.sub, lang)}</p>
     </div>
   `;
 
+  // Bind controls
   const originEl = container.querySelector('#f-origin');
-  const destEl = container.querySelector('#f-dest');
   originEl.value = frankston.originId;
-  destEl.value = frankston.destId;
-
   originEl.addEventListener('change', (e) => callbacks.updateFrankston({ originId: e.target.value }));
-  destEl.addEventListener('change', (e) => callbacks.updateFrankston({ destId: e.target.value }));
 
-  container.querySelector('#f-swap').addEventListener('click', () => {
-    callbacks.updateFrankston({
-      originId: frankston.destId,
-      destId: frankston.originId,
+  container.querySelector('#f-save-preset').addEventListener('click', () => {
+    callbacks.addOriginPreset(frankston.originId);
+  });
+
+  container.querySelectorAll('[data-pick-origin]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      callbacks.updateFrankston({ originId: btn.dataset.pickOrigin });
+    });
+  });
+
+  container.querySelectorAll('[data-del-origin]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      callbacks.removeOriginPreset(btn.dataset.delOrigin);
     });
   });
 
@@ -4040,6 +5223,14 @@ function renderFrankstonView(container, state, callbacks) {
     btn.addEventListener('click', () => callbacks.updateFrankston({ zoneFilter: btn.dataset.fZone }));
   });
 
+  container.querySelector('#f-show-express-cols').addEventListener('change', (e) => {
+    callbacks.updateFrankston({ showExpressColsOverride: e.target.checked });
+  });
+
+  container.querySelector('#f-show-caulfield-alt').addEventListener('change', (e) => {
+    callbacks.updateFrankston({ showCaulfieldAltOverride: e.target.checked });
+  });
+
   container.querySelector('#f-express-only').addEventListener('change', (e) => {
     callbacks.updateFrankston({ expressOnly: e.target.checked });
   });
@@ -4048,11 +5239,36 @@ function renderFrankstonView(container, state, callbacks) {
     callbacks.updateFrankston({ showAllStopsRef: e.target.checked });
   });
 
+  const quickShowExp = container.querySelector('#f-quick-show-express');
+  if (quickShowExp) {
+    quickShowExp.addEventListener('click', () => {
+      callbacks.updateFrankston({ showExpressColsOverride: true });
+    });
+  }
+
+  // Click on left Frankston matrix station row -> sets Destination & Selected Station!
   container.querySelectorAll('[data-station-row]').forEach((row) => {
     row.addEventListener('click', () => {
       const id = row.dataset.stationRow;
+      const originIdx = STATION_BY_ID.get(frankston.originId)?.index ?? 31;
+      const targetIdx = STATION_BY_ID.get(id)?.index ?? 0;
+      const autoDir = targetIdx < originIdx ? 'inbound' : targetIdx > originIdx ? 'outbound' : frankston.direction;
       callbacks.updateFrankston({
-        selectedStationId: frankston.selectedStationId === id ? '' : id,
+        destId: id,
+        selectedStationId: id,
+        altDestId: '',
+        direction: autoDir,
+      });
+    });
+  });
+
+  // Click on right Caulfield Metro Tunnel Alt station -> sets Alternate Destination!
+  container.querySelectorAll('[data-mt-station]').forEach((row) => {
+    row.addEventListener('click', () => {
+      const mtId = row.dataset.mtStation;
+      callbacks.updateFrankston({
+        altDestId: mtId,
+        direction: 'inbound',
       });
     });
   });
@@ -4066,6 +5282,12 @@ function renderFrankstonView(container, state, callbacks) {
     });
   });
 
+  container.querySelectorAll('[data-open-schedule]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      callbacks.openPatternScheduleModal(btn.dataset.openSchedule);
+    });
+  });
+
   const fallbackBtn = container.querySelector('#f-enable-local-fallback');
   if (fallbackBtn) {
     fallbackBtn.addEventListener('click', () => {
@@ -4076,8 +5298,27 @@ function renderFrankstonView(container, state, callbacks) {
   const jumpDepBtn = container.querySelector('#f-jump-dep');
   if (jumpDepBtn) {
     jumpDepBtn.addEventListener('click', () => {
-      callbacks.jumpToDepartures(frankston.originId, query.effectiveDirection);
+      callbacks.jumpToDepartures(frankston.originId, frankston.direction);
     });
+  }
+
+  // Horizontally align Caulfield row in the right Metro Tunnel table with Caulfield row in left Frankston matrix!
+  if (effectiveShowCaulfieldAlt && typeof requestAnimationFrame === 'function') {
+    const syncCaulfieldAlign = () => {
+      const leftRow = container.querySelector('[data-station-row="caulfield"]');
+      const rightRow = container.querySelector('[data-mt-station="mt-caulfield"]');
+      const spacer = container.querySelector('#mt-caulfield-spacer');
+      if (leftRow && rightRow && spacer && window.innerWidth > 1020) {
+        spacer.style.height = '0px';
+        const leftMid = leftRow.getBoundingClientRect().top + leftRow.getBoundingClientRect().height / 2;
+        const rightMid = rightRow.getBoundingClientRect().top + rightRow.getBoundingClientRect().height / 2;
+        const delta = Math.round(leftMid - rightMid);
+        if (delta > 0) {
+          spacer.style.height = `${delta}px`;
+        }
+      }
+    };
+    requestAnimationFrame(syncCaulfieldAlign);
   }
 }
 
@@ -4218,6 +5459,9 @@ function renderStopDirectoryItems(filteredStops, selectedSeq, lang) {
           ${st.isScenicHighlight
             ? `<span class="zone-badge zone-scenic">&#9733; ${tag}</span>`
             : `<span class="zone-badge zone-free">${tag}</span>`}
+          ${st.metroTunnelTransfer
+            ? `<span class="zone-badge zone-metro-tunnel">M · ${st.metroTunnelTransfer.split(' (')[0]} (Cranbourne/Pakenham)</span>`
+            : ''}
         </div>
       </div>
     `;
@@ -4259,25 +5503,6 @@ function renderRoute35View(container, state, callbacks) {
   ).join('');
 
   container.innerHTML = `
-    <div class="heritage-banner">
-      <div>
-        <h2 style="margin:0;font-size:1.3rem;">${t(rText.heading, lang)}</h2>
-        <p style="margin:5px 0 0;opacity:0.92;font-size:0.89rem;">${t(rText.sub, lang)}</p>
-        <div class="heritage-badges">
-          <span class="heritage-pill">FREE TRAM ZONE ($0)</span>
-          <span class="heritage-pill">&#8635; ${ROUTE35_META.direction}</span>
-          <span class="heritage-pill">W-Class Heritage Fleet</span>
-          <span class="heritage-pill">${liveTrams.length > 0
-            ? L(lang, `此刻预测 ${liveTrams.length} 辆复古电车在环线运行`, `${liveTrams.length} W-Class trams active on loop now`)
-            : L(lang, '当前为非运营时段（约 09:30–17:00 运行）', 'Trams rest outside ~09:30–17:00')}</span>
-        </div>
-      </div>
-      <div style="text-align:right;font-size:0.82rem;opacity:0.94;">
-        <div><strong>${L(lang, '观光运营时段 · Sightseeing Hours', 'Sightseeing Hours')}</strong></div>
-        <div>${lang === 'en' ? ROUTE35_META.operatingHours.sunToThu.labelEn : ROUTE35_META.operatingHours.sunToThu.labelZh}</div>
-      </div>
-    </div>
-
     <div class="route35-grid">
       <!-- Left: Interactive Scenic SVG Map & Sightseeing Calculator -->
       <div class="analysis-stack">
@@ -4339,6 +5564,12 @@ function renderRoute35View(container, state, callbacks) {
               <div style="margin-top:8px;font-size:0.78rem;color:var(--ink-soft);">
                 ${L(lang, '所在街道 · Street:', 'Street:')} <strong>${inspectedStop.street}</strong> · ${inspectedStop.section} · Free Tram Zone ($0)
               </div>
+              ${inspectedStop.metroTunnelTransfer ? `
+                <div class="mt-tram-badge-row">
+                  <span class="zone-badge zone-metro-tunnel">Metro Tunnel</span>
+                  <span>${L(lang, `可地下换乘 ${inspectedStop.metroTunnelTransfer}（直达 Caulfield 衔接 Frankston Line）`, `Underground link to ${inspectedStop.metroTunnelTransfer} (fast express to Caulfield / Frankston Line)`)}</span>
+                </div>
+              ` : ''}
             </div>
           </div>
         ` : ''}
@@ -4359,6 +5590,25 @@ function renderRoute35View(container, state, callbacks) {
         <div class="stop-directory" id="r35-stop-directory">
           ${renderStopDirectoryItems(filteredStops, route35.selectedSeq, lang)}
         </div>
+      </div>
+    </div>
+
+    <div class="heritage-banner section-bottom-banner">
+      <div>
+        <h2 style="margin:0;font-size:1.15rem;">${t(rText.heading, lang)}</h2>
+        <p style="margin:4px 0 0;opacity:0.92;font-size:0.84rem;">${t(rText.sub, lang)}</p>
+        <div class="heritage-badges">
+          <span class="heritage-pill">FREE TRAM ZONE ($0)</span>
+          <span class="heritage-pill">&#8635; ${ROUTE35_META.direction}</span>
+          <span class="heritage-pill">W-Class Heritage Fleet</span>
+          <span class="heritage-pill">${liveTrams.length > 0
+            ? L(lang, `此刻预测 ${liveTrams.length} 辆复古电车在环线运行`, `${liveTrams.length} W-Class trams active on loop now`)
+            : L(lang, '当前为非运营时段（约 09:30–17:00 运行）', 'Trams rest outside ~09:30–17:00')}</span>
+        </div>
+      </div>
+      <div style="text-align:right;font-size:0.8rem;opacity:0.94;">
+        <div><strong>${L(lang, '观光运营时段 · Sightseeing Hours', 'Sightseeing Hours')}</strong></div>
+        <div>${lang === 'en' ? ROUTE35_META.operatingHours.sunToThu.labelEn : ROUTE35_META.operatingHours.sunToThu.labelZh}</div>
       </div>
     </div>
   `;
@@ -4581,6 +5831,7 @@ function renderLrStopItems(route, filteredStops, selectedStopId, lang) {
           ${st.isScenicHighlight ? `<span class="zone-badge zone-scenic">&#9733; ${tag}</span>` : ''}
           ${lrStopZoneBadge(st)}
           ${st.isLightRail ? `<span class="zone-badge zone-lightrail">${L(lang, 'Light Rail 专属轻轨', 'Dedicated Light Rail')}</span>` : ''}
+          ${st.metroTunnelTransfer ? `<span class="zone-badge zone-metro-tunnel">M · ${st.metroTunnelTransfer.split(' (')[0]} (CRB/PKM)</span>` : ''}
         </div>
       </div>
     `;
@@ -4627,11 +5878,6 @@ function renderLightRailView(container, state, callbacks) {
   ).join('');
 
   container.innerHTML = `
-    <div class="section-header">
-      <h2>${t(lText.heading, lang)}</h2>
-      <p>${t(lText.sub, lang)}</p>
-    </div>
-
     <!-- Route 109 / Route 96 Scenic Switcher -->
     <div class="lr-route-switcher">
       <button type="button" class="lr-switch-card ${routeKey === 'route109' ? 'active-109' : ''}" data-lr-route="route109">
@@ -4749,6 +5995,12 @@ function renderLightRailView(container, state, callbacks) {
                   ? `<span class="zone-badge zone-shared">${L(lang, `同站可看 ${routeKey === 'route109' ? 'Route 96' : 'Route 109'}`, `Shared stop with ${routeKey === 'route109' ? 'Route 96' : 'Route 109'}`)}</span>`
                   : ''}
               </div>
+              ${inspectedStop.metroTunnelTransfer ? `
+                <div class="mt-tram-badge-row">
+                  <span class="zone-badge zone-metro-tunnel">Metro Tunnel</span>
+                  <span>${L(lang, `可换乘 ${inspectedStop.metroTunnelTransfer}（直达 Caulfield 衔接 Frankston Line）`, `Connects to ${inspectedStop.metroTunnelTransfer} (direct express to Caulfield / Frankston Line)`)}</span>
+                </div>
+              ` : ''}
             </div>
           </div>
         ` : ''}
@@ -4770,6 +6022,11 @@ function renderLightRailView(container, state, callbacks) {
           ${renderLrStopItems(route, filteredStops, rState.selectedStopId, lang)}
         </div>
       </div>
+    </div>
+
+    <div class="section-footer-box">
+      <h2>${t(lText.heading, lang)}</h2>
+      <p>${t(lText.sub, lang)}</p>
     </div>
   `;
 
@@ -4857,11 +6114,6 @@ function renderTransferView(container, state, callbacks) {
         : '#6B1D2F';
 
   container.innerHTML = `
-    <div class="section-header">
-      <h2>${t(trText.heading, lang)}</h2>
-      <p>${t(trText.sub, lang)}</p>
-    </div>
-
     <div class="card">
       <div class="chip-row" style="border-top:0;padding-top:0;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border);">
         <div class="chip-group">
@@ -5089,6 +6341,11 @@ function renderTransferView(container, state, callbacks) {
         </div>
       </div>
     </div>
+
+    <div class="section-footer-box">
+      <h2>${t(trText.heading, lang)}</h2>
+      <p>${t(trText.sub, lang)}</p>
+    </div>
   `;
 
   const stationEl = container.querySelector('#tr-station');
@@ -5172,11 +6429,6 @@ function renderDeparturesView(container, state, callbacks) {
     activeTram === 'route109' ? '#E86C00' : activeTram === 'route96' ? '#C80064' : '#6B1D2F';
 
   container.innerHTML = `
-    <div class="section-header">
-      <h2>${t(dText.heading, lang)}</h2>
-      <p>${t(dText.sub, lang)}</p>
-    </div>
-
     <div class="pid-grid">
       <!-- Metro Trains Frankston Line PID -->
       <div class="pid-board">
@@ -5329,6 +6581,11 @@ function renderDeparturesView(container, state, callbacks) {
         </div>
       </div>
     </div>
+
+    <div class="section-footer-box">
+      <h2>${t(dText.heading, lang)}</h2>
+      <p>${t(dText.sub, lang)}</p>
+    </div>
   `;
 
   const fStationEl = container.querySelector('#dep-f-station');
@@ -5365,35 +6622,88 @@ function renderDeparturesView(container, state, callbacks) {
 }
 
 /* === src/app.js === */
-// Quick presets map directly to concrete Melbourne date + time values
+const PRESET_COOKIE_NAME = 'melb_origin_presets';
+const DEFAULT_ORIGIN_PRESETS = ['frankston', 'cheltenham'];
+
+function loadOriginPresets() {
+  try {
+    let raw = '';
+    if (typeof document !== 'undefined' && document.cookie) {
+      const pair = document.cookie
+        .split('; ')
+        .find((row) => row.startsWith(`${PRESET_COOKIE_NAME}=`));
+      if (pair) raw = decodeURIComponent(pair.slice(PRESET_COOKIE_NAME.length + 1));
+    }
+    if (!raw && typeof localStorage !== 'undefined') {
+      raw = localStorage.getItem(PRESET_COOKIE_NAME) || '';
+    }
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        const valid = parsed.filter((id) => STATION_BY_ID.has(id));
+        if (valid.length > 0) return valid;
+      }
+    }
+  } catch {
+    // fallback to defaults
+  }
+  return [...DEFAULT_ORIGIN_PRESETS];
+}
+
+function saveOriginPresets(list) {
+  const clean = Array.from(new Set(list)).filter((id) => STATION_BY_ID.has(id)).slice(0, 6);
+  const serialized = JSON.stringify(clean);
+  try {
+    if (typeof document !== 'undefined') {
+      document.cookie = `${PRESET_COOKIE_NAME}=${encodeURIComponent(serialized)}; path=/; max-age=31536000; SameSite=Lax`;
+    }
+  } catch {
+    // ignore cookie write errors in restricted contexts
+  }
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(PRESET_COOKIE_NAME, serialized);
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return clean;
+}
+
 const QUICK_PRESETS = {
-  amPeak: { dateStr: '2026-12-04', timeStr: '08:15' }, // Friday AM Peak
-  interpeak: { dateStr: '2026-12-04', timeStr: '13:30' }, // Friday Off-Peak
-  pmPeak: { dateStr: '2026-12-04', timeStr: '17:30' }, // Friday PM Peak
-  weekend: { dateStr: '2026-12-05', timeStr: '11:00' }, // Saturday Midday
-  nightNet: { dateStr: '2026-12-05', timeStr: '01:30' }, // Early Saturday (Fri Night Network)
+  amPeak: { dateStr: '2026-12-04', timeStr: '08:15' },
+  interpeak: { dateStr: '2026-12-04', timeStr: '13:30' },
+  pmPeak: { dateStr: '2026-12-04', timeStr: '17:30' },
+  weekend: { dateStr: '2026-12-05', timeStr: '11:00' },
+  nightNet: { dateStr: '2026-12-05', timeStr: '01:30' },
 };
 
 const state = {
-  lang: 'bi', // Only 'bi' | 'en'
+  lang: 'bi',
   activeTab: 'frankston',
   isLiveNow: false,
   activePreset: 'amPeak',
   clock: resolveScheduleContext(QUICK_PRESETS.amPeak.dateStr, QUICK_PRESETS.amPeak.timeStr),
+  modalPatternId: '',
+  modalDirection: 'inbound',
+  originPresets: loadOriginPresets(),
   frankston: {
     originId: 'frankston',
     destId: 'flinders-street',
-    direction: 'all',
+    altDestId: '',
+    direction: 'inbound',
     zoneFilter: 'all',
     expressOnly: true,
     showAllStopsRef: true,
+    showExpressColsOverride: null,
+    showCaulfieldAltOverride: null,
     selectedStationId: 'cheltenham',
     selectedPatternId: '',
   },
   route35: {
     fromSeq: 16,
     toSeq: 1,
-    selectedSeq: 8, // State Library Victoria highlight by default
+    selectedSeq: 8,
     scenicOnly: false,
     searchQuery: '',
   },
@@ -5402,14 +6712,14 @@ const state = {
     route109: {
       fromId: '109-58',
       toId: '109-129',
-      selectedStopId: '109-129', // Beacon Cove Beach highlight
+      selectedStopId: '109-129',
       scenicOnly: false,
       searchQuery: '',
     },
     route96: {
       fromId: '96-5',
       toId: '96-139',
-      selectedStopId: '96-135', // St Kilda Pier Penguins highlight
+      selectedStopId: '96-135',
       scenicOnly: false,
       searchQuery: '',
     },
@@ -5434,6 +6744,158 @@ const state = {
     linearDirection: 'forward',
   },
 };
+
+function renderPatternScheduleModal() {
+  const modal = document.getElementById('pattern-schedule-modal');
+  if (!state.modalPatternId) {
+    modal.classList.add('hidden');
+    return;
+  }
+
+  const { lang, clock, frankston } = state;
+  const sched = generateFullDayPatternSchedule({
+    patternId: state.modalPatternId,
+    stationId: frankston.selectedStationId || frankston.originId || 'cheltenham',
+    dayType: clock.dayType,
+    preferredDirection: state.modalDirection,
+  });
+
+  const p = sched.pattern;
+  const titleEl = document.getElementById('sched-modal-title');
+  const bodyEl = document.getElementById('sched-modal-body');
+
+  titleEl.innerHTML = `
+    <span class="pattern-code-pill" style="background:${p.color};margin-right:6px;">${p.code}</span>
+    <span>${lang === 'en' ? `${p.nameEn} — Full Day Schedule` : `${p.nameEn} · ${p.nameZh} 当天全部班次`}</span>
+  `;
+
+  const nextIdx = sched.runs.findIndex((r) => r.stationDepMin >= clock.clockMinutes);
+  const canInbound = p.direction === 'both' || p.direction === 'inbound';
+  const canOutbound = p.direction === 'both' || p.direction === 'outbound';
+
+  bodyEl.innerHTML = `
+    <div class="sched-modal-meta">
+      <div>
+        <strong>${clock.dateStr} (${lang === 'en' ? clock.labelEn : clock.labelBi})</strong>
+        <span style="margin-left:8px;color:var(--ink-soft);">
+          ${L(lang, `共 ${sched.runs.length} 班`, `${sched.runs.length} runs`)}
+        </span>
+      </div>
+      <div class="chip-group">
+        <button type="button" class="chip ${state.modalDirection === 'inbound' ? 'active' : ''}" data-modal-dir="inbound" ${canInbound ? '' : 'disabled'}>
+          &#9650; ${L(lang, '进城 · Inbound', 'Inbound')}
+        </button>
+        <button type="button" class="chip ${state.modalDirection === 'outbound' ? 'active' : ''}" data-modal-dir="outbound" ${canOutbound ? '' : 'disabled'}>
+          &#9660; ${L(lang, '出城 · Outbound', 'Outbound')}
+        </button>
+      </div>
+    </div>
+
+    <div style="margin-bottom:8px;">
+      <span class="zone-badge zone-1">
+        ${L(lang, `发车参考站：${sched.displayStation.name}`, `Departures at: ${sched.displayStation.name}`)}
+      </span>
+    </div>
+
+    ${sched.stationSkipped ? `
+      <div class="warn-box" style="margin-top:4px;margin-bottom:10px;">
+        ${L(
+          lang,
+          `左侧选中车站 <strong>${sched.requestedStation.name}</strong> 被 <strong>${p.code}</strong> 跨站跳过，以下改显示最近必停站 <strong>${sched.displayStation.name}</strong> 的发车时间。`,
+          `Left-selected station <strong>${sched.requestedStation.name}</strong> is skipped by <strong>${p.code}</strong> — showing departure times at <strong>${sched.displayStation.name}</strong> instead.`
+        )}
+      </div>
+    ` : ''}
+
+    ${sched.runs.length === 0 ? `
+      <div class="warn-box" style="margin-top:10px;">
+        <p style="margin:0 0 8px;">
+          ${L(
+            lang,
+            `${p.nameEn}（${p.code}）在 ${clock.weekdayEn}（当前方向：${state.modalDirection === 'inbound' ? '进城' : '出城'}）无开行班次。`,
+            `${p.nameEn} (${p.code}) has no ${state.modalDirection} runs on ${clock.weekdayEn}.`
+          )}
+        </p>
+        <button type="button" class="btn-primary" id="sched-switch-weekday">
+          ${L(lang, '切换至工作日 (Fri 2026-12-04) 查看班次', 'Switch to Weekday (Fri 2026-12-04)')}
+        </button>
+      </div>
+    ` : `
+      <div class="sched-table-wrap">
+        <table class="sched-table">
+          <thead>
+            <tr>
+              <th>${L(lang, `${sched.displayStation.name} 发车`, `Dep ${sched.displayStation.name}`)}</th>
+              <th>${L(lang, '方向 · Direction', 'Direction')}</th>
+              <th>${L(lang, '始发 → 终到', 'Origin → Terminus')}</th>
+              <th style="text-align:right;">${L(lang, '模拟定位', 'Jump Clock')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${sched.runs.map((run, idx) => `
+              <tr class="${idx === nextIdx ? 'is-next-run' : ''}">
+                <td class="sched-time-cell">
+                  <strong>${run.stationDepTime}</strong>
+                  ${idx === nextIdx ? `<span class="next-pill">${L(lang, '下一班', 'Next')}</span>` : ''}
+                </td>
+                <td>
+                  <span class="train-legend-badge ${run.direction === 'inbound' ? 'up' : 'down'}">
+                    ${run.direction === 'inbound' ? '&#9650; Inbound' : '&#9660; Outbound'}
+                  </span>
+                </td>
+                <td style="font-size:0.79rem;color:var(--ink-muted);font-variant-numeric:tabular-nums;">
+                  ${run.originDepTime} &#8594; ${run.terminusName} ${run.etaTerminus}
+                </td>
+                <td style="text-align:right;">
+                  <button type="button" class="btn-outline btn-sm" data-start-from-time="${run.stationDepTime}" data-start-dir="${run.direction}">
+                    ${L(lang, '从此时刻开始', 'Start From Here')}
+                  </button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `}
+  `;
+
+  modal.classList.remove('hidden');
+
+  bodyEl.querySelectorAll('[data-modal-dir]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.modalDirection = btn.dataset.modalDir;
+      renderPatternScheduleModal();
+    });
+  });
+
+  const switchWeekdayBtn = bodyEl.querySelector('#sched-switch-weekday');
+  if (switchWeekdayBtn) {
+    switchWeekdayBtn.addEventListener('click', () => {
+      state.isLiveNow = false;
+      state.activePreset = '';
+      state.clock = resolveScheduleContext('2026-12-04', '08:15');
+      state.frankston.showExpressColsOverride = null;
+      state.frankston.showCaulfieldAltOverride = null;
+      renderAll();
+      renderPatternScheduleModal();
+    });
+  }
+
+  bodyEl.querySelectorAll('[data-start-from-time]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetTime = btn.dataset.startFromTime;
+      const targetDir = btn.dataset.startDir || state.modalDirection;
+      state.isLiveNow = false;
+      state.activePreset = '';
+      state.clock = resolveScheduleContext(state.clock.dateStr, targetTime);
+      state.frankston.direction = targetDir;
+      state.frankston.showExpressColsOverride = null;
+      state.frankston.showCaulfieldAltOverride = null;
+      state.modalPatternId = '';
+      renderAll();
+    });
+  });
+}
 
 function renderChrome() {
   const { lang, clock } = state;
@@ -5488,6 +6950,27 @@ const callbacks = {
     Object.assign(state.frankston, patch);
     renderActiveView();
   },
+  addOriginPreset(stationId) {
+    state.originPresets = saveOriginPresets([...state.originPresets, stationId]);
+    renderActiveView();
+  },
+  removeOriginPreset(stationId) {
+    const next = state.originPresets.filter((id) => id !== stationId);
+    if (next.length === 0) return;
+    state.originPresets = saveOriginPresets(next);
+    renderActiveView();
+  },
+  openPatternScheduleModal(patternId) {
+    state.modalPatternId = patternId;
+    if (patternId === 'am-peak-express') {
+      state.modalDirection = 'inbound';
+    } else if (patternId === 'pm-peak-express') {
+      state.modalDirection = 'outbound';
+    } else {
+      state.modalDirection = state.frankston.direction === 'outbound' ? 'outbound' : 'inbound';
+    }
+    renderPatternScheduleModal();
+  },
   updateRoute35(patch) {
     Object.assign(state.route35, patch);
     renderActiveView();
@@ -5536,6 +7019,12 @@ function renderAll() {
   }
   renderChrome();
   renderActiveView();
+  renderPatternScheduleModal();
+}
+
+function resetAutoMatrixOverrides() {
+  state.frankston.showExpressColsOverride = null;
+  state.frankston.showCaulfieldAltOverride = null;
 }
 
 function initGlobalEvents() {
@@ -5554,6 +7043,7 @@ function initGlobalEvents() {
     state.isLiveNow = false;
     state.activePreset = '';
     state.clock = resolveScheduleContext(dateInput.value, timeInput.value);
+    resetAutoMatrixOverrides();
     renderAll();
   }
 
@@ -5564,6 +7054,7 @@ function initGlobalEvents() {
     state.isLiveNow = true;
     state.activePreset = '';
     state.clock = getMelbourneNow();
+    resetAutoMatrixOverrides();
     renderAll();
   });
 
@@ -5575,6 +7066,7 @@ function initGlobalEvents() {
       state.isLiveNow = false;
       state.activePreset = e.target.value;
       state.clock = resolveScheduleContext(p.dateStr, p.timeStr);
+      resetAutoMatrixOverrides();
       renderAll();
     });
   }
@@ -5584,6 +7076,18 @@ function initGlobalEvents() {
       state.activeTab = btn.dataset.tab;
       renderAll();
     });
+  });
+
+  const modal = document.getElementById('pattern-schedule-modal');
+  document.getElementById('sched-modal-close').addEventListener('click', () => {
+    state.modalPatternId = '';
+    renderPatternScheduleModal();
+  });
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      state.modalPatternId = '';
+      renderPatternScheduleModal();
+    }
   });
 
   setInterval(() => {
