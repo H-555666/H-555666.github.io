@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Melbourne Zone 1–2 Transit Explorer · Frankston Express &amp; Route 35</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badges" aria-hidden="true">
+          <span class="badge-metro">M</span>
+          <span class="badge-tram">35</span>
+        </div>
+        <div class="brand-text">
+          <h1 id="app-title">Melbourne 1区–2区 轨道与电车查询 · Zone 1–2 Transit Explorer</h1>
+          <p id="app-subtitle">Frankston Line 跨站快车种别 · Route 35 免费环线电车</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="lang-switch" role="group" aria-label="Language mode">
+          <button type="button" class="lang-btn active" data-lang="bi">双语</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" id="ptv-settings-btn" class="btn-outline btn-ptv">
+          <span class="status-dot" id="ptv-status-dot"></span>
+          <span id="ptv-btn-label">PTV API 设置 · Live</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sim-bar">
+      <div class="sim-bar-inner">
+        <div class="sim-clock-wrap">
+          <span class="sim-label" id="sim-clock-label">Melbourne 时间 · Sim Clock</span>
+          <strong class="sim-time" id="sim-clock-display">--:--</strong>
+          <span class="sim-day-pill" id="sim-day-badge">Weekday</span>
+          <span class="mode-pill" id="data-mode-pill">离线 2026 模拟数据 · Offline Sim</span>
+        </div>
+        <div class="sim-presets" role="group" aria-label="Timetable time presets">
+          <button type="button" class="preset-btn" data-preset="live" id="preset-live">实时 · Now</button>
+          <button type="button" class="preset-btn active" data-preset="amPeak" id="preset-amPeak">早高峰 08:15 · AM Peak</button>
+          <button type="button" class="preset-btn" data-preset="interpeak" id="preset-interpeak">平峰 13:30 · Off-Peak</button>
+          <button type="button" class="preset-btn" data-preset="pmPeak" id="preset-pmPeak">晚高峰 17:30 · PM Peak</button>
+          <button type="button" class="preset-btn" data-preset="weekend" id="preset-weekend">周末 11:00 · Weekend</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Primary Views">
+      <div class="main-nav-inner">
+        <button type="button" class="nav-tab active" data-tab="frankston" id="tab-frankston">
+          <span class="tab-dot dot-frankston"></span>
+          <span class="tab-label">Frankston 跨站种别 · Express Matrix</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="route35" id="tab-route35">
+          <span class="tab-dot dot-tram"></span>
+          <span class="tab-label">Route 35 环线电车 · City Circle</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="transfer" id="tab-transfer">
+          <span class="tab-dot dot-transfer"></span>
+          <span class="tab-label">1区↔2区 换乘助手 · Zone 1–2</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="departures" id="tab-departures">
+          <span class="tab-dot dot-departures"></span>
+          <span class="tab-label">发车看板 · Departures</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="view-frankston" class="view-panel active"></section>
+    <section id="view-route35" class="view-panel"></section>
+    <section id="view-transfer" class="view-panel"></section>
+    <section id="view-departures" class="view-panel"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>
+        <strong>Melbourne Zone 1–2 Transit Explorer</strong> · Curated 2026 Post-Big Switch Dataset (Frankston Line &amp; Route 35 City Circle).
+        All station, street, and landmark names preserve original Melbourne English.
+      </p>
+      <p class="footer-note">
+        参考时刻表仅供出行规划与铁路种别查询；实际临时施工或调图请以官方 PTV / Transport Victoria 实时发布为准。
+      </p>
+    </div>
+  </footer>
+
+  <!-- Optional PTV Timetable API v3 Modal -->
+  <div id="ptv-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ptv-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="ptv-modal-title">PTV Timetable API v3 实时接入设置 · Live API Setup</h2>
+        <button type="button" class="modal-close" id="ptv-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          默认使用内置 <strong>2026 离线时刻/停站数据集</strong>（无需任何 API Key）。
+          如你已从 Transport Victoria / PTV 申请开发者凭证，可在此填写并通过本地 <code>/api/ptv/proxy</code>（HMAC-SHA1 签名）拉取 Frankston Line 实时发车。
+        </p>
+        <div class="form-group">
+          <label for="ptv-devid-input">Developer ID (<code>devid</code>)</label>
+          <input type="text" id="ptv-devid-input" placeholder="e.g. 3001234" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="ptv-apikey-input">API Key (GUID)</label>
+          <input type="password" id="ptv-apikey-input" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" />
+        </div>
+        <label class="checkbox-inline">
+          <input type="checkbox" id="ptv-enable-checkbox" />
+          <span>启用 PTV Live API 模式（发车看板优先拉取实时班次，失败时自动回退离线模拟）</span>
+        </label>
+        <div id="ptv-test-feedback" class="feedback-box hidden"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="ptv-clear-btn" class="btn-ghost">清除凭证 · Clear</button>
+        <div class="modal-footer-right">
+          <button type="button" id="ptv-test-btn" class="btn-outline">测试连接 · Test</button>
+          <button type="button" id="ptv-save-btn" class="btn-primary">保存设置 · Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
