@@ -1,173 +1,382 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Noise test</title>
-<meta name="keywords" content="" />
-<meta name="description" content="" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-<meta name="format-detection" content="telephone=no" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="author" content="CSS5, css5.com.cn" />
+<title>Dual-Rule Attention</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="../assets/md3.css">
+<script src="../assets/app.js"></script>
 <style>
-body{font-size:62.5%;font-family:"Microsoft YaHei",Arial; overflow-x:hidden; overflow-y:auto;}
-.viewport{ max-width:640px; min-width:300px; margin:0 auto;}
+.rule-banner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.rule-pill {
+  padding: 10px 12px;
+  border-radius: var(--md-sys-shape-sm);
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  font-size: 0.84rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.rule-pill strong {
+  color: var(--md-sys-color-primary);
+}
+.stim-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 300px;
+  margin: 14px auto 18px;
+}
+.stim-box {
+  position: relative;
+  height: 82px;
+  border-radius: var(--md-sys-shape-md);
+  background: var(--cockpit-bg);
+  border: 2px solid var(--cockpit-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--md-font-mono);
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: #7CD9A3;
+  letter-spacing: 0.08em;
+  transition: border-color 0.14s, transform 0.14s;
+}
+.stim-box__tag {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--cockpit-text);
+  font-family: var(--md-font-sans);
+}
+.stim-box.is-error {
+  border-color: var(--md-sys-color-error);
+  animation: stim-shake 0.25s linear;
+}
+.stim-box.is-ok {
+  border-color: var(--md-sys-color-tertiary);
+}
+@keyframes stim-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
 </style>
-<link rel="stylesheet" type="text/css" href="magic-input.min.css">
-<link rel="stylesheet" type="text/css" href="main.css">
-<link rel="stylesheet" type="text/css" href="noise1.css">
-<script src="jquery-3.7.1.min.js"></script>
-<script>
-    var strDigital = "0246813579";
-    var strLetter = "aeioubpmfd";
-
-    // 显示位置，0-上面，1-下面
-    var siteUpDown = 0;
-
-    // update的时候就要记录结果值
-    var bRight = false;
-
-    // 结论
-    var bRight = false;
-
-    // 更新数据
-    function update()
-    {
-        // 数字序号
-        var idD = Math.floor(Math.random() * 10);
-        // 字母序号
-        var idL = Math.floor(Math.random() * 10);
-
-        // 拼接
-        var str = strDigital.substr(idD, 1) + strLetter.substr(idL, 1);
-
-        // 显示位置
-        var siteUpDown = Math.floor(Math.random() * 2);
-
-        // 显示位置
-        if(siteUpDown == 0)
-        {
-            $("#blockup").text(str);
-            $("#blockdown").text("");
-
-            // 预置结论
-            if(idD < 5)
-            {
-                bRight = true;
-            }
-            else
-            {
-                bRight = false;
-            }
-        }
-        else
-        {
-            $("#blockup").text("");
-            $("#blockdown").text(str);
-
-            // 预置结论
-            if(idL < 5)
-            {
-                bRight = true;
-            }
-            else
-            {
-                bRight = false;
-            }
-        } 
-    }
-
-    // 
-    
-    // 计算结果
-    function cal(obj)
-    {
-        var success = false;
-
-        var objId = obj.id;
-        if(objId == "btnOK")
-        {
-            // 正确
-            if(bRight)
-            {
-                success = true;
-            }
-            else
-            {
-                success = false;
-            }
-        }
-        else
-        {
-            // 错误
-            if(!bRight)
-            {
-                success = true;
-            }
-            else
-            {
-                success = false;
-            }
-        }
-
-        // 如果成功，重新开始
-        if(success)
-        {
-            update();
-        }
-        else
-        {
-            // 提示错误音
-            beep();
-        }
-    }
-
-    // 错误提示音
-    function beep()
-    {
-        let audio = new Audio('err.mp3');
-        audio.play();
-    }
-
-    // 和数组第几个内容匹配
-    function getSite(arr, content)
-    {
-        var iRet = 0;
-        for(var i = 0; i < arr.length; i++)
-        {
-            var value = arr[i];
-            if(value == content)
-            {
-                iRet = i;
-                break;
-            }
-        }
-
-        return iRet;
-    }
-</script>
 </head>
 <body>
-<div class="title1">Noise test for pilots</div>
-<div class="container">
-    <div class="box">Alphanumeric combinations will appear in a square, if it appears in the upper box and the combination contains even numbers(0,2,4,6,8) or it appears in the box below and the combination contains vowel letters (a,e,i,o,u), click [true]; If none of them meet the requirements, click [false]</div>
-    <div class="rect">
-        <div id="blockup" class="textblock">3u</div>
+<header id="topbar"></header>
+
+<main class="md-page md-page--narrow">
+  <div class="md-card md-card--elevated">
+    <div class="rule-banner">
+      <div class="rule-pill">
+        <span data-lang-only="en"><strong>Upper Box:</strong> Click <strong>TRUE</strong> if the digit is <strong>even</strong> (0, 2, 4, 6, 8).</span>
+        <span data-lang-only="cn"><strong>上方方框：</strong>包含<strong>偶数</strong> (0, 2, 4, 6, 8) 时选 <strong>正确</strong>。</span>
+      </div>
+      <div class="rule-pill">
+        <span data-lang-only="en"><strong>Lower Box:</strong> Click <strong>TRUE</strong> if the letter is a <strong>vowel</strong> (a, e, i, o, u).</span>
+        <span data-lang-only="cn"><strong>下方方框：</strong>包含<strong>元音字母</strong> (a, e, i, o, u) 时选 <strong>正确</strong>。</span>
+      </div>
     </div>
-    <div class="rect">
-        <div id="blockdown" class="textblock"></div>
-    </div>
-</div>
-<div class="cfooter">
-    <div class="rect">
-        <div class="btnzone">
-            <button id="btnOK" onclick="cal(this)" class="btn">true</button>
+
+    <div class="md-config-group" style="margin-top:0;">
+      <div class="md-config-row">
+        <span class="md-config-label">
+          <span data-lang-only="en">Mode</span>
+          <span data-lang-only="cn">模式</span>
+        </span>
+        <div class="md-segmented" id="mode-group">
+          <button type="button" class="md-seg-btn is-selected" data-mode="timed">
+            <span data-lang-only="en">60s Timed</span>
+            <span data-lang-only="cn">60秒计时</span>
+          </button>
+          <button type="button" class="md-seg-btn" data-mode="trials">
+            <span data-lang-only="en">30 Trials</span>
+            <span data-lang-only="cn">30 题</span>
+          </button>
+          <button type="button" class="md-seg-btn" data-mode="free">
+            <span data-lang-only="en">Endless</span>
+            <span data-lang-only="cn">自由练习</span>
+          </button>
         </div>
-        <div class="btnzone">
-            <button id="btnERR" onclick="cal(this)" class="btn">false</button>
-        </div>
+
+        <label class="md-switch">
+          <input type="checkbox" id="sound-toggle" checked>
+          <span class="md-switch__track"><span class="md-switch__thumb"></span></span>
+          <span data-lang-only="en">Sound</span>
+          <span data-lang-only="cn">音效</span>
+        </label>
+      </div>
     </div>
-</div>
+
+    <div id="session-play" class="md-mt-2">
+      <div class="md-progress" id="timer-bar" style="margin-bottom:10px;display:none;">
+        <div class="md-progress__bar" id="timer-fill"></div>
+      </div>
+
+      <div class="md-hud-bar">
+        <span class="md-badge" id="stat-progress">0 / 30</span>
+        <span class="md-badge md-badge--tertiary md-tabular" id="stat-acc">Acc: 100%</span>
+        <span class="md-muted md-tabular" style="font-size:0.84rem;" id="stat-rt">Avg: —</span>
+      </div>
+
+      <div class="stim-stack">
+        <div id="blockup" class="stim-box"><span class="stim-box__tag">UPPER · EVEN</span><span id="txt-up"></span></div>
+        <div id="blockdown" class="stim-box"><span class="stim-box__tag">LOWER · VOWEL</span><span id="txt-down"></span></div>
+      </div>
+
+      <div class="md-feedback" id="feedback"></div>
+
+      <div class="md-btn-row">
+        <button type="button" id="btnOK" class="md-btn md-btn--success md-btn--lg" style="min-width:140px;" onclick="answer(true)">
+          <span data-lang-only="en">TRUE (← / T)</span>
+          <span data-lang-only="cn">正确 (← / T)</span>
+        </button>
+        <button type="button" id="btnERR" class="md-btn md-btn--danger md-btn--lg" style="min-width:140px;" onclick="answer(false)">
+          <span data-lang-only="en">FALSE (→ / F)</span>
+          <span data-lang-only="cn">错误 (→ / F)</span>
+        </button>
+      </div>
+
+      <div class="md-text-center md-mt-2">
+        <button type="button" class="md-btn md-btn--text" onclick="startSession()">
+          <span data-lang-only="en">Restart Session</span>
+          <span data-lang-only="cn">重新开始本轮</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="session-result" style="display:none;" class="md-mt-2"></div>
+  </div>
+</main>
+
+<script>
+PilTrain.renderTopBar({
+  backHref: '../',
+  titleEn: 'Dual-Rule Attention',
+  titleCn: '双规则抗干扰',
+  subtitleEn: 'Rule Switching Drill',
+  subtitleCn: '规则切换与反应练习'
+});
+
+var EVEN_DIGITS = '02468';
+var ODD_DIGITS = '13579';
+var VOWELS = 'aeiou';
+var CONSONANTS = 'bcdfghkmnpqrstxz';
+
+var mode = 'timed'; // 'timed' | 'trials' | 'free'
+var TIMED_MS = 60000;
+var TRIAL_LIMIT = 30;
+
+var bRight = false;
+var activeBox = 0; // 0 = upper, 1 = lower
+var lastBox = -1;
+var sameBoxStreak = 0;
+var lastStimKey = '';
+var attempts = 0, correctCount = 0, streak = 0, rtSum = 0;
+var stimStart = 0, sessionStart = 0, sessionRunning = false, animId = null;
+
+var soundToggle = document.getElementById('sound-toggle');
+soundToggle.checked = !PilTrain.isMuted();
+soundToggle.addEventListener('change', function () {
+  PilTrain.setMuted(!soundToggle.checked);
+});
+
+document.querySelectorAll('#mode-group .md-seg-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('#mode-group .md-seg-btn').forEach(function (b) { b.classList.remove('is-selected'); });
+    btn.classList.add('is-selected');
+    mode = btn.dataset.mode;
+    startSession();
+  });
+});
+
+function startSession() {
+  if (animId) cancelAnimationFrame(animId);
+  animId = null;
+
+  attempts = 0;
+  correctCount = 0;
+  streak = 0;
+  rtSum = 0;
+  lastBox = -1;
+  sameBoxStreak = 0;
+  lastStimKey = '';
+  sessionStart = performance.now();
+  sessionRunning = true;
+
+  document.getElementById('session-play').style.display = 'block';
+  document.getElementById('session-result').style.display = 'none';
+  document.getElementById('timer-bar').style.display = mode === 'timed' ? 'block' : 'none';
+  document.getElementById('timer-fill').style.width = '100%';
+  document.getElementById('feedback').textContent = '';
+
+  nextStimulus();
+  updateHud();
+
+  if (mode === 'timed') {
+    animId = requestAnimationFrame(timerLoop);
+  }
+}
+
+function nextStimulus() {
+  // Force rule switch if same box appeared twice in a row (keeps task-switching active)
+  if (sameBoxStreak >= 2 && lastBox !== -1) {
+    activeBox = 1 - lastBox;
+  } else {
+    activeBox = Math.random() < 0.55 && lastBox !== -1 ? (1 - lastBox) : Math.floor(Math.random() * 2);
+  }
+  if (activeBox === lastBox) sameBoxStreak++;
+  else sameBoxStreak = 1;
+  lastBox = activeBox;
+
+  var wantTrue = Math.random() < 0.5;
+  // ~60% incongruent trials: irrelevant char points to opposite answer for real interference
+  var incongruent = Math.random() < 0.6;
+  var digitEven = activeBox === 0 ? wantTrue : (incongruent ? !wantTrue : wantTrue);
+  var letterVowel = activeBox === 1 ? wantTrue : (incongruent ? !wantTrue : wantTrue);
+
+  var str = '';
+  for (var tries = 0; tries < 15; tries++) {
+    var dPool = digitEven ? EVEN_DIGITS : ODD_DIGITS;
+    var lPool = letterVowel ? VOWELS : CONSONANTS;
+    var dChar = dPool.charAt(Math.floor(Math.random() * dPool.length));
+    var lChar = lPool.charAt(Math.floor(Math.random() * lPool.length));
+    str = Math.random() < 0.5 ? (dChar + lChar) : (lChar + dChar);
+    if ((activeBox + ':' + str) !== lastStimKey) break;
+  }
+  lastStimKey = activeBox + ':' + str;
+  bRight = wantTrue;
+
+  if (activeBox === 0) {
+    document.getElementById('txt-up').textContent = str;
+    document.getElementById('txt-down').textContent = '';
+  } else {
+    document.getElementById('txt-up').textContent = '';
+    document.getElementById('txt-down').textContent = str;
+  }
+  stimStart = performance.now();
+}
+
+function updateHud() {
+  var progEl = document.getElementById('stat-progress');
+  if (mode === 'trials') {
+    progEl.textContent = attempts + ' / ' + TRIAL_LIMIT;
+  } else if (mode === 'timed') {
+    var remSec = Math.max(0, Math.ceil((TIMED_MS - (performance.now() - sessionStart)) / 1000));
+    progEl.textContent = remSec + 's · ' + attempts + PilTrain.t(' done', ' 题');
+  } else {
+    progEl.textContent = PilTrain.t('Streak: ' + streak + ' · Total: ' + attempts, '连对: ' + streak + ' · 总题数: ' + attempts);
+  }
+
+  var acc = attempts > 0 ? Math.round((correctCount / attempts) * 100) : 100;
+  document.getElementById('stat-acc').textContent = PilTrain.t('Acc: ', '准确率: ') + acc + '%';
+  var avgRt = attempts > 0 ? Math.round(rtSum / attempts) + ' ms' : '—';
+  document.getElementById('stat-rt').textContent = PilTrain.t('Avg: ', '均时: ') + avgRt;
+}
+
+function answer(userTrue) {
+  if (!sessionRunning) return;
+  var rt = performance.now() - stimStart;
+  attempts++;
+  rtSum += rt;
+
+  var boxEl = document.getElementById(activeBox === 0 ? 'blockup' : 'blockdown');
+  var fb = document.getElementById('feedback');
+
+  if (userTrue === bRight) {
+    correctCount++;
+    streak++;
+    boxEl.classList.remove('is-error');
+    boxEl.classList.add('is-ok');
+    setTimeout(function () { boxEl.classList.remove('is-ok'); }, 180);
+    fb.textContent = PilTrain.t('Correct · ' + Math.round(rt) + ' ms', '正确 · ' + Math.round(rt) + ' ms');
+    fb.className = 'md-feedback md-feedback--ok';
+    PilTrain.beep('ok');
+
+    if (mode === 'trials' && attempts >= TRIAL_LIMIT) {
+      finishSession();
+      return;
+    }
+    nextStimulus();
+  } else {
+    streak = 0;
+    boxEl.classList.remove('is-error');
+    void boxEl.offsetWidth;
+    boxEl.classList.add('is-error');
+    fb.textContent = PilTrain.t('Incorrect — check the rule', '判断有误，请核对位置规则');
+    fb.className = 'md-feedback md-feedback--err';
+    PilTrain.beep('err');
+
+    if (mode === 'trials' && attempts >= TRIAL_LIMIT) {
+      finishSession();
+      return;
+    }
+    if (mode !== 'free') {
+      nextStimulus();
+    }
+  }
+  updateHud();
+}
+
+function timerLoop(now) {
+  if (!sessionRunning || mode !== 'timed') return;
+  animId = requestAnimationFrame(timerLoop);
+  var elapsed = now - sessionStart;
+  var rem = Math.max(0, TIMED_MS - elapsed);
+  document.getElementById('timer-fill').style.width = ((rem / TIMED_MS) * 100).toFixed(1) + '%';
+  updateHud();
+  if (rem <= 0) {
+    finishSession();
+  }
+}
+
+function finishSession() {
+  sessionRunning = false;
+  if (animId) cancelAnimationFrame(animId);
+  animId = null;
+
+  var acc = attempts > 0 ? Math.round((correctCount / attempts) * 100) : 0;
+  var avgRt = attempts > 0 ? Math.round(rtSum / attempts) : 0;
+
+  document.getElementById('session-play').style.display = 'none';
+  var res = document.getElementById('session-result');
+  res.style.display = 'block';
+  res.innerHTML =
+    '<div class="md-result-hero">' +
+      '<span class="md-badge md-badge--tertiary">' + PilTrain.t('Practice Complete', '练习完成') + '</span>' +
+      '<div class="md-result-score md-mt-1">' + acc + '%</div>' +
+      '<div class="md-result-sub">' + correctCount + ' / ' + attempts + PilTrain.t(' accurate · Avg ', ' 正确 · 平均反应时 ') + avgRt + ' ms</div>' +
+    '</div>' +
+    '<div class="md-btn-stack">' +
+      '<button type="button" class="md-btn md-btn--filled md-btn--lg md-btn--block" onclick="startSession()">' + PilTrain.t('Play Again', '再来一轮') + '</button>' +
+    '</div>';
+}
+
+document.addEventListener('keydown', function (e) {
+  if (!sessionRunning) return;
+  if (e.key === 'ArrowLeft' || e.key === 't' || e.key === 'T' || e.key === 'a' || e.key === 'A') {
+    e.preventDefault();
+    answer(true);
+  } else if (e.key === 'ArrowRight' || e.key === 'f' || e.key === 'F' || e.key === 'd' || e.key === 'D') {
+    e.preventDefault();
+    answer(false);
+  }
+});
+
+window.addEventListener('piltrain:langchange', function () {
+  if (sessionRunning) updateHud();
+});
+
+startSession();
+</script>
 </body>
 </html>

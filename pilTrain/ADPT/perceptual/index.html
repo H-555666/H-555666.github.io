@@ -1,139 +1,612 @@
 ﻿<!doctype html>
-<html lang="en" class="lang-en">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Perceptual Speed - ADPT</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0">
-<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="../../assets/md3.css">
+<script src="../../assets/app.js"></script>
 <style>
-*,*::before,*::after{box-sizing:border-box;}
-body{font-size:clamp(10px,1.6vw,16px);font-family:"Microsoft YaHei",Arial;background:#080810;color:#ccc;margin:0;padding:0;overflow-x:hidden;user-select:none;-webkit-user-select:none;}
-#wrap{max-width:90vw;width:100%;margin:0 auto;padding:clamp(6px,1vw,12px);}
-h1{font-size:clamp(1rem,2.2vw,1.5rem);color:#88ccff;text-align:center;margin:6px 0;}
-#screen-intro,#screen-play,#screen-result{display:none;}
-#screen-intro.active,#screen-play.active,#screen-result.active{display:block;}
-.intro-text{font-size:clamp(0.7rem,1.2vw,0.88rem);color:#8899aa;line-height:1.6;margin:8px 0;text-align:center;}
-.intro-text strong{color:#aaccdd;}
-.btn{display:block;width:100%;max-width:min(300px,50vw);margin:12px auto;padding:clamp(8px,1.4vw,14px);border-radius:8px;font-size:clamp(0.8rem,1.3vw,1rem);text-align:center;cursor:pointer;border:none;color:#dde;box-sizing:border-box;}
-.btn-start{background:linear-gradient(135deg,#1a5a3c,#2a8a5c);}
-.btn-back{background:#1a1a2e;border:1px solid #334;color:#667;font-size:clamp(0.7rem,1.1vw,0.82rem);padding:8px;max-width:min(300px,50vw);text-decoration:none;display:block;margin:8px auto;}
-#timer-bar{display:none;width:100%;height:3px;background:#1a1a2e;border-radius:2px;margin:4px 0;overflow:hidden;}
-#timer-fill{height:100%;background:linear-gradient(90deg,#2a8a5c,#88cc44);transition:width 0.2s;}
-.duration-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0;}
-.dur-btn{padding:6px 12px;border-radius:4px;border:1px solid #334;background:#0e0e18;color:#889;font-size:0.78rem;cursor:pointer;}
-.dur-btn.sel{border-color:#4488aa;color:#88ccff;background:#111a24;}
-.cn-toggle{position:fixed;top:6px;right:10px;z-index:20;font-size:0.68rem;background:#0e0e18;border:1px solid #334;color:#556;padding:3px 8px;border-radius:3px;cursor:pointer;}
-.cn-line{display:none;}html.lang-cn .cn-line{display:inline;}html.lang-cn .en-line{display:none;}
-#digit-pair{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,20px);margin:16px 0;flex-wrap:wrap;}
-.digit-str{font-size:clamp(1.2rem,2.5vw,1.8rem);font-family:"Courier New",monospace;color:#ccddff;letter-spacing:3px;padding:clamp(8px,1.5vw,14px) clamp(12px,2vw,20px);background:#0a0a18;border:2px solid #1e1e2e;border-radius:8px;word-break:break-all;}
-.digit-label{text-align:center;font-size:0.7rem;color:#556;margin-top:3px;}
-#digit-buttons{display:flex;gap:clamp(16px,3vw,40px);justify-content:center;flex-wrap:wrap;}
-.match-btn{padding:clamp(8px,1.5vw,14px) clamp(20px,4vw,40px);border-radius:8px;font-size:clamp(0.9rem,1.5vw,1.1rem);cursor:pointer;border:2px solid;min-width:clamp(80px,15vw,120px);text-align:center;}
-.match-btn.match{border-color:#33aa44;color:#33aa44;background:#0a1a0a;}
-.match-btn.no{border-color:#aa3333;color:#aa3333;background:#1a0a0a;}
-.question-counter{text-align:center;font-size:0.75rem;color:#556;margin:3px 0;}
-.phase-label{text-align:center;font-size:0.8rem;color:#88aacc;margin:6px 0;}
-#gauge-grid{display:grid;gap:clamp(6px,1vw,12px);justify-content:center;margin:10px auto;max-width:min(500px,85vw);}
-#gauge-grid.col3{grid-template-columns:repeat(3,minmax(60px,1fr));}
-#gauge-grid.col4{grid-template-columns:repeat(4,minmax(55px,1fr));}
-.gauge-cell{aspect-ratio:1;cursor:pointer;position:relative;max-width:100px;}
-.gauge-cell canvas{width:100%;height:100%;display:block;}
-.result-summary{text-align:center;font-size:0.88rem;color:#aac;line-height:2;}
-.result-summary .big{font-size:clamp(1.3rem,2.5vw,1.8rem);color:#88ccff;font-weight:bold;}
-.feedback{text-align:center;font-size:1.1rem;height:24px;line-height:24px;margin:6px 0;}
+.digit-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+.digit-card {
+  padding: 16px;
+  border-radius: var(--md-sys-shape-md);
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1.5px solid var(--md-sys-color-outline-variant);
+  text-align: center;
+}
+.digit-card__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-bottom: 6px;
+}
+.digit-card__str {
+  font-family: var(--md-font-mono);
+  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--md-sys-color-primary);
+  word-break: break-all;
+}
+.gauge-grid {
+  display: grid;
+  gap: 10px;
+  margin: 12px auto 0;
+  max-width: 440px;
+}
+.gauge-grid.col3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 340px;
+}
+.gauge-grid.col4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.gauge-cell {
+  aspect-ratio: 1;
+  padding: 6px;
+  border-radius: var(--md-sys-shape-md);
+  border: 1.5px solid var(--cockpit-border);
+  background: var(--cockpit-bg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.gauge-cell:hover {
+  border-color: var(--md-sys-color-primary);
+}
+.gauge-cell canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.gauge-cell.is-found {
+  border-color: var(--md-sys-color-tertiary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-sys-color-tertiary) 40%, transparent);
+}
+.gauge-cell.is-wrong {
+  border-color: var(--md-sys-color-error);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-sys-color-error) 45%, transparent);
+}
 </style>
 </head>
 <body>
-<button class="cn-toggle" id="cn-toggle" onclick="toggleCN()">CN/EN</button>
-<div id="wrap">
-<h1>Perceptual Speed <span class="en-line">and</span> Accuracy</h1>
-<div id="screen-intro" class="active">
-<p class="intro-text">
-<span class="en-line"><strong>Part 1 - Digit Matching:</strong> Two strings flash for 2 sec. Match or No? 10 rounds.</span><span class="cn-line"><strong>第一部分：</strong>两组字符闪现2秒。判断是否一致。10轮。</span><br>
-<span class="en-line"><strong>Part 2 - Gauge Scan:</strong> Find the red-zone gauge(s) and click them. 10 rounds, 3 sec each.</span><span class="cn-line"><strong>第二部分：</strong>找出红区仪表并点击。10轮，每题3秒。</span>
-</p>
-<div class="duration-row">
-<span style="color:#667;font-size:0.75rem;">Duration:</span>
-<button class="dur-btn sel" data-dur="2">2 min</button><button class="dur-btn" data-dur="1">1 min</button><button class="dur-btn" data-dur="3">3 min</button><button class="dur-btn" data-dur="5">5 min</button>
-<label style="font-size:0.7rem;color:#667;display:flex;align-items:center;gap:3px;margin-left:4px;"><input type="checkbox" id="show-timer" onchange="toggleTimer()"> Show timer</label>
-</div>
-<button class="btn btn-start" onclick="startTest()">Start Test</button>
-<a class="btn btn-back" href="../" style="display:block;text-decoration:none;" id="back-btn">Back to ADPT</a>
-</div>
-<div id="screen-play">
-<div id="timer-bar"><div id="timer-fill"></div></div>
-<div class="question-counter" id="q-counter"></div><div class="phase-label" id="phase-label"></div><div class="feedback" id="feedback"></div>
-<div id="digit-view" style="display:none;"><div id="digit-pair"><div><div class="digit-str" id="digit1"></div><div class="digit-label">A</div></div><div><div class="digit-str" id="digit2"></div><div class="digit-label">B</div></div></div><div id="digit-buttons"><div class="match-btn match" onclick="answerDigit(true)">MATCH</div><div class="match-btn no" onclick="answerDigit(false)">NO</div></div></div>
-<div id="gauge-view" style="display:none;"><div id="gauge-grid" class="col3"></div></div>
-</div>
-<div id="screen-result">
-<div class="result-summary" id="result-text"></div>
-<button class="btn btn-start" onclick="goIntro()">Retry</button>
-<a class="btn btn-back" href="../" style="display:block;text-decoration:none;" id="back-btn2">Back to ADPT</a>
-</div>
-</div>
+<header id="topbar"></header>
+
+<main class="md-page md-page--narrow">
+  <section id="screen-intro" class="md-screen is-active">
+    <div class="md-card md-card--elevated">
+      <ul class="md-intro-list">
+        <li>
+          <span data-lang-only="en"><strong>Part 1 — Code Matching:</strong> Compare pairs A and B within <strong>2.8 seconds</strong> (watch out for lookalikes like 0/O, 5/S, 8/B and adjacent swaps). Use <span class="md-kbd">Y</span> / <span class="md-kbd">→</span> for Match or <span class="md-kbd">N</span> / <span class="md-kbd">←</span> for Different.</span>
+          <span data-lang-only="cn"><strong>第一部分 — 字符对校：</strong>在 <strong>2.8 秒</strong>内判断 A、B 两组代码是否完全一致（注意 0/O、5/S、8/B 等形近字及相邻换位）。可用 <span class="md-kbd">Y</span> / <span class="md-kbd">→</span> 选一致，<span class="md-kbd">N</span> / <span class="md-kbd">←</span> 选不一致。</span>
+        </li>
+        <li>
+          <span data-lang-only="en"><strong>Part 2 — Gauge Scanning:</strong> Spot and click all gauges whose needle is inside the <span style="color:var(--md-sys-color-error);font-weight:600;">red zone</span> (1–3 faults per round; some normal needles sit right near the boundary).</span>
+          <span data-lang-only="cn"><strong>第二部分 — 仪表扫视：</strong>快速找出并点击所有指针位于<span style="color:var(--md-sys-color-error);font-weight:600;">红区</span>的异常仪表（每轮 1–3 个，部分正常指针会紧贴红区边缘）。</span>
+        </li>
+      </ul>
+
+      <div class="md-config-group">
+        <div class="md-config-row">
+          <span class="md-config-label">
+            <span data-lang-only="en">Rounds per part</span>
+            <span data-lang-only="cn">每部分轮次</span>
+          </span>
+          <div class="md-segmented" id="rounds-group">
+            <button type="button" class="md-seg-btn" data-rounds="5">5 + 5</button>
+            <button type="button" class="md-seg-btn is-selected" data-rounds="10">10 + 10</button>
+            <button type="button" class="md-seg-btn" data-rounds="15">15 + 15</button>
+          </div>
+        </div>
+
+        <label class="md-switch">
+          <input type="checkbox" id="show-timer" checked>
+          <span class="md-switch__track"><span class="md-switch__thumb"></span></span>
+          <span data-lang-only="en">Show round timer bar</span>
+          <span data-lang-only="cn">显示每轮倒计时条</span>
+        </label>
+      </div>
+
+      <div class="md-btn-stack">
+        <button type="button" class="md-btn md-btn--filled md-btn--lg md-btn--block" onclick="startTest()">
+          <span data-lang-only="en">Start Practice</span>
+          <span data-lang-only="cn">开始练习</span>
+        </button>
+        <a class="md-btn md-btn--outlined md-btn--block" href="../" id="back-btn">
+          <span data-lang-only="en">Back to ADPT</span>
+          <span data-lang-only="cn">返回列表</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-play" class="md-screen">
+    <div class="md-progress" id="timer-bar" style="margin-bottom:10px;">
+      <div class="md-progress__bar" id="timer-fill"></div>
+    </div>
+    <div class="md-hud-bar">
+      <span class="md-badge" id="phase-label">Part 1</span>
+      <div class="md-feedback" id="feedback" style="margin:0;"></div>
+      <span class="md-muted md-tabular" style="font-size:0.85rem;" id="q-counter">1 / 10</span>
+    </div>
+
+    <div id="digit-view" class="md-card" style="display:none;">
+      <div class="digit-pair">
+        <div class="digit-card">
+          <div class="digit-card__label">CODE A</div>
+          <div class="digit-card__str" id="digit1"></div>
+        </div>
+        <div class="digit-card">
+          <div class="digit-card__label">CODE B</div>
+          <div class="digit-card__str" id="digit2"></div>
+        </div>
+      </div>
+      <div class="md-btn-row">
+        <button type="button" class="md-btn md-btn--danger md-btn--lg" style="min-width:136px;" onclick="answerDigit(false)">
+          <span data-lang-only="en">DIFFERENT (N)</span>
+          <span data-lang-only="cn">不一致 (N)</span>
+        </button>
+        <button type="button" class="md-btn md-btn--success md-btn--lg" style="min-width:136px;" onclick="answerDigit(true)">
+          <span data-lang-only="en">MATCH (Y)</span>
+          <span data-lang-only="cn">一致 (Y)</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="gauge-view" class="md-card" style="display:none;">
+      <div id="gauge-hint" class="md-text-center md-muted" style="font-size:0.86rem;"></div>
+      <div id="gauge-grid" class="gauge-grid col3"></div>
+    </div>
+  </section>
+
+  <section id="screen-result" class="md-screen">
+    <div class="md-card md-card--elevated">
+      <div id="result-text"></div>
+      <div class="md-btn-stack">
+        <button type="button" class="md-btn md-btn--filled md-btn--lg md-btn--block" id="next-all-btn" style="display:none;" onclick="continueAllPractice()">
+          <span data-lang-only="en">Next Drill</span>
+          <span data-lang-only="cn">下一项练习</span>
+        </button>
+        <button type="button" class="md-btn md-btn--tonal md-btn--block" id="retry-btn" onclick="goIntro()">
+          <span data-lang-only="en">Practice Again</span>
+          <span data-lang-only="cn">再练一次</span>
+        </button>
+        <a class="md-btn md-btn--outlined md-btn--block" href="../" id="back-btn2">
+          <span data-lang-only="en">Back to ADPT</span>
+          <span data-lang-only="cn">返回列表</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
 <script>
-var ALL_MODE=window.location.search.indexOf('all=1')>=0;
-if(ALL_MODE){document.getElementById('back-btn').style.display='none';document.getElementById('back-btn2').style.display='none';document.getElementById('back-btn2').textContent='Continue';document.getElementById('back-btn2').style.display='block';document.getElementById('back-btn2').href='../all-practice/?continue=1';}
-(function(){var ua=navigator.userAgent.toLowerCase();if(ua.indexOf('micromessenger')>=0||ua.indexOf('safari')>=0&&ua.indexOf('chrome')<0){document.documentElement.classList.add('lang-cn');}})();
-function toggleTimer(){document.getElementById('timer-bar').style.display=document.getElementById('show-timer').checked?'block':'none';}
-function toggleCN(){document.documentElement.classList.toggle('lang-cn');}
-var testDuration=120;var durs={1:60,2:120,3:180,5:300};
-document.querySelectorAll('.dur-btn').forEach(function(b){b.onclick=function(){document.querySelectorAll('.dur-btn').forEach(function(x){x.classList.remove('sel');});b.classList.add('sel');testDuration=durs[parseInt(b.dataset.dur)];};});
-var TOTAL_PER_PHASE=10,DIGIT_TIME=2000,GAUGE_TIME=3000;
-var phase=0,round=0,answered=false,deadline=0;
-var digitCorrect=0,gaugeCorrect=0,gaugeTotal=0;var digitMatch=false;
-var testRunning=false,animId=null;
-function goIntro(){testRunning=false;if(animId)cancelAnimationFrame(animId);showScreen("screen-intro");}
-function showScreen(id){['screen-intro','screen-play','screen-result'].forEach(function(s){document.getElementById(s).classList.remove('active');});document.getElementById(id).classList.add('active');}
-function startTest(){phase=0;round=0;digitCorrect=0;gaugeCorrect=0;gaugeTotal=0;testRunning=true;showScreen('screen-play');if(document.getElementById('show-timer').checked)document.getElementById('timer-bar').style.display='block';document.getElementById('phase-label').textContent='Part 1: Digit Matching';document.getElementById('digit-view').style.display='block';document.getElementById('gauge-view').style.display='none';document.getElementById('feedback').textContent='';nextDigitQuestion();}
-function nextDigitQuestion(){if(round>=TOTAL_PER_PHASE){startGaugePhase();return;}round++;answered=false;document.getElementById('q-counter').textContent='Part 1: '+round+' / '+TOTAL_PER_PHASE;var len=8+Math.floor(Math.random()*4);var chars='0123456789ABCDEFGH';var str='';for(var i=0;i<len;i++)str+=chars[Math.floor(Math.random()*chars.length)];digitMatch=Math.random()<0.5;var str2;if(digitMatch){str2=str;}else{str2=str.split('');var pos=Math.floor(Math.random()*len);var c;do{c=chars[Math.floor(Math.random()*chars.length)];}while(c===str2[pos]);str2[pos]=c;str2=str2.join('');}document.getElementById('digit1').textContent=str;document.getElementById('digit2').textContent=str2;document.getElementById('feedback').textContent='';deadline=performance.now()+DIGIT_TIME;if(animId)cancelAnimationFrame(animId);animId=requestAnimationFrame(timerLoop);}
-function answerDigit(userMatch){if(answered||phase!==0)return;answered=true;if(userMatch===digitMatch){digitCorrect++;document.getElementById('feedback').textContent='OK';document.getElementById('feedback').style.color='#88cc44';}else{document.getElementById('feedback').textContent='X';document.getElementById('feedback').style.color='#ff4444';}setTimeout(nextDigitQuestion,600);}
-function startGaugePhase(){phase=1;round=0;gaugeCorrect=0;gaugeTotal=0;document.getElementById('phase-label').textContent='Part 2: Gauge Scanning';document.getElementById('digit-view').style.display='none';document.getElementById('gauge-view').style.display='block';document.getElementById('feedback').textContent='';nextGaugeQuestion();}
-function nextGaugeQuestion(){
-    if(round>=TOTAL_PER_PHASE){endTest();return;}
-    round++;answered=false;
-    document.getElementById('q-counter').textContent='Part 2: '+round+' / '+TOTAL_PER_PHASE;
-    var grid=document.getElementById('gauge-grid');var size=(round<=5)?3:4;grid.className=(size===3)?'col3':'col4';grid.innerHTML='';
-    var numFaults=1+(Math.random()<0.3?1:0);var total=size*size;
-    var allIdx=[];for(var i=0;i<total;i++)allIdx.push(i);
-    for(var i=allIdx.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=allIdx[i];allIdx[i]=allIdx[j];allIdx[j]=tmp;}
-    var faultIdxSet=new Set(allIdx.slice(0,numFaults));
-    var gaugeFaults=[];
-    for(var i=0;i<total;i++){
-        var cell=document.createElement('div');cell.className='gauge-cell';
-        var cv=document.createElement('canvas');cv.width=cv.height=80;cell.appendChild(cv);
-        var isFault=faultIdxSet.has(i);
-        var rz=Math.random()*Math.PI*2;
-        drawGauge(cv.getContext('2d'),40,40,32,isFault,rz);
-        if(isFault){cell.dataset.fault='1';gaugeFaults.push(cell);}
-        cell.addEventListener('click',function(){if(answered||phase!==1)return;if(this.dataset.fault==='1'&&!this.dataset.clicked){this.dataset.clicked='1';gaugeCorrect++;}if(gaugeCorrect>=gaugeFaults.length){answered=true;document.getElementById('feedback').textContent='OK';document.getElementById('feedback').style.color='#88cc44';setTimeout(nextGaugeQuestion,600);}});
-        grid.appendChild(cell);
+var ALL_MODE = PilTrain.allPractice.isAllMode();
+PilTrain.renderTopBar({
+  backHref: '../',
+  allMode: ALL_MODE,
+  titleEn: 'Perceptual Speed',
+  titleCn: '知觉速度与校对'
+});
+
+if (ALL_MODE) {
+  document.getElementById('back-btn').style.display = 'none';
+  document.getElementById('retry-btn').style.display = 'none';
+  document.getElementById('back-btn2').style.display = 'none';
+  document.getElementById('next-all-btn').style.display = 'inline-flex';
+}
+
+var totalPerPhase = 10;
+var DIGIT_TIME = 2800;
+var GAUGE_TIME = 3800;
+var currentGaugeLimit = GAUGE_TIME;
+var usedCodes = new Set();
+var CONFUSABLES = {
+  '0': ['O', 'D', '8'], 'O': ['0', 'Q', 'D'], '1': ['I', '7'], 'I': ['1', 'L'],
+  '2': ['Z', '7'], 'Z': ['2', '7'], '3': ['8', 'B'], '5': ['S', '6'],
+  'S': ['5', '8'], '6': ['G', '8', '5'], 'G': ['6', 'C'], '8': ['B', '3', '0'],
+  'B': ['8', 'R'], 'C': ['G', 'O'], 'D': ['0', 'O'], 'E': ['F', 'B'],
+  'F': ['E', 'P'], 'M': ['N', 'W'], 'N': ['M', 'H'], 'P': ['R', 'F'],
+  'R': ['P', 'B'], 'U': ['V'], 'V': ['U', 'Y']
+};
+
+document.querySelectorAll('#rounds-group .md-seg-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('#rounds-group .md-seg-btn').forEach(function (b) { b.classList.remove('is-selected'); });
+    btn.classList.add('is-selected');
+    totalPerPhase = parseInt(btn.dataset.rounds, 10);
+  });
+});
+
+var phase = 0, round = 0, answered = false, deadline = 0;
+var digitCorrect = 0, digitMatch = false;
+var gaugeCorrect = 0, gaugeTotal = 0, gaugeFalseClicks = 0;
+var roundFound = 0, roundFaultCount = 0;
+var testRunning = false, animId = null, nextTimerId = null;
+var nextAllUrl = '../all-practice/?continue=1';
+
+function showScreen(id) {
+  ['screen-intro', 'screen-play', 'screen-result'].forEach(function (s) {
+    document.getElementById(s).classList.remove('is-active');
+  });
+  document.getElementById(id).classList.add('is-active');
+}
+
+function clearTimers() {
+  if (animId) cancelAnimationFrame(animId);
+  animId = null;
+  if (nextTimerId) clearTimeout(nextTimerId);
+  nextTimerId = null;
+}
+
+function goIntro() {
+  testRunning = false;
+  clearTimers();
+  showScreen('screen-intro');
+}
+
+function startTest() {
+  phase = 0;
+  round = 0;
+  digitCorrect = 0;
+  gaugeCorrect = 0;
+  gaugeTotal = 0;
+  gaugeFalseClicks = 0;
+  usedCodes = new Set();
+  testRunning = true;
+  clearTimers();
+
+  document.getElementById('timer-bar').style.display = document.getElementById('show-timer').checked ? 'block' : 'none';
+  document.getElementById('phase-label').textContent = PilTrain.t('Part 1 · Code Match', '第一部分 · 字符对校');
+  document.getElementById('digit-view').style.display = 'block';
+  document.getElementById('gauge-view').style.display = 'none';
+  showScreen('screen-play');
+  nextDigitQuestion();
+  animId = requestAnimationFrame(timerLoop);
+}
+
+function generateStructuredCode() {
+  var digits = '0123456789';
+  var letters = 'ABCDEFGHIKLMNOPRSTUVZ';
+  var style = Math.floor(Math.random() * 3);
+  var out = '';
+  if (style === 0) {
+    // Callsign/code style: LLNN-LLNN (9 chars)
+    for (var i = 0; i < 9; i++) {
+      if (i === 4) out += '-';
+      else if (i === 0 || i === 1 || i === 5 || i === 6) out += letters[Math.floor(Math.random() * letters.length)];
+      else out += digits[Math.floor(Math.random() * digits.length)];
+    }
+  } else if (style === 1) {
+    // Pure 9-10 digits (harder scan)
+    var len = 9 + Math.floor(Math.random() * 2);
+    for (var j = 0; j < len; j++) out += digits[Math.floor(Math.random() * digits.length)];
+  } else {
+    // Mixed 9-char alphanumeric including confusable chars
+    var mixed = '012356789BCDEFGMNOPRSUVZ';
+    for (var k = 0; k < 9; k++) out += mixed[Math.floor(Math.random() * mixed.length)];
+  }
+  return out;
+}
+
+function mutateCode(str) {
+  var arr = str.split('');
+  var roll = Math.random();
+  // 45%: visual lookalike substitution
+  if (roll < 0.45) {
+    var confIdx = [];
+    for (var i = 0; i < arr.length; i++) {
+      if (CONFUSABLES[arr[i]]) confIdx.push(i);
+    }
+    if (confIdx.length > 0) {
+      var pos = confIdx[Math.floor(Math.random() * confIdx.length)];
+      var opts = CONFUSABLES[arr[pos]];
+      arr[pos] = opts[Math.floor(Math.random() * opts.length)];
+      return arr.join('');
+    }
+  }
+  // 35%: adjacent character transposition (classic perception error)
+  if (roll < 0.80) {
+    var swapIdx = [];
+    for (var s = 0; s < arr.length - 1; s++) {
+      if (arr[s] !== '-' && arr[s + 1] !== '-' && arr[s] !== arr[s + 1]) swapIdx.push(s);
+    }
+    if (swapIdx.length > 0) {
+      var sp = swapIdx[Math.floor(Math.random() * swapIdx.length)];
+      var tmp = arr[sp]; arr[sp] = arr[sp + 1]; arr[sp + 1] = tmp;
+      return arr.join('');
+    }
+  }
+  // Fallback: interior same-class character mutation
+  var validPos = [];
+  for (var v = 1; v < arr.length - 1; v++) {
+    if (arr[v] !== '-') validPos.push(v);
+  }
+  var p = validPos[Math.floor(Math.random() * validPos.length)];
+  var isDig = /[0-9]/.test(arr[p]);
+  var pool = isDig ? '0123456789' : 'ABCDEFGHKLMNOPRSTUVZ';
+  var ch;
+  do { ch = pool[Math.floor(Math.random() * pool.length)]; } while (ch === arr[p]);
+  arr[p] = ch;
+  return arr.join('');
+}
+
+function nextDigitQuestion() {
+  if (!testRunning) return;
+  if (round >= totalPerPhase) {
+    startGaugePhase();
+    return;
+  }
+  round++;
+  answered = false;
+  document.getElementById('q-counter').textContent = round + ' / ' + totalPerPhase;
+  var fb = document.getElementById('feedback');
+  fb.textContent = '';
+  fb.className = 'md-feedback';
+
+  var str = '';
+  for (var t = 0; t < 20; t++) {
+    str = generateStructuredCode();
+    if (!usedCodes.has(str)) break;
+  }
+  usedCodes.add(str);
+
+  digitMatch = Math.random() < 0.5;
+  var str2 = digitMatch ? str : mutateCode(str);
+  document.getElementById('digit1').textContent = str;
+  document.getElementById('digit2').textContent = str2;
+  deadline = performance.now() + DIGIT_TIME;
+}
+
+function answerDigit(userMatch) {
+  if (!testRunning || answered || phase !== 0) return;
+  answered = true;
+  var fb = document.getElementById('feedback');
+  if (userMatch === digitMatch) {
+    digitCorrect++;
+    fb.textContent = PilTrain.t('Match OK', '判断正确');
+    fb.className = 'md-feedback md-feedback--ok';
+    PilTrain.beep('ok');
+  } else {
+    fb.textContent = PilTrain.t('Mismatch', '判断错误');
+    fb.className = 'md-feedback md-feedback--err';
+    PilTrain.beep('err');
+  }
+  nextTimerId = setTimeout(nextDigitQuestion, 550);
+}
+
+function startGaugePhase() {
+  phase = 1;
+  round = 0;
+  document.getElementById('phase-label').textContent = PilTrain.t('Part 2 · Gauge Scan', '第二部分 · 仪表扫视');
+  document.getElementById('digit-view').style.display = 'none';
+  document.getElementById('gauge-view').style.display = 'block';
+  nextGaugeQuestion();
+}
+
+function nextGaugeQuestion() {
+  if (!testRunning) return;
+  if (round >= totalPerPhase) {
+    endTest();
+    return;
+  }
+  round++;
+  answered = false;
+  roundFound = 0;
+  document.getElementById('q-counter').textContent = round + ' / ' + totalPerPhase;
+  var fb = document.getElementById('feedback');
+  fb.textContent = '';
+  fb.className = 'md-feedback';
+
+  var grid = document.getElementById('gauge-grid');
+  var size = (round <= Math.ceil(totalPerPhase / 2)) ? 3 : 4;
+  grid.className = 'gauge-grid ' + (size === 3 ? 'col3' : 'col4');
+  grid.innerHTML = '';
+
+  var numFaults;
+  if (size === 3) {
+    numFaults = Math.random() < 0.4 ? 2 : 1;
+    currentGaugeLimit = 3500;
+  } else {
+    var rF = Math.random();
+    numFaults = rF < 0.25 ? 1 : (rF < 0.75 ? 2 : 3);
+    currentGaugeLimit = 4200;
+  }
+  roundFaultCount = numFaults;
+  gaugeTotal += numFaults;
+
+  document.getElementById('gauge-hint').textContent = PilTrain.t(
+    'Tap ' + numFaults + ' red-zone gauge' + (numFaults > 1 ? 's' : ''),
+    '请点击本轮 ' + numFaults + ' 个处于红区的异常仪表'
+  );
+
+  var total = size * size;
+  var allIdx = [];
+  for (var i = 0; i < total; i++) allIdx.push(i);
+  for (var k = allIdx.length - 1; k > 0; k--) {
+    var j = Math.floor(Math.random() * (k + 1));
+    var tmp = allIdx[k]; allIdx[k] = allIdx[j]; allIdx[j] = tmp;
+  }
+  var faultIdxSet = new Set(allIdx.slice(0, numFaults));
+
+  for (var idx = 0; idx < total; idx++) {
+    var cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'gauge-cell';
+    var cv = document.createElement('canvas');
+    cell.appendChild(cv);
+
+    var isFault = faultIdxSet.has(idx);
+    var isNearEdge = !isFault && Math.random() < 0.35;
+    var rz = Math.random() * Math.PI * 2;
+    drawGauge(cv, isFault, rz, isNearEdge);
+    if (isFault) cell.dataset.fault = '1';
+
+    cell.addEventListener('click', function () {
+      if (!testRunning || answered || phase !== 1) return;
+      if (this.dataset.fault === '1') {
+        if (this.dataset.clicked === '1') return;
+        this.dataset.clicked = '1';
+        this.classList.add('is-found');
+        roundFound++;
+        gaugeCorrect++;
+        PilTrain.beep('ok');
+        if (roundFound >= roundFaultCount) {
+          answered = true;
+          fb.textContent = PilTrain.t('Found!', '已全部找出');
+          fb.className = 'md-feedback md-feedback--ok';
+          nextTimerId = setTimeout(nextGaugeQuestion, 500);
         }
-    gaugeTotal+=numFaults;document.getElementById('feedback').textContent='';
-    deadline=performance.now()+GAUGE_TIME;if(animId)cancelAnimationFrame(animId);animId=requestAnimationFrame(timerLoop);
-    }
-function drawGauge(ctx,cx,cy,r,isFault,redZoneAngle){
-    ctx.clearRect(0,0,80,80);
-    ctx.fillStyle='#0a0a18';ctx.strokeStyle='#334';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();ctx.stroke();
-    var rz=redZoneAngle,rzW=0.45;
-    ctx.strokeStyle='#33aa44';ctx.lineWidth=4;ctx.beginPath();ctx.arc(cx,cy,r-4,rz+rzW-Math.PI/2,rz+Math.PI*2-rzW-Math.PI/2);ctx.stroke();
-    ctx.strokeStyle='#ff4444';ctx.lineWidth=4;ctx.beginPath();ctx.arc(cx,cy,r-4,rz-rzW-Math.PI/2,rz+rzW-Math.PI/2);ctx.stroke();
-    var angle=isFault?rz+(Math.random()-0.5)*0.3:(rz+Math.PI+(Math.random()-0.5)*(Math.PI-rzW-0.4));
-    if(angle>Math.PI)angle-=Math.PI*2;if(angle<-Math.PI)angle+=Math.PI*2;
-    ctx.strokeStyle='#aaccff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.sin(angle)*(r-8),cy-Math.cos(angle)*(r-8));ctx.stroke();
-    ctx.fillStyle='#aaccff';ctx.beginPath();ctx.arc(cx,cy,3,0,Math.PI*2);ctx.fill();
-    }
-function timerLoop(now){if(!testRunning)return;animId=requestAnimationFrame(timerLoop);var rem=Math.max(0,deadline-now);var timeLimit=phase===0?DIGIT_TIME:GAUGE_TIME;document.getElementById('timer-fill').style.width=(rem/timeLimit*100).toFixed(1)+'%';if(rem<=0&&!answered){answered=true;document.getElementById('feedback').textContent='TIME';document.getElementById('feedback').style.color='#ffaa00';if(phase===0)setTimeout(nextDigitQuestion,500);else setTimeout(nextGaugeQuestion,500);}}
-document.addEventListener('keydown',function(e){if(!testRunning||answered)return;if(phase===0){if(e.key==='y'||e.key==='Y'||e.key==='ArrowRight')answerDigit(true);if(e.key==='n'||e.key==='N'||e.key==='ArrowLeft')answerDigit(false);}});
-function endTest(){
-    testRunning=false;if(animId)cancelAnimationFrame(animId);var digitPct=Math.round(digitCorrect/TOTAL_PER_PHASE*100);var gaugePct=gaugeTotal>0?Math.round(gaugeCorrect/gaugeTotal*100):0;var totalScore=Math.round(digitPct*0.5+gaugePct*0.5);
-    var html='<div class="big">Score: '+totalScore+'%</div>';html+='Digit Matching: '+digitCorrect+'/'+TOTAL_PER_PHASE+' ('+digitPct+'%)<br>';html+='Gauge Scanning: '+gaugeCorrect+'/'+gaugeTotal+' faults found ('+gaugePct+'%)';
-    document.getElementById('result-text').innerHTML=html;showScreen('screen-result');
-    var raw=localStorage.getItem('adpt_perceptual');var arr=raw?JSON.parse(raw):[];arr.unshift({score:totalScore,ts:Date.now()});if(arr.length>20)arr=arr.slice(0,20);localStorage.setItem('adpt_perceptual',JSON.stringify(arr));
-    if(ALL_MODE){var seq=JSON.parse(sessionStorage.getItem('adpt_all_seq')||'[]'),results=JSON.parse(sessionStorage.getItem('adpt_all_results')||'[]'),idx=parseInt(sessionStorage.getItem('adpt_all_idx')||'0');results.push({id:'perceptual',score:totalScore});sessionStorage.setItem('adpt_all_results',JSON.stringify(results));sessionStorage.setItem('adpt_all_idx',String(idx+1));window.location.href='../all-practice/?continue=1';}
-    }
-showScreen('screen-intro');
+      } else {
+        gaugeFalseClicks++;
+        this.classList.add('is-wrong');
+        var self = this;
+        setTimeout(function () { self.classList.remove('is-wrong'); }, 320);
+        fb.textContent = PilTrain.t('Normal gauge', '该仪表正常');
+        fb.className = 'md-feedback md-feedback--err';
+        PilTrain.beep('err');
+      }
+    });
+    grid.appendChild(cell);
+  }
+
+  deadline = performance.now() + currentGaugeLimit;
+}
+
+function drawGauge(canvas, isFault, redZoneAngle, nearEdge) {
+  var setup = PilTrain.setupCanvas(canvas, 84, 84);
+  var ctx = setup.ctx;
+  var cx = 42, cy = 42, r = 34;
+
+  ctx.clearRect(0, 0, 84, 84);
+  ctx.fillStyle = '#0D1520';
+  ctx.strokeStyle = '#364960';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  var rz = redZoneAngle, rzW = 0.45;
+  ctx.strokeStyle = '#43B878';
+  ctx.lineWidth = 4.5;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r - 5, rz + rzW - Math.PI / 2, rz + Math.PI * 2 - rzW - Math.PI / 2);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#FF5544';
+  ctx.lineWidth = 4.5;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r - 5, rz - rzW - Math.PI / 2, rz + rzW - Math.PI / 2);
+  ctx.stroke();
+
+  var angle;
+  if (isFault) {
+    angle = rz + (Math.random() - 0.5) * 0.55;
+  } else if (nearEdge) {
+    // Sit close outside the red-zone edge so user must inspect carefully
+    var side = Math.random() < 0.5 ? 1 : -1;
+    angle = rz + side * (rzW + 0.22 + Math.random() * 0.25);
+  } else {
+    angle = rz + Math.PI + (Math.random() - 0.5) * (Math.PI - rzW - 0.45);
+  }
+  ctx.strokeStyle = '#D1E4FF';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(cx + Math.sin(angle) * (r - 9), cy - Math.cos(angle) * (r - 9));
+  ctx.stroke();
+
+  ctx.fillStyle = '#9ECAFF';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 3.2, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function timerLoop(now) {
+  if (!testRunning) return;
+  animId = requestAnimationFrame(timerLoop);
+  if (answered) return;
+  var rem = Math.max(0, deadline - now);
+  var timeLimit = phase === 0 ? DIGIT_TIME : currentGaugeLimit;
+  document.getElementById('timer-fill').style.width = (rem / timeLimit * 100).toFixed(1) + '%';
+  if (rem <= 0) {
+    answered = true;
+    var fb = document.getElementById('feedback');
+    fb.textContent = PilTrain.t('Time Up', '超时');
+    fb.className = 'md-feedback md-feedback--warn';
+    PilTrain.beep('err');
+    nextTimerId = setTimeout(phase === 0 ? nextDigitQuestion : nextGaugeQuestion, 500);
+  }
+}
+
+document.addEventListener('keydown', function (e) {
+  if (!testRunning || answered || phase !== 0) return;
+  if (e.key === 'y' || e.key === 'Y' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    answerDigit(true);
+  } else if (e.key === 'n' || e.key === 'N' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    answerDigit(false);
+  }
+});
+
+function endTest() {
+  testRunning = false;
+  clearTimers();
+  var digitPct = Math.round((digitCorrect / totalPerPhase) * 100);
+  var gaugeDenom = Math.max(1, gaugeTotal + gaugeFalseClicks);
+  var gaugePct = Math.round((gaugeCorrect / gaugeDenom) * 100);
+  var totalScore = Math.round(digitPct * 0.5 + gaugePct * 0.5);
+
+  function renderResult() {
+    document.getElementById('result-text').innerHTML =
+      '<div class="md-result-hero">' +
+        '<span class="md-badge">' + PilTrain.t('Practice Complete', '练习完成') + '</span>' +
+        '<div class="md-result-score md-mt-1">' + totalScore + '%</div>' +
+        '<div class="md-result-sub">' + PilTrain.t('Session Score', '本次得分') + '</div>' +
+      '</div>' +
+      '<div class="md-stat-grid">' +
+        '<div class="md-stat-card">' +
+          '<div class="md-stat-card__label">' + PilTrain.t('Code Matching', '字符对校') + '</div>' +
+          '<div class="md-stat-card__value">' + digitPct + '%</div>' +
+          '<div class="md-stat-card__sub">' + digitCorrect + ' / ' + totalPerPhase + '</div>' +
+        '</div>' +
+        '<div class="md-stat-card">' +
+          '<div class="md-stat-card__label">' + PilTrain.t('Gauge Scanning', '仪表扫视') + '</div>' +
+          '<div class="md-stat-card__value">' + gaugePct + '%</div>' +
+          '<div class="md-stat-card__sub">' + gaugeCorrect + '/' + gaugeTotal + PilTrain.t(' faults', ' 故障') + (gaugeFalseClicks > 0 ? (' · ' + gaugeFalseClicks + PilTrain.t(' wrong', ' 误点')) : '') + '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  renderResult();
+  window._lastResultRender = renderResult;
+  showScreen('screen-result');
+
+  PilTrain.storage.saveResult('perceptual', totalScore);
+  if (ALL_MODE) {
+    nextAllUrl = PilTrain.allPractice.recordTestResult('perceptual', totalScore);
+  }
+}
+
+function continueAllPractice() {
+  window.location.href = nextAllUrl;
+}
+
+window.addEventListener('piltrain:langchange', function () {
+  if (window._lastResultRender && document.getElementById('screen-result').classList.contains('is-active')) {
+    window._lastResultRender();
+  }
+});
 </script>
 </body>
 </html>

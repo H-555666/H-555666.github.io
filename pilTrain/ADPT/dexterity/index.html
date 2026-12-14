@@ -1,145 +1,469 @@
 <!doctype html>
-<html lang="en" class="lang-en">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Dexterity and Lag Control - ADPT</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0">
-<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="../../assets/md3.css">
+<script src="../../assets/app.js"></script>
 <style>
-*,*::before,*::after{box-sizing:border-box;}
-body{font-size:clamp(10px,1.6vw,16px);font-family:"Microsoft YaHei",Arial;background:#080810;color:#ccc;margin:0;padding:0;overflow-x:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;}
-#wrap{max-width:90vw;width:100%;margin:0 auto;padding:clamp(4px,1vw,10px);}
-h1{font-size:clamp(1rem,2vw,1.4rem);color:#88ccff;text-align:center;margin:4px 0;}
-#screen-intro,#screen-play,#screen-result{display:none;}
-#screen-intro.active,#screen-play.active,#screen-result.active{display:block;}
-.intro-text{font-size:clamp(0.7rem,1.2vw,0.85rem);color:#8899aa;line-height:1.6;margin:6px 0;text-align:center;}
-.intro-text strong{color:#aaccdd;}
-.btn{display:block;width:100%;max-width:min(300px,50vw);margin:10px auto;padding:clamp(8px,1.4vw,14px);border-radius:8px;font-size:clamp(0.8rem,1.3vw,1rem);text-align:center;cursor:pointer;border:none;color:#dde;box-sizing:border-box;}
-.btn-start{background:linear-gradient(135deg,#1a5a3c,#2a8a5c);}
-.btn-back{background:#1a1a2e;border:1px solid #334;color:#667;font-size:clamp(0.7rem,1.1vw,0.82rem);padding:8px;max-width:min(300px,50vw);text-decoration:none;display:block;margin:8px auto;}
-#timer-bar{display:none;width:100%;height:3px;background:#1a1a2e;border-radius:2px;margin:4px 0;overflow:hidden;}
-#timer-fill{height:100%;background:linear-gradient(90deg,#2a8a5c,#88cc44);transition:width 0.2s;}
-.lap-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0;}
-.lap-btn{padding:6px 12px;border-radius:4px;border:1px solid #334;background:#0e0e18;color:#889;font-size:0.78rem;cursor:pointer;}
-.lap-btn.sel{border-color:#4488aa;color:#88ccff;background:#111a24;}
-.cn-toggle{position:fixed;top:6px;right:10px;z-index:20;font-size:0.68rem;background:#0e0e18;border:1px solid #334;color:#556;padding:3px 8px;border-radius:3px;cursor:pointer;}
-.cn-line{display:none;}html.lang-cn .cn-line{display:inline;}html.lang-cn .en-line{display:none;}
-.stat-row{display:flex;justify-content:center;gap:clamp(16px,3vw,40px);font-size:0.75rem;color:#667;margin:3px 0;}
-.stat-row span{color:#88aacc;}
-#game-canvas{display:block;margin:0 auto;border:1px solid #1a1a2e;border-radius:6px;background:#0a0a14;touch-action:none;width:100%;max-width:min(640px,90vw);height:auto;aspect-ratio:4/3;}
-.result-summary{text-align:center;font-size:0.88rem;color:#aac;line-height:2;}
-.result-summary .big{font-size:clamp(1.3rem,2.5vw,1.8rem);color:#88ccff;font-weight:bold;}
-.mbtn{min-width:38px;height:38px;border:1px solid #334;border-radius:6px;background:#111;color:#aac;font-size:0.8rem;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;margin:1px;}
-.mbtn:active{background:#226;}
+#game-canvas {
+  max-width: 640px;
+  aspect-ratio: 4 / 3;
+  touch-action: none;
+}
+.dex-pad-wrap {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.dex-pad-wrap .md-dpad.is-hidden {
+  display: none;
+}
 </style>
 </head>
 <body>
-<button class="cn-toggle" onclick="toggleCN()">CN/EN</button>
-<div id="wrap">
-<h1>Dexterity <span class="en-line">and</span> Lag Control</h1>
-<div id="screen-intro" class="active">
-<p class="intro-text">
-<span class="en-line">A target ring moves along a curved path. <strong>Control your cursor</strong> (blue cross) using <strong>Arrow keys or WASD</strong> to stay inside the ring.</span>
-<span class="cn-line">目标环沿曲线移动。使用<strong>方向键或WASD</strong>控制光标保持在环内。</span><br>
-<span class="en-line"><span style="color:#ffaa44;">Warning:</span> The cursor has simulated <strong>inertia and control lag</strong>.</span>
-<span class="cn-line"><span style="color:#ffaa44;">注意：</span>光标具有模拟的<strong>惯性和控制延迟</strong>。</span>
-</p>
-<div class="lap-row">
-<span style="color:#667;font-size:0.75rem;">Laps:</span>
-<button class="lap-btn sel" data-laps="2">2 (~1 min)</button>
-<button class="lap-btn" data-laps="1">1 (~30s)</button>
-<button class="lap-btn" data-laps="4">4 (~2 min)</button>
-<button class="lap-btn" data-laps="8">8 (~4 min)</button>
-<label style="font-size:0.7rem;color:#667;display:flex;align-items:center;gap:3px;margin-left:4px;"><input type="checkbox" id="show-timer" onchange="toggleTimer()"> Show timer</label>
-</div>
-<button class="btn btn-start" onclick="startTest()">Start Test</button>
-<a class="btn btn-back" href="../" style="display:block;text-decoration:none;" id="back-btn">Back to ADPT</a>
-</div>
-<div id="screen-play">
-<div id="timer-bar"><div id="timer-fill"></div></div>
-<div class="stat-row">Score: <span id="live-score">0</span> | Lap: <span id="live-lap">0</span>/<span id="live-total">2</span></div>
-<canvas id="game-canvas"></canvas>
-<div style="display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px auto;max-width:200px;">
-<div style="display:flex;gap:2px;"><div style="width:40px;"></div><button class="mbtn" ontouchstart="event.preventDefault();mkey('ArrowUp',1)" ontouchend="mkey('ArrowUp',0)">&#9650;</button><div style="width:40px;"></div></div>
-<div style="display:flex;gap:2px;"><button class="mbtn" ontouchstart="event.preventDefault();mkey('ArrowLeft',1)" ontouchend="mkey('ArrowLeft',0)">&#9664;</button><div style="width:40px;"></div><button class="mbtn" ontouchstart="event.preventDefault();mkey('ArrowRight',1)" ontouchend="mkey('ArrowRight',0)">&#9654;</button></div>
-<div style="display:flex;gap:2px;"><div style="width:40px;"></div><button class="mbtn" ontouchstart="event.preventDefault();mkey('ArrowDown',1)" ontouchend="mkey('ArrowDown',0)">&#9660;</button><div style="width:40px;"></div></div>
-</div>
-</div>
-<div id="screen-result">
-<div class="result-summary" id="result-text"></div>
-<button class="btn btn-start" onclick="goIntro()">Retry</button>
-<a class="btn btn-back" href="../" style="display:block;text-decoration:none;" id="back-btn2">Back to ADPT</a>
-</div>
-</div>
+<header id="topbar"></header>
+
+<main class="md-page md-page--narrow">
+  <section id="screen-intro" class="md-screen is-active">
+    <div class="md-card md-card--elevated">
+      <ul class="md-intro-list">
+        <li>
+          <span data-lang-only="en">A target ring glides along a closed curved track. Guide your blue crosshair inside the ring using <span class="md-kbd">WASD</span>, <span class="md-kbd">Arrow Keys</span>, or touch drag.</span>
+          <span data-lang-only="cn">绿色目标环沿闭合曲线持续移动。使用 <span class="md-kbd">WASD</span>、<span class="md-kbd">方向键</span> 或触屏按住引导蓝色准星保持在环内。</span>
+        </li>
+        <li>
+          <span data-lang-only="en"><strong style="color:var(--md-sys-color-warning);">Simulated Lag &amp; Inertia:</strong> Control input has inertia and ramp-up delay — anticipate turns smoothly rather than over-correcting.</span>
+          <span data-lang-only="cn"><strong style="color:var(--md-sys-color-warning);">滞后与惯性模拟：</strong>光标具有惯性与操纵响应延迟，每次练习会随机生成不同曲线轨道，请提前预判弯道平滑修正。</span>
+        </li>
+      </ul>
+
+      <div class="md-config-group">
+        <div class="md-config-row">
+          <span class="md-config-label">
+            <span data-lang-only="en">Laps</span>
+            <span data-lang-only="cn">圈数选择</span>
+          </span>
+          <div class="md-segmented" id="lap-group">
+            <button type="button" class="md-seg-btn" data-laps="1">1 (~30s)</button>
+            <button type="button" class="md-seg-btn is-selected" data-laps="2">2 (~1 min)</button>
+            <button type="button" class="md-seg-btn" data-laps="4">4 (~2 min)</button>
+            <button type="button" class="md-seg-btn" data-laps="8">8 (~4 min)</button>
+          </div>
+        </div>
+
+        <label class="md-switch">
+          <input type="checkbox" id="show-timer" checked>
+          <span class="md-switch__track"><span class="md-switch__thumb"></span></span>
+          <span data-lang-only="en">Show lap progress bar</span>
+          <span data-lang-only="cn">显示总进度条</span>
+        </label>
+      </div>
+
+      <div class="md-btn-stack">
+        <button type="button" class="md-btn md-btn--filled md-btn--lg md-btn--block" onclick="startTest()">
+          <span data-lang-only="en">Start Practice</span>
+          <span data-lang-only="cn">开始练习</span>
+        </button>
+        <a class="md-btn md-btn--outlined md-btn--block" href="../" id="back-btn">
+          <span data-lang-only="en">Back to ADPT</span>
+          <span data-lang-only="cn">返回列表</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-play" class="md-screen">
+    <div class="md-progress" id="timer-bar" style="margin-bottom:10px;">
+      <div class="md-progress__bar" id="timer-fill"></div>
+    </div>
+    <div class="md-hud-bar">
+      <span class="md-badge" id="live-lap-badge">Lap 1 / 2</span>
+      <span class="md-badge md-badge--tertiary md-tabular" id="live-score-badge">In-ring: 0%</span>
+    </div>
+
+    <canvas id="game-canvas" class="md-canvas-frame"></canvas>
+
+    <div class="dex-pad-wrap">
+      <button type="button" class="md-btn md-btn--text" onclick="toggleTouchPad()">
+        <span data-lang-only="en">Toggle Touch D-Pad</span>
+        <span data-lang-only="cn">显示 / 隐藏触控方向键</span>
+      </button>
+      <div class="md-dpad" id="dex-dpad">
+        <div></div>
+        <button type="button" class="md-pad-btn" data-hold-key="ArrowUp" aria-label="Up">▲</button>
+        <div></div>
+        <button type="button" class="md-pad-btn" data-hold-key="ArrowLeft" aria-label="Left">◀</button>
+        <button type="button" class="md-pad-btn" data-hold-key="ArrowDown" aria-label="Down">▼</button>
+        <button type="button" class="md-pad-btn" data-hold-key="ArrowRight" aria-label="Right">▶</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-result" class="md-screen">
+    <div class="md-card md-card--elevated">
+      <div id="result-text"></div>
+      <div class="md-btn-stack">
+        <button type="button" class="md-btn md-btn--filled md-btn--lg md-btn--block" id="next-all-btn" style="display:none;" onclick="continueAllPractice()">
+          <span data-lang-only="en">Next Drill</span>
+          <span data-lang-only="cn">下一项练习</span>
+        </button>
+        <button type="button" class="md-btn md-btn--tonal md-btn--block" id="retry-btn" onclick="goIntro()">
+          <span data-lang-only="en">Practice Again</span>
+          <span data-lang-only="cn">再练一次</span>
+        </button>
+        <a class="md-btn md-btn--outlined md-btn--block" href="../" id="back-btn2">
+          <span data-lang-only="en">Back to ADPT</span>
+          <span data-lang-only="cn">返回列表</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
 <script>
-var ALL_MODE=window.location.search.indexOf('all=1')>=0;
-if(ALL_MODE){document.getElementById('back-btn').style.display='none';document.getElementById('back-btn2').style.display='none';document.getElementById('back-btn2').textContent='Continue';document.getElementById('back-btn2').style.display='block';document.getElementById('back-btn2').href='../all-practice/?continue=1';}
-(function(){var ua=navigator.userAgent.toLowerCase();if(ua.indexOf('micromessenger')>=0||ua.indexOf('safari')>=0&&ua.indexOf('chrome')<0){document.documentElement.classList.add('lang-cn');}})();
-function toggleTimer(){document.getElementById('timer-bar').style.display=document.getElementById('show-timer').checked?'block':'none';}
-function toggleCN(){document.documentElement.classList.toggle('lang-cn');}
-var targetLaps=2;
-document.querySelectorAll('.lap-btn').forEach(function(b){b.onclick=function(){document.querySelectorAll('.lap-btn').forEach(function(x){x.classList.remove('sel');});b.classList.add('sel');targetLaps=parseInt(b.dataset.laps);};});
-var canvas,ctx,rect;var path=[];var targetT=0,targetSpeed=0;
-var cursor={x:320,y:240,vx:0,vy:0};var keys={};var keyHeldSince={};
-var insideCount=0,totalSamples=0;
-var testStart=0,testRunning=false,animId=null,lastTime=0;
-function mkey(code,down){keys[code]=!!down;}
-function goIntro(){testRunning=false;if(animId)cancelAnimationFrame(animId);showScreen("screen-intro");}
-function showScreen(id){['screen-intro','screen-play','screen-result'].forEach(function(s){document.getElementById(s).classList.remove('active');});document.getElementById(id).classList.add('active');}
-function generatePath(cw,ch){
-    path=[];var cx=cw/2,cy=ch/2,rx=cw*0.38,ry=ch*0.38;var numPts=300;
-    for(var i=0;i<numPts;i++){var t=i/numPts*Math.PI*2;var x=cx+rx*Math.cos(t)*0.8+rx*0.2*Math.cos(3*t+1.2);var y=cy+ry*Math.sin(t)*0.8+ry*0.2*Math.sin(2*t+0.7);path.push({x:x,y:y});}
-    var totalLen=0;path[0].dist=0;for(var i=1;i<path.length;i++){var dx=path[i].x-path[i-1].x,dy=path[i].y-path[i-1].y;totalLen+=Math.sqrt(dx*dx+dy*dy);path[i].dist=totalLen;}
-    path.totalLen=totalLen;targetSpeed=totalLen/30;
+var ALL_MODE = PilTrain.allPractice.isAllMode();
+PilTrain.renderTopBar({
+  backHref: '../',
+  allMode: ALL_MODE,
+  titleEn: 'Dexterity & Lag Control',
+  titleCn: '手眼协调与滞后操控'
+});
+
+if (ALL_MODE) {
+  document.getElementById('back-btn').style.display = 'none';
+  document.getElementById('retry-btn').style.display = 'none';
+  document.getElementById('back-btn2').style.display = 'none';
+  document.getElementById('next-all-btn').style.display = 'inline-flex';
+}
+
+var LOGICAL_W = 640;
+var LOGICAL_H = 480;
+var RING_R = 24;
+var targetLaps = 2;
+
+document.querySelectorAll('#lap-group .md-seg-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('#lap-group .md-seg-btn').forEach(function (b) { b.classList.remove('is-selected'); });
+    btn.classList.add('is-selected');
+    targetLaps = parseInt(btn.dataset.laps, 10);
+  });
+});
+
+var dexPad = document.getElementById('dex-dpad');
+var isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+if (!isCoarse && window.innerWidth > 760) {
+  dexPad.classList.add('is-hidden');
+}
+function toggleTouchPad() {
+  dexPad.classList.toggle('is-hidden');
+}
+
+var canvas = document.getElementById('game-canvas');
+var ctx = null;
+var path = [];
+var pathTotalLen = 1;
+var targetT = 0, targetSpeed = 0;
+var cursor = { x: 320, y: 240, vx: 0, vy: 0 };
+var keys = {}, keyHeldSince = {}, touchPoint = null;
+var insideTime = 0, totalTime = 0;
+var testRunning = false, animId = null, lastTime = 0;
+var nextAllUrl = '../all-practice/?continue=1';
+
+function showScreen(id) {
+  ['screen-intro', 'screen-play', 'screen-result'].forEach(function (s) {
+    document.getElementById(s).classList.remove('is-active');
+  });
+  document.getElementById(id).classList.add('is-active');
+}
+
+function clearInputs() {
+  keys = {};
+  keyHeldSince = {};
+  touchPoint = null;
+}
+
+window.addEventListener('blur', clearInputs);
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) clearInputs();
+});
+
+function goIntro() {
+  testRunning = false;
+  if (animId) cancelAnimationFrame(animId);
+  animId = null;
+  clearInputs();
+  showScreen('screen-intro');
+}
+
+function generatePath(cw, ch) {
+  path = [];
+  var cx = cw / 2, cy = ch / 2, rx = cw * 0.37, ry = ch * 0.37;
+  var numPts = 320;
+  var fx = 2 + Math.floor(Math.random() * 3); // 2, 3, or 4
+  var fy = 2 + Math.floor(Math.random() * 3);
+  var px = Math.random() * Math.PI * 2;
+  var py = Math.random() * Math.PI * 2;
+  var ax = 0.16 + Math.random() * 0.08;
+  var ay = 0.16 + Math.random() * 0.08;
+  var dir = Math.random() < 0.5 ? 1 : -1;
+  for (var i = 0; i <= numPts; i++) {
+    var t = dir * (i % numPts) / numPts * Math.PI * 2;
+    var x = cx + rx * Math.cos(t) * (1 - ax) + rx * ax * Math.cos(fx * t + px);
+    var y = cy + ry * Math.sin(t) * (1 - ay) + ry * ay * Math.sin(fy * t + py);
+    path.push({ x: x, y: y, dist: 0 });
+  }
+  var totalLen = 0;
+  path[0].dist = 0;
+  for (var j = 1; j < path.length; j++) {
+    var dx = path[j].x - path[j - 1].x;
+    var dy = path[j].y - path[j - 1].y;
+    totalLen += Math.sqrt(dx * dx + dy * dy);
+    path[j].dist = totalLen;
+  }
+  pathTotalLen = totalLen;
+  targetSpeed = totalLen / 30;
+}
+
+function getPathPoint(t) {
+  var wrapped = ((t % pathTotalLen) + pathTotalLen) % pathTotalLen;
+  var lo = 0, hi = path.length - 2;
+  while (lo <= hi) {
+    var mid = (lo + hi) >> 1;
+    if (path[mid].dist <= wrapped && path[mid + 1].dist >= wrapped) {
+      lo = mid;
+      break;
     }
-function getPathPoint(t){t=((t%path.totalLen)+path.totalLen)%path.totalLen;var idx=0;for(var i=1;i<path.length;i++){if(path[i].dist>=t){idx=i-1;break;}}if(idx>=path.length-1)idx=path.length-2;var segLen=path[idx+1].dist-path[idx].dist;var frac=segLen>0?(t-path[idx].dist)/segLen:0;frac=Math.max(0,Math.min(1,frac));return{x:path[idx].x+(path[idx+1].x-path[idx].x)*frac,y:path[idx].y+(path[idx+1].y-path[idx].y)*frac};}
-function startTest(){
-    canvas=document.getElementById('game-canvas');var w=Math.min(640,canvas.parentElement.clientWidth||640);canvas.width=w;canvas.height=w*0.75;ctx=canvas.getContext('2d');rect=canvas.getBoundingClientRect();
-    generatePath(canvas.width,canvas.height);targetT=0;cursor={x:path[0].x,y:path[0].y,vx:0,vy:0};keys={};keyHeldSince={};insideCount=0;totalSamples=0;
-    document.getElementById('live-lap').textContent='0';document.getElementById('live-total').textContent=targetLaps;
-    testStart=performance.now();testRunning=true;lastTime=performance.now();showScreen('screen-play');
-    if(document.getElementById('show-timer').checked)document.getElementById('timer-bar').style.display='block';
-    if(animId)cancelAnimationFrame(animId);loop(performance.now());
+    if (path[mid].dist < wrapped) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  var idx = Math.max(0, Math.min(path.length - 2, lo));
+  var segLen = path[idx + 1].dist - path[idx].dist;
+  var frac = segLen > 0 ? (wrapped - path[idx].dist) / segLen : 0;
+  return {
+    x: path[idx].x + (path[idx + 1].x - path[idx].x) * frac,
+    y: path[idx].y + (path[idx + 1].y - path[idx].y) * frac
+  };
+}
+
+function startTest() {
+  var setup = PilTrain.setupCanvas(canvas, LOGICAL_W, LOGICAL_H);
+  ctx = setup.ctx;
+  generatePath(LOGICAL_W, LOGICAL_H);
+
+  targetT = 0;
+  cursor = { x: path[0].x, y: path[0].y, vx: 0, vy: 0 };
+  clearInputs();
+  insideTime = 0;
+  totalTime = 0;
+
+  document.getElementById('timer-bar').style.display = document.getElementById('show-timer').checked ? 'block' : 'none';
+  document.getElementById('timer-fill').style.width = '0%';
+  document.getElementById('live-lap-badge').textContent = PilTrain.t('Lap 1 / ', '第 1 / ') + targetLaps + PilTrain.t('', ' 圈');
+  document.getElementById('live-score-badge').textContent = PilTrain.t('In-ring: 100%', '命中率: 100%');
+
+  lastTime = performance.now();
+  testRunning = true;
+  showScreen('screen-play');
+  if (animId) cancelAnimationFrame(animId);
+  animId = requestAnimationFrame(loop);
+}
+
+function loop(now) {
+  if (!testRunning) return;
+  animId = requestAnimationFrame(loop);
+
+  var dt = (now - lastTime) / 1000;
+  if (dt <= 0) dt = 0.016;
+  if (dt > 0.08) dt = 0.08;
+  lastTime = now;
+
+  var totalTrackLen = pathTotalLen * targetLaps;
+  if (targetT >= totalTrackLen) {
+    endTest();
+    return;
+  }
+
+  targetT = Math.min(totalTrackLen, targetT + targetSpeed * dt);
+  document.getElementById('timer-fill').style.width = ((targetT / totalTrackLen) * 100).toFixed(1) + '%';
+
+  var targetPos = getPathPoint(targetT);
+  var curLap = Math.min(targetLaps, Math.floor(targetT / pathTotalLen) + 1);
+  document.getElementById('live-lap-badge').textContent =
+    PilTrain.t('Lap ' + curLap + ' / ' + targetLaps, '第 ' + curLap + ' / ' + targetLaps + ' 圈');
+
+  var nowSec = now / 1000;
+  var sides = ['ArrowLeft', 'KeyA', 'ArrowRight', 'KeyD', 'ArrowUp', 'KeyW', 'ArrowDown', 'KeyS'];
+  sides.forEach(function (k) {
+    if (keys[k]) {
+      if (!keyHeldSince[k]) keyHeldSince[k] = nowSec;
+      var held = nowSec - keyHeldSince[k];
+      var delay = 0.25;
+      var bf = 1200;
+      var mf = 7500;
+      var rp = 4500;
+      var force = held < delay ? bf : Math.min(bf + (held - delay) * rp, mf);
+      if (k === 'ArrowLeft' || k === 'KeyA') cursor.vx -= force * dt;
+      if (k === 'ArrowRight' || k === 'KeyD') cursor.vx += force * dt;
+      if (k === 'ArrowUp' || k === 'KeyW') cursor.vy -= force * dt;
+      if (k === 'ArrowDown' || k === 'KeyS') cursor.vy += force * dt;
+    } else {
+      delete keyHeldSince[k];
     }
-function loop(now){
-    if(!testRunning)return;animId=requestAnimationFrame(loop);var dt=(now-lastTime)/1000;if(dt<=0||dt>0.2)dt=0.016;lastTime=now;
-    var totalPathLen=path.totalLen*targetLaps;
-    document.getElementById('timer-fill').style.width=(targetT/totalPathLen*100).toFixed(1)+'%';
-    if(targetT>=totalPathLen){endTest();return;}
-    targetT+=targetSpeed*dt;var targetPos=getPathPoint(targetT);
-    var nowSec=now/1000;var curLap=Math.floor(targetT/path.totalLen)+1;
-    document.getElementById('live-lap').textContent=Math.min(curLap,targetLaps);
-    var sides=['ArrowLeft','KeyA','ArrowRight','KeyD','ArrowUp','KeyW','ArrowDown','KeyS'];
-    sides.forEach(function(k){
-        if(keys[k]){if(!keyHeldSince[k])keyHeldSince[k]=nowSec;var held=nowSec-keyHeldSince[k];var delay=0.3;var bf=1200;var mf=7500;var rp=4500;var force=held<delay?bf:Math.min(bf+(held-delay)*rp,mf);if(k==='ArrowLeft'||k==='KeyA')cursor.vx-=force*dt;if(k==='ArrowRight'||k==='KeyD')cursor.vx+=force*dt;if(k==='ArrowUp'||k==='KeyW')cursor.vy-=force*dt;if(k==='ArrowDown'||k==='KeyS')cursor.vy+=force*dt;}else{delete keyHeldSince[k];}
-        });
-    cursor.vx*=0.992;cursor.vy*=0.992;cursor.x+=cursor.vx*dt;cursor.y+=cursor.vy*dt;
-    cursor.x=Math.max(10,Math.min(canvas.width-10,cursor.x));cursor.y=Math.max(10,Math.min(canvas.height-10,cursor.y));
-    var dx=cursor.x-targetPos.x,dy=cursor.y-targetPos.y;var dist=Math.sqrt(dx*dx+dy*dy);totalSamples++;if(dist<22)insideCount++;
-    document.getElementById('live-score').textContent=Math.round(insideCount/totalSamples*100)+'%';
-    draw(targetPos);
+  });
+
+  if (touchPoint) {
+    var tdx = touchPoint.x - cursor.x;
+    var tdy = touchPoint.y - cursor.y;
+    var tDist = Math.sqrt(tdx * tdx + tdy * tdy);
+    if (tDist > 3) {
+      var pull = Math.min(3400, tDist * 16);
+      cursor.vx += (tdx / tDist) * pull * dt;
+      cursor.vy += (tdy / tDist) * pull * dt;
     }
-function draw(targetPos){
-    ctx.clearRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='#1a2a3a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(path[0].x,path[0].y);for(var i=1;i<path.length;i++)ctx.lineTo(path[i].x,path[i].y);ctx.closePath();ctx.stroke();
-    ctx.strokeStyle='rgba(136,204,68,0.7)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(targetPos.x,targetPos.y,22,0,Math.PI*2);ctx.stroke();
-    ctx.strokeStyle='rgba(136,204,68,0.4)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(targetPos.x,targetPos.y,20,0,Math.PI*2);ctx.stroke();
-    var inside=Math.sqrt((cursor.x-targetPos.x)*(cursor.x-targetPos.x)+(cursor.y-targetPos.y)*(cursor.y-targetPos.y))<22;
-    var cc=inside?'rgba(100,180,255,0.9)':'rgba(100,180,255,0.5)';ctx.strokeStyle=cc;ctx.lineWidth=2;
-    ctx.beginPath();ctx.moveTo(cursor.x-12,cursor.y);ctx.lineTo(cursor.x+12,cursor.y);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(cursor.x,cursor.y-12);ctx.lineTo(cursor.x,cursor.y+12);ctx.stroke();
-    ctx.fillStyle=cc;ctx.beginPath();ctx.arc(cursor.x,cursor.y,4,0,Math.PI*2);ctx.fill();
-    }
-function endTest(){
-    testRunning=false;if(animId)cancelAnimationFrame(animId);
-    var score=totalSamples>0?Math.round(insideCount/totalSamples*100):0;
-    document.getElementById('result-text').innerHTML='<div class="big">Score: '+score+'%</div>Time in ring: '+insideCount+' / '+totalSamples+' frames';showScreen('screen-result');
-    var raw=localStorage.getItem('adpt_dexterity');var arr=raw?JSON.parse(raw):[];arr.unshift({score:score,ts:Date.now()});if(arr.length>20)arr=arr.slice(0,20);localStorage.setItem('adpt_dexterity',JSON.stringify(arr));
-    if(ALL_MODE){var seq=JSON.parse(sessionStorage.getItem('adpt_all_seq')||'[]'),results=JSON.parse(sessionStorage.getItem('adpt_all_results')||'[]'),idx=parseInt(sessionStorage.getItem('adpt_all_idx')||'0');results.push({id:'dexterity',score:score});sessionStorage.setItem('adpt_all_results',JSON.stringify(results));sessionStorage.setItem('adpt_all_idx',String(idx+1));window.location.href='../all-practice/?continue=1';}
-    }
-document.addEventListener('keydown',function(e){keys[e.code]=true;});document.addEventListener('keyup',function(e){keys[e.code]=false;});
-var touchActive=false;canvas=document.getElementById('game-canvas');canvas.addEventListener('touchstart',function(e){e.preventDefault();touchActive=true;updateTouch(e);});canvas.addEventListener('touchmove',function(e){e.preventDefault();updateTouch(e);});canvas.addEventListener('touchend',function(){touchActive=false;});
-function updateTouch(e){if(!touchActive)return;var touch=e.touches[0];var r=canvas.getBoundingClientRect();var rx=(touch.clientX-r.left)/r.width*canvas.width,ry=(touch.clientY-r.top)/r.height*canvas.height;cursor.x+=(rx-cursor.x)*0.3;cursor.y+=(ry-cursor.y)*0.3;}
-showScreen('screen-intro');
+  }
+
+  var damp = Math.pow(0.992, dt * 60);
+  cursor.vx *= damp;
+  cursor.vy *= damp;
+  cursor.x += cursor.vx * dt;
+  cursor.y += cursor.vy * dt;
+
+  cursor.x = Math.max(12, Math.min(LOGICAL_W - 12, cursor.x));
+  cursor.y = Math.max(12, Math.min(LOGICAL_H - 12, cursor.y));
+
+  var dx = cursor.x - targetPos.x;
+  var dy = cursor.y - targetPos.y;
+  var dist = Math.sqrt(dx * dx + dy * dy);
+  totalTime += dt;
+  var isInside = dist <= RING_R;
+  if (isInside) insideTime += dt;
+
+  var pct = totalTime > 0 ? Math.round((insideTime / totalTime) * 100) : 100;
+  document.getElementById('live-score-badge').textContent =
+    PilTrain.t('In-ring: ' + pct + '%', '命中率: ' + pct + '%');
+
+  draw(targetPos, isInside);
+}
+
+function draw(targetPos, isInside) {
+  ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+  // Path track
+  ctx.strokeStyle = '#243448';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(path[0].x, path[0].y);
+  for (var i = 1; i < path.length; i++) ctx.lineTo(path[i].x, path[i].y);
+  ctx.stroke();
+
+  // Target ring
+  ctx.fillStyle = isInside ? 'rgba(124, 217, 163, 0.14)' : 'rgba(255, 180, 171, 0.08)';
+  ctx.beginPath();
+  ctx.arc(targetPos.x, targetPos.y, RING_R, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = isInside ? '#7CD9A3' : '#FFCC66';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(targetPos.x, targetPos.y, RING_R, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Cursor crosshair
+  var cc = isInside ? '#9ECAFF' : '#FFB4AB';
+  ctx.strokeStyle = cc;
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(cursor.x - 13, cursor.y);
+  ctx.lineTo(cursor.x + 13, cursor.y);
+  ctx.moveTo(cursor.x, cursor.y - 13);
+  ctx.lineTo(cursor.x, cursor.y + 13);
+  ctx.stroke();
+
+  ctx.fillStyle = cc;
+  ctx.beginPath();
+  ctx.arc(cursor.x, cursor.y, 4, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function endTest() {
+  testRunning = false;
+  if (animId) cancelAnimationFrame(animId);
+  animId = null;
+  clearInputs();
+
+  var score = totalTime > 0 ? Math.round((insideTime / totalTime) * 100) : 0;
+
+  function renderResult() {
+    document.getElementById('result-text').innerHTML =
+      '<div class="md-result-hero">' +
+        '<span class="md-badge">' + PilTrain.t('Practice Complete', '练习完成') + '</span>' +
+        '<div class="md-result-score md-mt-1">' + score + '%</div>' +
+        '<div class="md-result-sub">' + PilTrain.t('Time inside ring: ', '环内保持时间：') + insideTime.toFixed(1) + 's / ' + totalTime.toFixed(1) + 's</div>' +
+      '</div>';
+  }
+  renderResult();
+  window._lastResultRender = renderResult;
+  showScreen('screen-result');
+
+  PilTrain.storage.saveResult('dexterity', score);
+  if (ALL_MODE) {
+    nextAllUrl = PilTrain.allPractice.recordTestResult('dexterity', score);
+  }
+}
+
+function continueAllPractice() {
+  window.location.href = nextAllUrl;
+}
+
+window.addEventListener('piltrain:langchange', function () {
+  if (window._lastResultRender && document.getElementById('screen-result').classList.contains('is-active')) {
+    window._lastResultRender();
+  }
+});
+
+var MOVE_KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyS'];
+document.addEventListener('keydown', function (e) {
+  if (!testRunning) return;
+  if (MOVE_KEYS.indexOf(e.code) >= 0) {
+    if (e.code.indexOf('Arrow') === 0) e.preventDefault();
+    keys[e.code] = true;
+  }
+});
+document.addEventListener('keyup', function (e) {
+  keys[e.code] = false;
+});
+
+document.querySelectorAll('[data-hold-key]').forEach(function (btn) {
+  var code = btn.dataset.holdKey;
+  PilTrain.bindHoldControl(btn,
+    function () { keys[code] = true; },
+    function () { keys[code] = false; }
+  );
+});
+
+function updateTouchPos(e) {
+  var rect = canvas.getBoundingClientRect();
+  touchPoint = {
+    x: Math.max(12, Math.min(LOGICAL_W - 12, (e.clientX - rect.left) / rect.width * LOGICAL_W)),
+    y: Math.max(12, Math.min(LOGICAL_H - 12, (e.clientY - rect.top) / rect.height * LOGICAL_H))
+  };
+}
+canvas.addEventListener('pointerdown', function (e) {
+  if (!testRunning) return;
+  e.preventDefault();
+  updateTouchPos(e);
+});
+canvas.addEventListener('pointermove', function (e) {
+  if (!testRunning || !touchPoint) return;
+  e.preventDefault();
+  updateTouchPos(e);
+});
+canvas.addEventListener('pointerup', function () { touchPoint = null; });
+canvas.addEventListener('pointercancel', function () { touchPoint = null; });
 </script>
 </body>
 </html>

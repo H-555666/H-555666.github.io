@@ -2,68 +2,206 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>All Practice - ADPT</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0">
-<meta name="format-detection" content="telephone=no">
+<title>Continuous Practice - ADPT</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="../../assets/md3.css">
+<script src="../../assets/app.js"></script>
 <style>
-*,*::before,*::after{box-sizing:border-box;}
-body{font-size:clamp(10px,1.6vw,16px);font-family:"Microsoft YaHei",Arial,sans-serif;background:#080810;color:#ccc;margin:0;padding:0;}
-.wrap{max-width:min(600px,90vw);margin:0 auto;padding:clamp(16px,3vw,30px) clamp(10px,2vw,16px);}
-h1{font-size:clamp(1.2rem,2.2vw,1.5rem);color:#88ccff;text-align:center;margin:0 0 6px;}
-h2{font-size:clamp(0.8rem,1.3vw,1rem);color:#667;text-align:center;font-weight:normal;margin:0 0 20px;}
-.btn{display:block;width:100%;max-width:min(300px,50vw);margin:14px auto;padding:clamp(10px,1.5vw,14px);border-radius:8px;font-size:clamp(0.8rem,1.3vw,1rem);text-align:center;cursor:pointer;border:none;color:#dde;box-sizing:border-box;}
-.btn-start{background:linear-gradient(135deg,#1a5a3c,#2a8a5c);}
-.btn-exit{background:#1a1a2e;border:1px solid #334;color:#667;text-decoration:none;}
-.result-big{font-size:clamp(1.3rem,2.5vw,1.8rem);color:#88ccff;font-weight:bold;text-align:center;}
-.result-detail{text-align:center;font-size:0.85rem;color:#aac;line-height:2;margin:12px 0;}
+.seq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0;
+}
+.seq-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: var(--md-sys-shape-sm);
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  font-size: 0.9rem;
+}
+.seq-item__idx {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-right: 10px;
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>ADPT All Practice</h1>
-<div id="screen-start">
-<h2>Complete all 5 tests in sequence (~12 minutes)</h2>
-<button class="btn btn-start" onclick="startAll()">Start All Tests</button>
-<a class="btn btn-exit" href="../" style="display:block;">Back to ADPT</a>
-</div>
-<div id="screen-results" style="display:none;">
-<div id="result-content"></div>
-<button class="btn btn-start" onclick="startAll()">Retry All</button>
-<a class="btn btn-exit" href="../" style="display:block;">Back to ADPT</a>
-</div>
-</div>
+<header id="topbar"></header>
+
+<main class="md-page md-page--narrow">
+  <section id="screen-start" class="md-screen is-active">
+    <div class="md-card md-card--elevated">
+      <div class="md-result-hero" style="padding-top:4px;">
+        <span class="md-badge">5 Drills · ~12 min</span>
+        <h2 style="margin:10px 0 4px;">
+          <span data-lang-only="en">Continuous Practice</span>
+          <span data-lang-only="cn">连续练习模式</span>
+        </h2>
+        <p class="md-muted" style="margin:0;font-size:0.9rem;">
+          <span data-lang-only="en">Run through all 5 drills back-to-back in one go.</span>
+          <span data-lang-only="cn">一口气连续做完全部 5 项小练习。</span>
+        </p>
+      </div>
+
+      <div class="seq-list">
+        <div class="seq-item"><span><span class="seq-item__idx">1</span><span data-lang-only="en">FAST Multitasking</span><span data-lang-only="cn">FAST 多任务练习</span></span><span class="md-muted md-tabular">~2 min</span></div>
+        <div class="seq-item"><span><span class="seq-item__idx">2</span><span data-lang-only="en">Spatial Orientation</span><span data-lang-only="cn">空间定向与仪表识读</span></span><span class="md-muted md-tabular">~2.5 min</span></div>
+        <div class="seq-item"><span><span class="seq-item__idx">3</span><span data-lang-only="en">Perceptual Speed</span><span data-lang-only="cn">知觉速度与校对</span></span><span class="md-muted md-tabular">~2 min</span></div>
+        <div class="seq-item"><span><span class="seq-item__idx">4</span><span data-lang-only="en">Logic &amp; Mental Math</span><span data-lang-only="cn">逻辑推理与心算</span></span><span class="md-muted md-tabular">~3 min</span></div>
+        <div class="seq-item"><span><span class="seq-item__idx">5</span><span data-lang-only="en">Dexterity &amp; Lag Control</span><span data-lang-only="cn">手眼协调与滞后操控</span></span><span class="md-muted md-tabular">~2 min</span></div>
+      </div>
+
+      <div class="md-config-group">
+        <label class="md-switch">
+          <input type="checkbox" id="shuffle-toggle" checked>
+          <span class="md-switch__track"><span class="md-switch__thumb"></span></span>
+          <span data-lang-only="en">Randomize order</span>
+          <span data-lang-only="cn">随机打乱顺序</span>
+        </label>
+      </div>
+
+      <div class="md-btn-stack">
+        <button type="button" class="md-btn md-btn--filled md-btn--lg md-btn--block" onclick="startAll()">
+          <span data-lang-only="en">Start All 5 Drills</span>
+          <span data-lang-only="cn">开始连续练习</span>
+        </button>
+        <a class="md-btn md-btn--outlined md-btn--block" href="../">
+          <span data-lang-only="en">Back to ADPT</span>
+          <span data-lang-only="cn">返回列表</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-results" class="md-screen">
+    <div class="md-card md-card--elevated">
+      <div id="result-content"></div>
+      <div class="md-btn-stack">
+        <button type="button" class="md-btn md-btn--filled md-btn--lg md-btn--block" onclick="startAll()">
+          <span data-lang-only="en">Run Again</span>
+          <span data-lang-only="cn">再来一轮</span>
+        </button>
+        <a class="md-btn md-btn--outlined md-btn--block" href="../">
+          <span data-lang-only="en">Back to ADPT</span>
+          <span data-lang-only="cn">返回列表</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
 <script>
-var testOrder=['fast','spatial','perceptual','cognitive','dexterity'];
-var tNames={fast:'FAST Multitasking',spatial:'Spatial Orientation',perceptual:'Perceptual Speed',cognitive:'Cognitive Reasoning',dexterity:'Dexterity and Lag'};
-var tUrls={fast:'../fast/',spatial:'../spatial/',perceptual:'../perceptual/',cognitive:'../cognitive/',dexterity:'../dexterity/'};
-if(window.location.search.indexOf('done=1')>=0){showResults();}
-else if(window.location.search.indexOf('continue=1')>=0){continueNext();}
-function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function startAll(){
-    testOrder=shuffle(testOrder.slice());
-    sessionStorage.setItem('adpt_all_seq',JSON.stringify(testOrder));
-    sessionStorage.setItem('adpt_all_results',JSON.stringify([]));
-    sessionStorage.setItem('adpt_all_idx','0');
-    window.location.href=tUrls[testOrder[0]]+'?all=1';
-    }
-function continueNext(){
-    var seq=JSON.parse(sessionStorage.getItem('adpt_all_seq')||'[]');
-    var idx=parseInt(sessionStorage.getItem('adpt_all_idx')||'0');
-    if(idx>=seq.length){window.location.href='./?done=1';}
-    else{window.location.href=tUrls[seq[idx]]+'?all=1';}
-    }
-function showResults(){
-    var seq=JSON.parse(sessionStorage.getItem('adpt_all_seq')||'[]');
-    var results=JSON.parse(sessionStorage.getItem('adpt_all_results')||'[]');
-    var total=0,count=0,html='<div class="result-big">All Tests Complete!</div><div class="result-detail">';
-    results.forEach(function(r){html+=tNames[r.id]+': <strong>'+r.score+'%</strong><br>';total+=r.score;count++;});
-    var avg=count>0?Math.round(total/count):0;
-    html+='<br><span style="color:#88ccff;font-size:1.2rem;">Average: '+avg+'%</span></div>';
-    document.getElementById('result-content').innerHTML=html;
-    document.getElementById('screen-start').style.display='none';
-    document.getElementById('screen-results').style.display='block';
-    var raw=localStorage.getItem('adpt_allpractice');var arr=raw?JSON.parse(raw):[];arr.unshift({score:avg,ts:Date.now()});if(arr.length>20)arr=arr.slice(0,20);localStorage.setItem('adpt_allpractice',JSON.stringify(arr));
-    }
+PilTrain.renderTopBar({
+  backHref: '../',
+  titleEn: 'Continuous Practice',
+  titleCn: 'ADPT 连续练习'
+});
+
+var BASE_ORDER = ['fast', 'spatial', 'perceptual', 'cognitive', 'dexterity'];
+var TEST_NAMES = {
+  fast: { en: 'FAST Multitasking', cn: 'FAST 多任务练习' },
+  spatial: { en: 'Spatial Orientation', cn: '空间定向与仪表识读' },
+  perceptual: { en: 'Perceptual Speed', cn: '知觉速度与校对' },
+  cognitive: { en: 'Logic & Mental Math', cn: '逻辑推理与心算' },
+  dexterity: { en: 'Dexterity & Lag Control', cn: '手眼协调与滞后操控' }
+};
+var TEST_URLS = {
+  fast: '../fast/',
+  spatial: '../spatial/',
+  perceptual: '../perceptual/',
+  cognitive: '../cognitive/',
+  dexterity: '../dexterity/'
+};
+
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i];
+    a[i] = a[j];
+    a[j] = tmp;
+  }
+  return a;
+}
+
+function startAll() {
+  var doShuffle = document.getElementById('shuffle-toggle').checked;
+  var seq = doShuffle ? shuffle(BASE_ORDER) : BASE_ORDER.slice();
+  PilTrain.allPractice.startRun(seq);
+  window.location.href = TEST_URLS[seq[0]] + '?all=1';
+}
+
+function continueNext() {
+  var prog = PilTrain.allPractice.getProgress();
+  if (prog.seq.length === 0) {
+    return;
+  }
+  if (prog.idx >= prog.seq.length) {
+    window.location.href = './?done=1';
+  } else {
+    window.location.href = TEST_URLS[prog.seq[prog.idx]] + '?all=1';
+  }
+}
+
+function showResults() {
+  var results = [];
+  try { results = JSON.parse(sessionStorage.getItem('adpt_all_results') || '[]'); } catch (e) { results = []; }
+  var total = 0;
+  var count = results.length;
+  results.forEach(function (r) { total += Number(r.score) || 0; });
+  var avg = count > 0 ? Math.round(total / count) : 0;
+
+  if (count > 0 && !PilTrain.allPractice.isCurrentRunSaved()) {
+    PilTrain.storage.saveResult('allpractice', avg, { count: count });
+    PilTrain.allPractice.markCurrentRunSaved();
+  }
+
+  function renderResultMarkup() {
+    var cardsHtml = '<div class="md-stat-grid">';
+    results.forEach(function (r) {
+      var nm = TEST_NAMES[r.id] || { en: r.id, cn: r.id };
+      cardsHtml +=
+        '<div class="md-stat-card">' +
+          '<div class="md-stat-card__label">' + PilTrain.escapeHtml(PilTrain.t(nm.en, nm.cn)) + '</div>' +
+          '<div class="md-stat-card__value">' + Math.round(Number(r.score) || 0) + '%</div>' +
+        '</div>';
+    });
+    cardsHtml += '</div>';
+
+    document.getElementById('result-content').innerHTML =
+      '<div class="md-result-hero">' +
+        '<span class="md-badge md-badge--tertiary">' + PilTrain.t('All Done', '全部练完') + '</span>' +
+        '<div class="md-result-score md-mt-1">' + avg + '%</div>' +
+        '<div class="md-result-sub">' + PilTrain.t('Average across ' + count + ' drills', '共完成 ' + count + ' 项练习的均分') + '</div>' +
+      '</div>' +
+      (count > 0 ? cardsHtml : '<p class="md-text-center md-muted">' + PilTrain.t('No drill results found in this session.', '当前暂无练习记录。') + '</p>');
+  }
+
+  renderResultMarkup();
+  window.addEventListener('piltrain:langchange', renderResultMarkup);
+
+  document.getElementById('screen-start').classList.remove('is-active');
+  document.getElementById('screen-results').classList.add('is-active');
+}
+
+var params = new URLSearchParams(window.location.search);
+if (params.get('done') === '1') {
+  showResults();
+} else if (params.get('continue') === '1') {
+  continueNext();
+}
 </script>
 </body>
 </html>

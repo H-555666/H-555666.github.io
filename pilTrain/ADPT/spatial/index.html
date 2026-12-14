@@ -1,191 +1,799 @@
 ﻿<!doctype html>
-<html lang="en" class="lang-en">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Spatial Orientation - ADPT</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0">
-<meta name="format-detection" content="telephone=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="../../assets/md3.css">
+<script src="../../assets/app.js"></script>
 <style>
-*,*::before,*::after{box-sizing:border-box;}
-body{font-size:clamp(10px,1.6vw,16px);font-family:"Microsoft YaHei",Arial,sans-serif;background:#080810;color:#ccc;margin:0;padding:0;overflow-x:hidden;user-select:none;-webkit-user-select:none;}
-#wrap{max-width:90vw;width:100%;margin:0 auto;padding:clamp(4px,1vw,10px);}
-h1{font-size:clamp(1rem,2.2vw,1.5rem);color:#88ccff;text-align:center;margin:6px 0;}
-#screen-intro,#screen-play,#screen-result{display:none;}
-#screen-intro.active,#screen-play.active,#screen-result.active{display:block;}
-.intro-text{font-size:clamp(0.7rem,1.2vw,0.88rem);color:#8899aa;line-height:1.6;margin:8px 0;text-align:center;}
-.intro-text strong{color:#aaccdd;}
-.btn{display:block;width:100%;max-width:Math.min(300px,50vw);margin:12px auto;padding:clamp(8px,1.4vw,14px);border-radius:8px;font-size:clamp(0.8rem,1.3vw,1rem);text-align:center;cursor:pointer;border:none;color:#dde;box-sizing:border-box;}
-.btn-start{background:linear-gradient(135deg,#1a5a3c,#2a8a5c);}
-.btn-back{background:#1a1a2e;border:1px solid #334;color:#667;font-size:clamp(0.7rem,1.1vw,0.82rem);padding:8px;max-width:Math.min(300px,50vw);text-decoration:none;display:block;margin:8px auto;}
-.btn-back:hover{color:#99a;}
-#timer-bar{display:none;width:100%;height:3px;background:#1a1a2e;border-radius:2px;margin:4px 0;overflow:hidden;}
-#timer-fill{height:100%;background:linear-gradient(90deg,#2a8a5c,#88cc44);width:100%;transition:width 0.2s;}
-.canvas-wrap{display:flex;flex-wrap:wrap;gap:clamp(6px,1vw,10px);justify-content:center;margin-top:6px;}
-.canvas-wrap canvas{border:1px solid #1a1a2e;border-radius:4px;background:#0a0a14;}
-#instruments-canvas{width:45%;min-width:180px;height:auto;aspect-ratio:3/4;}
-#options-canvas{width:50%;min-width:200px;height:auto;aspect-ratio:1/1;}
-.question-counter{text-align:center;font-size:0.75rem;color:#556;margin:3px 0;}
-.result-summary{text-align:center;font-size:0.88rem;color:#aac;line-height:2;}
-.result-summary .big{font-size:clamp(1.3rem,2.5vw,1.8rem);color:#88ccff;font-weight:bold;}
-.duration-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0;}
-.dur-btn{padding:6px 12px;border-radius:4px;border:1px solid #334;background:#0e0e18;color:#889;font-size:0.78rem;cursor:pointer;transition:all 0.15s;}
-.dur-btn.sel{border-color:#4488aa;color:#88ccff;background:#111a24;}
-.cn-toggle{position:fixed;top:6px;right:10px;z-index:20;font-size:0.68rem;background:#0e0e18;border:1px solid #334;color:#556;padding:3px 8px;border-radius:3px;cursor:pointer;}
-.cn-line{display:none;}
-html.lang-cn .cn-line{display:inline;}
-html.lang-cn .en-line{display:none;}
+.spatial-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: start;
+}
+@media (min-width: 720px) {
+  .spatial-layout {
+    grid-template-columns: 300px 1fr;
+  }
+}
+.instruments-card {
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+}
+#instruments-canvas {
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 300 / 430;
+}
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.spatial-opt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--md-sys-shape-md);
+  border: 1.5px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.16s, transform 0.2s var(--md-motion-spring), background-color 0.16s;
+}
+.spatial-opt:hover:not(:disabled) {
+  border-color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-surface-container-high);
+  transform: translateY(-2px);
+}
+.spatial-opt:disabled {
+  cursor: default;
+}
+.spatial-opt.is-correct {
+  border-color: var(--md-sys-color-tertiary);
+  background: color-mix(in srgb, var(--md-sys-color-tertiary-container) 35%, var(--md-sys-color-surface-container));
+}
+.spatial-opt.is-wrong {
+  border-color: var(--md-sys-color-error);
+  background: color-mix(in srgb, var(--md-sys-color-error-container) 35%, var(--md-sys-color-surface-container));
+}
+.spatial-opt canvas {
+  width: 100%;
+  aspect-ratio: 200 / 172;
+  border-radius: var(--md-sys-shape-sm);
+  background: var(--cockpit-bg);
+  border: 1px solid var(--cockpit-border);
+  display: block;
+}
+.spatial-opt__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+}
 </style>
 </head>
 <body>
-<button class="cn-toggle" id="cn-toggle" onclick="toggleCN()">CN/EN</button>
-<div id="wrap">
-<h1>Spatial Orientation <span class="en-line">and</span> Instrument Reading</h1>
-<div id="screen-intro" class="active">
-<p class="intro-text">
-<span class="en-line">The left panel shows an <strong>Attitude Indicator</strong> (pitch and bank) and a <strong>Heading Indicator</strong> (compass). Click the aircraft on the right whose 3D orientation matches both instruments.<br>15 questions. <strong>8 seconds each.</strong></span>
-<span class="cn-line">左侧显示<strong>姿态仪</strong>（俯仰和倾斜）和<strong>航向指示器</strong>（罗盘）。点击右侧与仪表读数匹配的飞机。<br>共15题，<strong>每题8秒</strong>。</span>
-</p>
-<div class="duration-row">
-<label style="font-size:0.7rem;color:#667;display:flex;align-items:center;gap:3px;margin-left:4px;"><input type="checkbox" id="show-timer" onchange="toggleTimer()"> Show timer</label>
-<span style="color:#667;font-size:0.75rem;">Duration:</span>
-<button class="dur-btn sel" data-dur="2.5">2.5 min</button>
-<button class="dur-btn" data-dur="1">1 min</button>
-<button class="dur-btn" data-dur="3">3 min</button>
-<button class="dur-btn" data-dur="5">5 min</button>
-</div>
-<button class="btn btn-start" onclick="startTest()">Start Test</button>
-<a class="btn btn-back" href="../" style="display:block;text-decoration:none;" id="back-btn">Back to ADPT</a>
-</div>
-<div id="screen-play">
-<div id="timer-bar"><div id="timer-fill"></div></div>
-<div class="question-counter" id="q-counter"></div>
-<div class="canvas-wrap">
-<canvas id="instruments-canvas" width="280" height="380"></canvas>
-<canvas id="options-canvas" width="360" height="360"></canvas>
-</div>
-</div>
-<div id="screen-result">
-<div class="result-summary" id="result-text"></div>
-<button class="btn btn-start" onclick="goIntro()">Retry</button>
-<a class="btn btn-back" href="../" style="display:block;text-decoration:none;" id="back-btn2">Back to ADPT</a>
-</div>
-</div>
+<header id="topbar"></header>
+
+<main class="md-page">
+  <section id="screen-intro" class="md-screen is-active">
+    <div class="md-card md-card--elevated">
+      <ul class="md-intro-list">
+        <li>
+          <span data-lang-only="en">The left panel shows an <strong>Attitude Indicator</strong> (pitch &amp; bank) and a <strong>Heading Indicator</strong> (compass direction).</span>
+          <span data-lang-only="cn">左侧仪表显示<strong>姿态仪</strong>（俯仰与坡度）和<strong>航向指示器</strong>（磁航向罗盘）。</span>
+        </li>
+        <li>
+          <span data-lang-only="en">Select the 3D aircraft on the right (<span class="md-kbd">A</span>–<span class="md-kbd">D</span> or <span class="md-kbd">1</span>–<span class="md-kbd">4</span>) that matches both instruments within <strong>10 seconds</strong> per question.</span>
+          <span data-lang-only="cn">在 <strong>10 秒</strong>内点击右侧三维模型卡片（或按 <span class="md-kbd">A</span>–<span class="md-kbd">D</span> / <span class="md-kbd">1</span>–<span class="md-kbd">4</span>），选出同时符合姿态仪与航向仪读数的选项。</span>
+        </li>
+      </ul>
+
+      <div class="md-config-group">
+        <div class="md-config-row">
+          <span class="md-config-label">
+            <span data-lang-only="en">Questions</span>
+            <span data-lang-only="cn">题量选择</span>
+          </span>
+          <div class="md-segmented" id="qcount-group">
+            <button type="button" class="md-seg-btn" data-count="10">10</button>
+            <button type="button" class="md-seg-btn is-selected" data-count="15">15</button>
+            <button type="button" class="md-seg-btn" data-count="20">20</button>
+          </div>
+        </div>
+
+        <label class="md-switch">
+          <input type="checkbox" id="show-timer" checked>
+          <span class="md-switch__track"><span class="md-switch__thumb"></span></span>
+          <span data-lang-only="en">Show question timer bar</span>
+          <span data-lang-only="cn">显示每题倒计时条</span>
+        </label>
+      </div>
+
+      <div class="md-btn-stack">
+        <button type="button" class="md-btn md-btn--filled md-btn--lg md-btn--block" onclick="startTest()">
+          <span data-lang-only="en">Start Practice</span>
+          <span data-lang-only="cn">开始练习</span>
+        </button>
+        <a class="md-btn md-btn--outlined md-btn--block" href="../" id="back-btn">
+          <span data-lang-only="en">Back to ADPT</span>
+          <span data-lang-only="cn">返回列表</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-play" class="md-screen">
+    <div class="md-progress" id="timer-bar" style="margin-bottom:10px;">
+      <div class="md-progress__bar" id="timer-fill"></div>
+    </div>
+    <div class="md-hud-bar">
+      <span class="md-badge" id="q-counter">1 / 15</span>
+      <div id="feedback" class="md-feedback" style="margin:0;"></div>
+      <span class="md-muted md-tabular" style="font-size:0.85rem;" id="score-live">0 / 0</span>
+    </div>
+
+    <div class="spatial-layout">
+      <div class="md-card instruments-card">
+        <canvas id="instruments-canvas" class="md-canvas-frame"></canvas>
+      </div>
+      <div class="options-grid" id="options-grid"></div>
+    </div>
+  </section>
+
+  <section id="screen-result" class="md-screen">
+    <div class="md-card md-card--elevated">
+      <div id="result-text"></div>
+      <div class="md-btn-stack">
+        <button type="button" class="md-btn md-btn--filled md-btn--lg md-btn--block" id="next-all-btn" style="display:none;" onclick="continueAllPractice()">
+          <span data-lang-only="en">Next Drill</span>
+          <span data-lang-only="cn">下一项练习</span>
+        </button>
+        <button type="button" class="md-btn md-btn--tonal md-btn--block" id="retry-btn" onclick="goIntro()">
+          <span data-lang-only="en">Practice Again</span>
+          <span data-lang-only="cn">再练一次</span>
+        </button>
+        <a class="md-btn md-btn--outlined md-btn--block" href="../" id="back-btn2">
+          <span data-lang-only="en">Back to ADPT</span>
+          <span data-lang-only="cn">返回列表</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
 <script>
-var ALL_MODE=window.location.search.indexOf('all=1')>=0;
-if(ALL_MODE){document.getElementById('back-btn').style.display='none';document.getElementById('back-btn2').style.display='none';document.getElementById('back-btn2').textContent='Continue';document.getElementById('back-btn2').style.display='block';document.getElementById('back-btn2').href='../all-practice/?continue=1';}
-(function(){var ua=navigator.userAgent.toLowerCase();if(ua.indexOf('micromessenger')>=0||ua.indexOf('safari')>=0&&ua.indexOf('chrome')<0){document.documentElement.classList.add('lang-cn');}})();
-function toggleTimer(){document.getElementById('timer-bar').style.display=document.getElementById('show-timer').checked?'block':'none';}
-function toggleCN(){document.documentElement.classList.toggle('lang-cn');}
-var testDurMin=2.5;var durs={1:60,2.5:150,3:180,5:300};
-document.querySelectorAll('.dur-btn').forEach(function(b){b.onclick=function(){document.querySelectorAll('.dur-btn').forEach(function(x){x.classList.remove('sel');});b.classList.add('sel');testDurMin=parseFloat(b.dataset.dur);};});
-var TOTAL_QUESTIONS=15,QUESTION_TIME=8000;
-var currentQ=0,correctAns=0,answered=false;
-var qPitch=0,qBank=0,qHeading=0;
-var testStart=0,testRunning=false,qDeadline=0,animId=null;
-var startTime=0;
-function goIntro(){testRunning=false;if(animId)cancelAnimationFrame(animId);showScreen("screen-intro");}
-function showScreen(id){['screen-intro','screen-play','screen-result'].forEach(function(s){document.getElementById(s).classList.remove('active');});document.getElementById(id).classList.add('active');}
-function drawInstruments(){
-    var c=document.getElementById('instruments-canvas'),ctx=c.getContext('2d'),w=c.width,h=c.height;
-    ctx.clearRect(0,0,w,h);
-    var ax=w/2,ay=130,ar=95;
-    ctx.save();ctx.beginPath();ctx.arc(ax,ay,ar,0,Math.PI*2);ctx.clip();
-    var skyGrad=ctx.createLinearGradient(0,ay-ar,0,ay+ar);
-    skyGrad.addColorStop(0,'#2299dd');skyGrad.addColorStop(0.48,'#44aadd');skyGrad.addColorStop(0.52,'#8B6914');skyGrad.addColorStop(1,'#6B4914');
-    ctx.fillStyle=skyGrad;ctx.fillRect(ax-ar,ay-ar,ar*2,ar*2);
-    ctx.save();ctx.translate(ax,ay);ctx.rotate(qBank);ctx.translate(0,qPitch/45*ar);
-    ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-ar*1.2,0);ctx.lineTo(ar*1.2,0);ctx.stroke();
-    for(var p=-40;p<=40;p+=10){if(p===0)continue;var y=p/45*ar,len=p%20===0?40:20;ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-len,y);ctx.lineTo(len,y);ctx.stroke();if(p%20===0){ctx.fillStyle='#fff';ctx.font='9px Arial';ctx.textAlign='center';ctx.fillText(Math.abs(p),-len-14,y+3);ctx.fillText(Math.abs(p),len+14,y+3);}}
-    ctx.strokeStyle='#ffcc00';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-28,0);ctx.lineTo(28,0);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(-8,-6);ctx.lineTo(0,0);ctx.lineTo(8,-6);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,14);ctx.stroke();
-    ctx.restore();ctx.restore();
-    ctx.strokeStyle='#445';ctx.lineWidth=3;ctx.beginPath();ctx.arc(ax,ay,ar,0,Math.PI*2);ctx.stroke();
-    for(var i=0;i<360;i+=15){var rad=i*Math.PI/180;ctx.fillStyle=i===0?'#ffcc00':'#889';ctx.beginPath();ctx.arc(ax+Math.cos(rad-Math.PI/2)*(ar-18),ay+Math.sin(rad-Math.PI/2)*(ar-18),2,0,Math.PI*2);ctx.fill();}
-    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ax,ay-ar+18,6,0,Math.PI);ctx.fill();
-    var hx=w/2,hy=290,hr=70;
-    ctx.fillStyle='#0a0a18';ctx.strokeStyle='#334';ctx.beginPath();ctx.arc(hx,hy,hr,0,Math.PI*2);ctx.fill();ctx.stroke();
-    ctx.save();ctx.beginPath();ctx.arc(hx,hy,hr,0,Math.PI*2);ctx.clip();
-    for(var dg=0;dg<360;dg+=10){var rad2=(dg-qHeading)*Math.PI/180;var xd=hx+Math.sin(rad2)*(hr-6),yd=hy-Math.cos(rad2)*(hr-6);var xd2=hx+Math.sin(rad2)*(hr-16),yd2=hy-Math.cos(rad2)*(hr-16);if(dg%90===0){ctx.strokeStyle='#ffcc00';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(xd,yd);ctx.lineTo(xd2,yd2);ctx.stroke();var labels={0:'N',90:'E',180:'S',270:'W'};ctx.fillStyle='#ffcc00';ctx.font='bold 12px Arial';ctx.textAlign='center';ctx.fillText(labels[dg]||'',hx+Math.sin(rad2)*(hr-24),hy-Math.cos(rad2)*(hr-24)+4);}else if(dg%30===0){ctx.strokeStyle='#889';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(xd,yd);ctx.lineTo(xd2,yd2);ctx.stroke();}}
-    ctx.restore();
-    ctx.fillStyle='#ff4444';ctx.beginPath();ctx.moveTo(hx,hy-hr+4);ctx.lineTo(hx-6,hy-hr+16);ctx.lineTo(hx+6,hy-hr+16);ctx.closePath();ctx.fill();
-    ctx.strokeStyle='#334';ctx.lineWidth=2;ctx.beginPath();ctx.arc(hx,hy,hr,0,Math.PI*2);ctx.stroke();
-    ctx.fillStyle='#668';ctx.font='10px "Microsoft YaHei",Arial';ctx.textAlign='center';
-    ctx.fillText('ATTITUDE',w/2,25);ctx.fillText('HEADING',w/2,250);ctx.fillText('Current heading: '+qHeading+'\u00b0',w/2,hy+hr+18);
+var ALL_MODE = PilTrain.allPractice.isAllMode();
+PilTrain.renderTopBar({
+  backHref: '../',
+  allMode: ALL_MODE,
+  titleEn: 'Spatial Orientation',
+  titleCn: '空间定向与仪表识读'
+});
+
+if (ALL_MODE) {
+  document.getElementById('back-btn').style.display = 'none';
+  document.getElementById('retry-btn').style.display = 'none';
+  document.getElementById('back-btn2').style.display = 'none';
+  document.getElementById('next-all-btn').style.display = 'inline-flex';
+}
+
+var totalQuestions = 15;
+var QUESTION_TIME = 10000;
+var PITCH_CHOICES = [-30, -20, -10, 0, 10, 20, 30];
+var BANK_CHOICES = [-60, -45, -30, 0, 30, 45, 60];
+var HDG_CHOICES = [0, 45, 90, 135, 180, 225, 270, 315];
+
+document.querySelectorAll('#qcount-group .md-seg-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('#qcount-group .md-seg-btn').forEach(function (b) { b.classList.remove('is-selected'); });
+    btn.classList.add('is-selected');
+    totalQuestions = parseInt(btn.dataset.count, 10);
+  });
+});
+
+var currentQ = 0, correctAns = 0, answered = false;
+var qPitchDeg = 0, qBankDeg = 0, qHeadingDeg = 0;
+var qDeadline = 0, testRunning = false, animId = null, nextTimerId = null;
+var currentOptions = [];
+var usedPoseKeys = new Set();
+var hdgDeck = [];
+var nextAllUrl = '../all-practice/?continue=1';
+
+function showScreen(id) {
+  ['screen-intro', 'screen-play', 'screen-result'].forEach(function (s) {
+    document.getElementById(s).classList.remove('is-active');
+  });
+  document.getElementById(id).classList.add('is-active');
+}
+
+function clearTimers() {
+  if (animId) cancelAnimationFrame(animId);
+  animId = null;
+  if (nextTimerId) clearTimeout(nextTimerId);
+  nextTimerId = null;
+}
+
+function goIntro() {
+  testRunning = false;
+  clearTimers();
+  showScreen('screen-intro');
+}
+
+function startTest() {
+  currentQ = 0;
+  correctAns = 0;
+  answered = false;
+  usedPoseKeys = new Set();
+  hdgDeck = [];
+  testRunning = true;
+  clearTimers();
+  document.getElementById('timer-bar').style.display = document.getElementById('show-timer').checked ? 'block' : 'none';
+  showScreen('screen-play');
+  nextQuestion();
+  animId = requestAnimationFrame(timerLoop);
+}
+
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function normDeg(d) {
+  return ((d % 360) + 360) % 360;
+}
+
+function drawInstruments() {
+  var c = document.getElementById('instruments-canvas');
+  var setup = PilTrain.setupCanvas(c, 300, 430);
+  var ctx = setup.ctx;
+  var w = setup.w;
+
+  ctx.clearRect(0, 0, w, setup.h);
+
+  // --- Attitude Indicator (Artificial Horizon) ---
+  var ax = w / 2, ay = 118, ar = 88;
+  var bankRad = qBankDeg * Math.PI / 180;
+
+  ctx.fillStyle = '#94A8C0';
+  ctx.font = '700 11px "Roboto", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('ATTITUDE INDICATOR', ax, 18);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(ax, ay, ar, 0, Math.PI * 2);
+  ctx.clip();
+
+  // Moving horizon: rotate by -bank, translate down for pitch up
+  ctx.save();
+  ctx.translate(ax, ay);
+  ctx.rotate(-bankRad);
+  ctx.translate(0, (qPitchDeg / 45) * ar);
+
+  var skyGrad = ctx.createLinearGradient(0, -ar * 2.5, 0, 0);
+  skyGrad.addColorStop(0, '#135D9C');
+  skyGrad.addColorStop(1, '#3B9AE0');
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(-ar * 2.5, -ar * 3, ar * 5, ar * 3);
+
+  var gndGrad = ctx.createLinearGradient(0, 0, 0, ar * 2.5);
+  gndGrad.addColorStop(0, '#8D5828');
+  gndGrad.addColorStop(1, '#4E2D12');
+  ctx.fillStyle = gndGrad;
+  ctx.fillRect(-ar * 2.5, 0, ar * 5, ar * 3);
+
+  // Horizon line
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(-ar * 2, 0);
+  ctx.lineTo(ar * 2, 0);
+  ctx.stroke();
+
+  // Pitch ladder (-40 to +40 deg; above horizon is negative Y)
+  for (var p = -40; p <= 40; p += 10) {
+    if (p === 0) continue;
+    var ly = -(p / 45) * ar;
+    var halfLen = (p % 20 === 0) ? 28 : 14;
+    ctx.strokeStyle = 'rgba(255,255,255,0.88)';
+    ctx.lineWidth = (p % 20 === 0) ? 1.8 : 1.2;
+    ctx.beginPath();
+    ctx.moveTo(-halfLen, ly);
+    ctx.lineTo(halfLen, ly);
+    ctx.stroke();
+    if (p % 20 === 0) {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '600 10px "Roboto", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(Math.abs(p)), -halfLen - 12, ly + 3.5);
+      ctx.fillText(String(Math.abs(p)), halfLen + 12, ly + 3.5);
     }
-function drawAircraft(ctx,x,y,s,pitch,bank,color){
-    var scale=s||1;var cp=Math.cos(pitch),sp=Math.sin(pitch),cb=Math.cos(bank),sb=Math.sin(bank);
-    var fuselage=[[0,-3,30],[0,3,30],[0,4,-25],[0,-4,-25]];
-    var wings=[[-28,0,3],[28,0,3],[-10,0,-8],[10,0,-8]];
-    var tailH=[[-10,0,-22],[10,0,-22],[0,0,-28]];
-    var tailV=[[0,-10,-22],[0,0,-22],[0,0,-28]];
-    function project(p){var y1=p[1]*cp-p[2]*sp,z1=p[1]*sp+p[2]*cp,x1=p[0]*cb-y1*sb;y1=p[0]*sb+y1*cb;return[x+x1*scale+z1*0.4*scale,y-y1*scale+z1*0.3*scale];}
-    function drawPoly(pts,fill,stroke){if(pts.length<3)return;ctx.beginPath();var p0=project(pts[0]);ctx.moveTo(p0[0],p0[1]);for(var i=1;i<pts.length;i++){var pi=project(pts[i]);ctx.lineTo(pi[0],pi[1]);}ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
-    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();
-    for(var i=0;i<fuselage.length;i++){var pi=project(fuselage[i]);if(i===0)ctx.moveTo(pi[0],pi[1]);else ctx.lineTo(pi[0],pi[1]);}
-    ctx.closePath();ctx.stroke();
-    ctx.fillStyle=color.replace(')','').replace('rgb(','rgba(')+',0.25)';ctx.fill();
-    if(pitch<=0){drawPoly(wings,color.replace(')','').replace('rgb(','rgba(')+',0.3)',color);drawPoly(tailH,color.replace(')','').replace('rgb(','rgba(')+',0.3)',color);drawPoly(tailV,color.replace(')','').replace('rgb(','rgba(')+',0.3)',color);}
-    else{drawPoly(tailV,color.replace(')','').replace('rgb(','rgba(')+',0.3)',color);drawPoly(tailH,color.replace(')','').replace('rgb(','rgba(')+',0.3)',color);drawPoly(wings,color.replace(')','').replace('rgb(','rgba(')+',0.3)',color);}
-    var nose=project([0,0,32]);ctx.fillStyle=color;ctx.beginPath();ctx.arc(nose[0],nose[1],3,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+
+  // Bank scale ticks along top arc (fixed to dial)
+  [-60, -45, -30, -20, -10, 0, 10, 20, 30, 45, 60].forEach(function (deg) {
+    var rad = deg * Math.PI / 180;
+    var rOuter = ar - 4;
+    var rInner = (deg % 30 === 0) ? ar - 13 : ar - 9;
+    ctx.strokeStyle = deg === 0 ? '#FFCC44' : 'rgba(255,255,255,0.85)';
+    ctx.lineWidth = deg === 0 ? 2.2 : 1.3;
+    ctx.beginPath();
+    ctx.moveTo(ax + Math.sin(rad) * rInner, ay - Math.cos(rad) * rInner);
+    ctx.lineTo(ax + Math.sin(rad) * rOuter, ay - Math.cos(rad) * rOuter);
+    ctx.stroke();
+  });
+
+  // Rotating bank sky pointer triangle
+  ctx.save();
+  ctx.translate(ax, ay);
+  ctx.rotate(-bankRad);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.moveTo(0, -ar + 14);
+  ctx.lineTo(-5, -ar + 23);
+  ctx.lineTo(5, -ar + 23);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  // Fixed miniature aircraft reference symbol
+  ctx.strokeStyle = '#FFCC33';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(ax - 34, ay);
+  ctx.lineTo(ax - 11, ay);
+  ctx.lineTo(ax - 11, ay + 7);
+  ctx.moveTo(ax + 34, ay);
+  ctx.lineTo(ax + 11, ay);
+  ctx.lineTo(ax + 11, ay + 7);
+  ctx.stroke();
+  ctx.fillStyle = '#FFCC33';
+  ctx.beginPath();
+  ctx.arc(ax, ay, 3.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+
+  ctx.strokeStyle = '#3C4D63';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(ax, ay, ar, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // --- Heading Indicator ---
+  var hx = w / 2, hy = 316, hr = 76;
+  ctx.fillStyle = '#94A8C0';
+  ctx.font = '700 11px "Roboto", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('HEADING INDICATOR', hx, 230);
+
+  ctx.fillStyle = '#0D1520';
+  ctx.strokeStyle = '#3C4D63';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(hx, hy, hr, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  var cardLabels = { 0: 'N', 30: '3', 60: '6', 90: 'E', 120: '12', 150: '15', 180: 'S', 210: '21', 240: '24', 270: 'W', 300: '30', 330: '33' };
+  for (var dg = 0; dg < 360; dg += 10) {
+    var rad2 = (dg - qHeadingDeg) * Math.PI / 180;
+    var major = dg % 30 === 0;
+    var cardinal = dg % 90 === 0;
+    var r1 = hr - 5;
+    var r2 = major ? hr - 15 : hr - 10;
+    ctx.strokeStyle = cardinal ? '#FFCC44' : (major ? '#B4C7DC' : '#4C5E74');
+    ctx.lineWidth = cardinal ? 2.2 : 1.3;
+    ctx.beginPath();
+    ctx.moveTo(hx + Math.sin(rad2) * r1, hy - Math.cos(rad2) * r1);
+    ctx.lineTo(hx + Math.sin(rad2) * r2, hy - Math.cos(rad2) * r2);
+    ctx.stroke();
+
+    if (major) {
+      ctx.save();
+      ctx.translate(hx + Math.sin(rad2) * (hr - 27), hy - Math.cos(rad2) * (hr - 27));
+      ctx.rotate(rad2);
+      ctx.fillStyle = cardinal ? '#FFCC44' : '#DCE7F4';
+      ctx.font = (cardinal ? '700 13px' : '600 10px') + ' "Roboto", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(cardLabels[dg], 0, 0);
+      ctx.restore();
     }
-function drawOptions(){
-    var c=document.getElementById('options-canvas'),ctx=c.getContext('2d'),w=c.width,h=c.height;
-    ctx.clearRect(0,0,w,h);
-    var slots=[{x:w*0.25,y:h*0.25},{x:w*0.75,y:h*0.25},{x:w*0.25,y:h*0.75},{x:w*0.75,y:h*0.75}];
-    var angles=[];angles.push({pitch:qPitch,bank:qBank,isCorrect:true});
-    while(angles.length<4){var p=(Math.random()-0.5)*Math.PI*0.55,b=(Math.random()-0.5)*Math.PI*0.9,dup=false;for(var j=0;j<angles.length;j++){if(Math.abs(angles[j].pitch-p)<0.15&&Math.abs(angles[j].bank-b)<0.15){dup=true;break;}}if(!dup)angles.push({pitch:p,bank:b,isCorrect:false});}
-    for(var i=angles.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=angles[i];angles[i]=angles[j];angles[j]=tmp;}
-    slots.forEach(function(slot,idx){var ang=angles[idx];var color=ang.isCorrect?'rgb(136,204,255)':'rgb(136,170,200)';drawAircraft(ctx,slot.x,slot.y,0.9,ang.pitch,ang.bank,color);ctx.strokeStyle='#1a1a2e';ctx.lineWidth=1;ctx.strokeRect(slot.x-40,slot.y-35,80,70);ctx.fillStyle='#445';ctx.font='bold 12px Arial';ctx.textAlign='center';ctx.fillText(String.fromCharCode(65+idx),slot.x,slot.y+44);});
-    window._options=angles;
+  }
+
+  // Fixed miniature plane in center of heading indicator
+  ctx.fillStyle = '#9ECAFF';
+  ctx.beginPath();
+  ctx.moveTo(hx, hy - 16);
+  ctx.lineTo(hx + 3, hy - 5);
+  ctx.lineTo(hx + 16, hy + 4);
+  ctx.lineTo(hx + 16, hy + 8);
+  ctx.lineTo(hx + 3, hy + 5);
+  ctx.lineTo(hx + 2, hy + 14);
+  ctx.lineTo(hx + 7, hy + 18);
+  ctx.lineTo(hx - 7, hy + 18);
+  ctx.lineTo(hx - 2, hy + 14);
+  ctx.lineTo(hx - 3, hy + 5);
+  ctx.lineTo(hx - 16, hy + 8);
+  ctx.lineTo(hx - 16, hy + 4);
+  ctx.lineTo(hx - 3, hy - 5);
+  ctx.closePath();
+  ctx.fill();
+
+  // Top lubber line triangle
+  ctx.fillStyle = '#FF5544';
+  ctx.beginPath();
+  ctx.moveTo(hx, hy - hr + 2);
+  ctx.lineTo(hx - 6, hy - hr - 7);
+  ctx.lineTo(hx + 6, hy - hr - 7);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = '#D1E4FF';
+  ctx.font = '700 13px "Roboto", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('HDG ' + String(qHeadingDeg).padStart(3, '0') + '\u00B0', hx, hy + hr + 24);
+}
+
+function drawAircraftOption(canvas, pitchDeg, bankDeg, headingDeg) {
+  var setup = PilTrain.setupCanvas(canvas, 200, 172);
+  var ctx = setup.ctx;
+  var cx = 100, cy = 84;
+  var scale = 1.48;
+  var elev = 34 * Math.PI / 180;
+  var ce = Math.cos(elev), se = Math.sin(elev);
+
+  ctx.clearRect(0, 0, 200, 172);
+
+  // Subtle ground compass rose ellipse (shows North/East/South/West reference)
+  var ringCy = 104, ringRx = 72, ringRy = ringRx * se;
+  ctx.strokeStyle = 'rgba(148, 168, 192, 0.22)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.ellipse(cx, ringCy, ringRx, ringRy, 0, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // North arrow indicator on ground
+  ctx.fillStyle = '#FFCC44';
+  ctx.font = '700 10px "Roboto", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('N', cx, ringCy - ringRy - 6);
+  ctx.fillStyle = 'rgba(148, 168, 192, 0.55)';
+  ctx.fillText('S', cx, ringCy + ringRy + 12);
+  ctx.fillText('W', cx - ringRx - 9, ringCy + 3);
+  ctx.fillText('E', cx + ringRx + 9, ringCy + 3);
+
+  var r = bankDeg * Math.PI / 180;
+  var p = pitchDeg * Math.PI / 180;
+  var h = headingDeg * Math.PI / 180;
+  var cr = Math.cos(r), sr = Math.sin(r);
+  var cp = Math.cos(p), sp = Math.sin(p);
+  var ch = Math.cos(h), sh = Math.sin(h);
+
+  function toWorld(pt) {
+    // Roll (right wing down = +r)
+    var x1 = pt[0] * cr + pt[1] * sr;
+    var y1 = -pt[0] * sr + pt[1] * cr;
+    var z1 = pt[2];
+    // Pitch (nose up = +p)
+    var x2 = x1;
+    var y2 = y1 * cp + z1 * sp;
+    var z2 = -y1 * sp + z1 * cp;
+    // Heading (0 = North +Z, 90 = East +X)
+    return [
+      x2 * ch + z2 * sh,
+      y2,
+      -x2 * sh + z2 * ch
+    ];
+  }
+
+  function projectWorld(wpt) {
+    return {
+      x: cx + wpt[0] * scale,
+      y: cy - (wpt[1] * ce + wpt[2] * se) * scale,
+      depth: wpt[2] * ce - wpt[1] * se
+    };
+  }
+
+  // Ground heading shadow arrow on ground plane
+  var shadowTail = projectWorld([toWorld([0, 0, -24])[0], -14, toWorld([0, 0, -24])[2]]);
+  var shadowNose = projectWorld([toWorld([0, 0, 28])[0], -14, toWorld([0, 0, 28])[2]]);
+  ctx.strokeStyle = 'rgba(158, 202, 255, 0.28)';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  ctx.moveTo(shadowTail.x, shadowTail.y);
+  ctx.lineTo(shadowNose.x, shadowNose.y);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Determine whether dorsal (+Yb) or ventral (-Yb) wing side faces camera
+  var upWorld = toWorld([0, 1, 0]);
+  var upFacing = (upWorld[1] * se - upWorld[2] * ce) >= 0;
+  var wingFill = upFacing ? '#6DB8FF' : '#2C4E73';
+  var wingStroke = upFacing ? '#CBE7FF' : '#7BA6D1';
+
+  var parts = [
+    {
+      pts: [[-3, 0, 24], [-34, 0, -6], [-34, 0, -14], [-3, 0, -10]],
+      fill: wingFill,
+      stroke: wingStroke
+    },
+    {
+      pts: [[3, 0, 24], [34, 0, -6], [34, 0, -14], [3, 0, -10]],
+      fill: wingFill,
+      stroke: wingStroke
+    },
+    {
+      pts: [[-2, 0, -20], [-14, 0, -28], [-14, 0, -32], [-2, 0, -28]],
+      fill: wingFill,
+      stroke: wingStroke
+    },
+    {
+      pts: [[2, 0, -20], [14, 0, -28], [14, 0, -32], [2, 0, -28]],
+      fill: wingFill,
+      stroke: wingStroke
+    },
+    {
+      pts: [[0, 2, -18], [0, 14, -29], [0, 14, -33], [0, 2, -30]],
+      fill: '#9ECAFF',
+      stroke: '#E4F1FF'
+    },
+    {
+      pts: [[0, 3, 28], [3, 1, 14], [3, 1, -30], [0, 3, -32], [-3, 1, -30], [-3, 1, 14]],
+      fill: '#B8DBFF',
+      stroke: '#FFFFFF'
     }
-function handleOptionClick(e){
-    if(!testRunning||answered)return;
-    var c=document.getElementById('options-canvas'),rect=c.getBoundingClientRect();
-    var mx=(e.clientX-rect.left)/rect.width*c.width,my=(e.clientY-rect.top)/rect.height*c.height;
-    var w=c.width,h=c.height;
-    var slots=[{x:w*0.25,y:h*0.25},{x:w*0.75,y:h*0.25},{x:w*0.25,y:h*0.75},{x:w*0.75,y:h*0.75}];
-    for(var i=0;i<slots.length;i++){var s=slots[i];if(Math.abs(mx-s.x)<40&&Math.abs(my-s.y)<35){answer(i);return;}}
+  ];
+
+  // Painter's sort back-to-front by average depth
+  var projectedParts = parts.map(function (part) {
+    var ppts = part.pts.map(function (pt) { return projectWorld(toWorld(pt)); });
+    var avgDepth = ppts.reduce(function (acc, item) { return acc + item.depth; }, 0) / ppts.length;
+    return { ppts: ppts, fill: part.fill, stroke: part.stroke, depth: avgDepth };
+  });
+  projectedParts.sort(function (a, b) { return b.depth - a.depth; });
+
+  projectedParts.forEach(function (part) {
+    ctx.beginPath();
+    part.ppts.forEach(function (pt, idx) {
+      if (idx === 0) ctx.moveTo(pt.x, pt.y);
+      else ctx.lineTo(pt.x, pt.y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = part.fill;
+    ctx.fill();
+    ctx.strokeStyle = part.stroke;
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+  });
+
+  // Distinct nose cone marker (identical color across all 4 options!)
+  var nose = projectWorld(toWorld([0, 1.5, 31]));
+  ctx.fillStyle = '#FF8A65';
+  ctx.beginPath();
+  ctx.arc(nose.x, nose.y, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+}
+
+function buildDistractors(pitch, bank, hdg) {
+  var list = [{ pitch: pitch, bank: bank, hdg: hdg, isCorrect: true }];
+  function samePose(a, b) {
+    return a.pitch === b.pitch && a.bank === b.bank && a.hdg === b.hdg;
+  }
+  function pushIfUnique(c) {
+    if (!list.some(function (existing) { return samePose(existing, c); })) {
+      list.push({ pitch: c.pitch, bank: c.bank, hdg: c.hdg, isCorrect: false });
     }
-function answer(idx){
-    if(answered)return;answered=true;
-    if(window._options&&window._options[idx]&&window._options[idx].isCorrect)correctAns++;
-    setTimeout(nextQuestion,800);
+  }
+
+  // Always include 1 same-heading attitude trap (must read Attitude Indicator)
+  var altBank = bank !== 0 ? -bank : (Math.random() < 0.5 ? 45 : -45);
+  var altPitch = pitch !== 0 ? -pitch : (Math.random() < 0.5 ? 20 : -20);
+  if (Math.random() < 0.55) {
+    pushIfUnique({ pitch: pitch, bank: altBank, hdg: hdg });
+  } else {
+    pushIfUnique({ pitch: altPitch, bank: bank, hdg: hdg });
+  }
+
+  // Always include 1 same-attitude heading trap (must read Heading Indicator)
+  var hdgDelta = pickRandom([45, -45, 90, -90]);
+  pushIfUnique({ pitch: pitch, bank: bank, hdg: normDeg(hdg + hdgDelta) });
+
+  // Third distractor: harder near-miss combining subtle attitude + heading or opposite pitch/bank
+  var extras = [
+    { pitch: altPitch, bank: bank, hdg: hdg },
+    { pitch: pitch, bank: altBank, hdg: normDeg(hdg + pickRandom([45, -45, 90])) },
+    { pitch: altPitch, bank: altBank, hdg: hdg },
+    { pitch: pitch, bank: bank, hdg: normDeg(hdg + 180) },
+    { pitch: altPitch, bank: bank, hdg: normDeg(hdg + 90) }
+  ];
+  for (var i = extras.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = extras[i]; extras[i] = extras[j]; extras[j] = t;
+  }
+  for (var k = 0; k < extras.length && list.length < 4; k++) {
+    pushIfUnique(extras[k]);
+  }
+  while (list.length < 4) {
+    pushIfUnique({
+      pitch: pickRandom(PITCH_CHOICES),
+      bank: pickRandom(BANK_CHOICES),
+      hdg: pickRandom(HDG_CHOICES)
+    });
+  }
+
+  for (var s = list.length - 1; s > 0; s--) {
+    var r = Math.floor(Math.random() * (s + 1));
+    var tmp = list[s]; list[s] = list[r]; list[r] = tmp;
+  }
+  return list;
+}
+
+function renderOptions() {
+  currentOptions = buildDistractors(qPitchDeg, qBankDeg, qHeadingDeg);
+  var grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+
+  currentOptions.forEach(function (opt, idx) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'spatial-opt';
+    var letter = String.fromCharCode(65 + idx);
+    btn.innerHTML = '<canvas></canvas><div class="spatial-opt__badge"><span class="md-kbd">' + letter + '</span><span>' + (idx + 1) + '</span></div>';
+    var cv = btn.querySelector('canvas');
+    drawAircraftOption(cv, opt.pitch, opt.bank, opt.hdg);
+    btn.addEventListener('click', function () { answerOption(idx); });
+    grid.appendChild(btn);
+  });
+}
+
+function nextQuestion() {
+  if (!testRunning) return;
+  if (currentQ >= totalQuestions) {
+    endTest();
+    return;
+  }
+  currentQ++;
+  answered = false;
+
+  if (hdgDeck.length === 0) {
+    hdgDeck = HDG_CHOICES.slice();
+    for (var hi = hdgDeck.length - 1; hi > 0; hi--) {
+      var hj = Math.floor(Math.random() * (hi + 1));
+      var ht = hdgDeck[hi]; hdgDeck[hi] = hdgDeck[hj]; hdgDeck[hj] = ht;
     }
-function nextQuestion(){
-    var elapsed=(performance.now()-startTime)/1000;
-    if(elapsed>=testDurMin*60||currentQ>=TOTAL_QUESTIONS){endTest();return;}
-    currentQ++;answered=false;
-    qPitch=(Math.random()-0.5)*Math.PI*0.5;qBank=(Math.random()-0.5)*Math.PI*0.8;qHeading=Math.floor(Math.random()*360);
-    qDeadline=performance.now()+QUESTION_TIME;
-    document.getElementById('q-counter').textContent='Question '+currentQ+' / '+TOTAL_QUESTIONS;
-    drawInstruments();drawOptions();
+  }
+  qHeadingDeg = hdgDeck.pop();
+
+  for (var tries = 0; tries < 40; tries++) {
+    qPitchDeg = pickRandom(PITCH_CHOICES);
+    qBankDeg = pickRandom(BANK_CHOICES);
+    // Avoid trivial straight-and-level; prefer combining non-zero pitch and bank
+    if (qPitchDeg === 0 && qBankDeg === 0) continue;
+    if (tries < 20 && (qPitchDeg === 0 || qBankDeg === 0)) continue;
+    var pKey = qPitchDeg + ':' + qBankDeg + ':' + qHeadingDeg;
+    if (!usedPoseKeys.has(pKey)) {
+      usedPoseKeys.add(pKey);
+      break;
     }
-function startTest(){
-    currentQ=0;correctAns=0;answered=false;
-    startTime=performance.now();testStart=performance.now();testRunning=true;
-    showScreen('screen-play');if(document.getElementById('show-timer').checked)document.getElementById('timer-bar').style.display='block';nextQuestion();
-    if(animId)cancelAnimationFrame(animId);animId=requestAnimationFrame(timerLoop);
-    }
-function timerLoop(now){
-    if(!testRunning)return;animId=requestAnimationFrame(timerLoop);
-    var elapsed=(now-startTime)/1000;
-    if(elapsed>=testDurMin*60){endTest();return;}
-    var rem=Math.max(0,qDeadline-now);var pct=(rem/QUESTION_TIME*100).toFixed(1);
-    document.getElementById('timer-fill').style.width=pct+'%';
-    if(rem<=0&&!answered){answered=true;setTimeout(nextQuestion,500);}
-    }
-function endTest(){
-    testRunning=false;if(animId)cancelAnimationFrame(animId);
-    var pct=Math.round(correctAns/currentQ*100)||0;
-    var html='<div class="big">Score: '+pct+'%</div>'+correctAns+' / '+currentQ+' correct';
-    document.getElementById('result-text').innerHTML=html;showScreen('screen-result');
-    var raw=localStorage.getItem('adpt_spatial');var arr=raw?JSON.parse(raw):[];arr.unshift({score:pct,ts:Date.now()});if(arr.length>20)arr=arr.slice(0,20);localStorage.setItem('adpt_spatial',JSON.stringify(arr));
-    if(ALL_MODE){var seq=JSON.parse(sessionStorage.getItem('adpt_all_seq')||'[]'),results=JSON.parse(sessionStorage.getItem('adpt_all_results')||'[]'),idx=parseInt(sessionStorage.getItem('adpt_all_idx')||'0');results.push({id:'spatial',score:pct});sessionStorage.setItem('adpt_all_results',JSON.stringify(results));sessionStorage.setItem('adpt_all_idx',String(idx+1));window.location.href='../all-practice/?continue=1';}
-    }
-document.getElementById('options-canvas').addEventListener('click',handleOptionClick);
-showScreen('screen-intro');</script>
+  }
+
+  qDeadline = performance.now() + QUESTION_TIME;
+  document.getElementById('q-counter').textContent = currentQ + ' / ' + totalQuestions;
+  document.getElementById('score-live').textContent = correctAns + ' / ' + (currentQ - 1);
+  var fb = document.getElementById('feedback');
+  fb.textContent = '';
+  fb.className = 'md-feedback';
+
+  drawInstruments();
+  renderOptions();
+}
+
+function answerOption(idx) {
+  if (!testRunning || answered || !currentOptions[idx]) return;
+  answered = true;
+  var buttons = document.querySelectorAll('#options-grid .spatial-opt');
+  buttons.forEach(function (b) { b.disabled = true; });
+
+  var chosen = currentOptions[idx];
+  var fb = document.getElementById('feedback');
+  if (chosen.isCorrect) {
+    correctAns++;
+    buttons[idx].classList.add('is-correct');
+    fb.textContent = PilTrain.t('Correct', '正确');
+    fb.className = 'md-feedback md-feedback--ok';
+    PilTrain.beep('ok');
+  } else {
+    buttons[idx].classList.add('is-wrong');
+    currentOptions.forEach(function (o, i) {
+      if (o.isCorrect && buttons[i]) buttons[i].classList.add('is-correct');
+    });
+    fb.textContent = PilTrain.t('Incorrect', '错误');
+    fb.className = 'md-feedback md-feedback--err';
+    PilTrain.beep('err');
+  }
+  document.getElementById('score-live').textContent = correctAns + ' / ' + currentQ;
+  nextTimerId = setTimeout(nextQuestion, 750);
+}
+
+function timerLoop(now) {
+  if (!testRunning) return;
+  animId = requestAnimationFrame(timerLoop);
+  if (answered) return;
+  var rem = Math.max(0, qDeadline - now);
+  var pct = (rem / QUESTION_TIME) * 100;
+  document.getElementById('timer-fill').style.width = pct.toFixed(1) + '%';
+  if (rem <= 0) {
+    answered = true;
+    var buttons = document.querySelectorAll('#options-grid .spatial-opt');
+    buttons.forEach(function (b, i) {
+      b.disabled = true;
+      if (currentOptions[i] && currentOptions[i].isCorrect) b.classList.add('is-correct');
+    });
+    var fb = document.getElementById('feedback');
+    fb.textContent = PilTrain.t('Time Up', '超时');
+    fb.className = 'md-feedback md-feedback--warn';
+    PilTrain.beep('err');
+    nextTimerId = setTimeout(nextQuestion, 750);
+  }
+}
+
+function endTest() {
+  testRunning = false;
+  clearTimers();
+  var pct = currentQ > 0 ? Math.round((correctAns / currentQ) * 100) : 0;
+
+  function renderResult() {
+    document.getElementById('result-text').innerHTML =
+      '<div class="md-result-hero">' +
+        '<span class="md-badge">' + PilTrain.t('Practice Complete', '练习完成') + '</span>' +
+        '<div class="md-result-score md-mt-1">' + pct + '%</div>' +
+        '<div class="md-result-sub">' + correctAns + ' / ' + currentQ + PilTrain.t(' correct', ' 题正确') + '</div>' +
+      '</div>';
+  }
+  renderResult();
+  window._lastResultRender = renderResult;
+  showScreen('screen-result');
+
+  PilTrain.storage.saveResult('spatial', pct);
+  if (ALL_MODE) {
+    nextAllUrl = PilTrain.allPractice.recordTestResult('spatial', pct);
+  }
+}
+
+function continueAllPractice() {
+  window.location.href = nextAllUrl;
+}
+
+window.addEventListener('piltrain:langchange', function () {
+  if (window._lastResultRender && document.getElementById('screen-result').classList.contains('is-active')) {
+    window._lastResultRender();
+  }
+});
+
+document.addEventListener('keydown', function (e) {
+  if (!testRunning || answered) return;
+  var map = { KeyA: 0, Digit1: 0, Numpad1: 0, KeyB: 1, Digit2: 1, Numpad2: 1, KeyC: 2, Digit3: 2, Numpad3: 2, KeyD: 3, Digit4: 3, Numpad4: 3 };
+  if (map[e.code] !== undefined) {
+    e.preventDefault();
+    answerOption(map[e.code]);
+  }
+});
+</script>
 </body>
 </html>

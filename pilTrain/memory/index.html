@@ -1,332 +1,331 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>memory test foer pilots</title>
-<meta name="keywords" content="" />
-<meta name="description" content="" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-<meta name="format-detection" content="telephone=no" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="author" content="CSS5, css5.com.cn" />
+<title>Corsi Memory Drill</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="../assets/md3.css">
+<script src="../assets/app.js"></script>
 <style>
-body{font-size:62.5%;font-family:"Microsoft YaHei",Arial; overflow-x:hidden; overflow-y:auto;}
-.viewport{ max-width:640px; min-width:300px; margin:0 auto;}
+.corsi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 380px;
+  margin: 16px auto;
+}
+.corsi-cell {
+  aspect-ratio: 1;
+  border-radius: var(--md-sys-shape-sm);
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: transparent;
+  user-select: none;
+  transition: background-color 0.16s, border-color 0.16s, transform 0.18s var(--md-motion-spring), color 0.16s;
+}
+.corsi-cell--inactive {
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-highest) 45%, transparent);
+  pointer-events: none;
+}
+.corsi-cell--active {
+  background: var(--md-sys-color-primary-container);
+  border-color: color-mix(in srgb, var(--md-sys-color-primary) 50%, var(--md-sys-color-outline-variant));
+  cursor: pointer;
+}
+.corsi-cell--active:hover:not(:disabled) {
+  border-color: var(--md-sys-color-primary);
+}
+.corsi-cell--active:disabled {
+  cursor: default;
+}
+.corsi-cell--flash {
+  background: var(--md-sys-color-warning) !important;
+  border-color: #FFFFFF !important;
+  transform: scale(1.06);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--md-sys-color-warning) 55%, transparent);
+}
+.corsi-cell--right {
+  background: var(--md-sys-color-tertiary) !important;
+  color: var(--md-sys-color-on-tertiary) !important;
+}
+.corsi-cell--wrong {
+  background: var(--md-sys-color-error) !important;
+  color: var(--md-sys-color-on-error) !important;
+}
+.corsi-cell--reveal {
+  color: var(--md-sys-color-on-primary-container);
+}
 </style>
-<link rel="stylesheet" type="text/css" href="magic-input.min.css">
-<link rel="stylesheet" type="text/css" href="main.css">
-<link rel="stylesheet" type="text/css" href="corsi.css">
-<script src="jquery-3.7.1.min.js"></script>
-<script>
-    // 定时器
-    var timer;
-
-    // 指针
-    var point = 0;
-
-    // 点击按钮指针
-    var pointClick = 0;
-
-    // 难度
-    var hard = 5;
-
-    // 序列
-    var arrList = [1, 3, 4, 6, 7, 9, 10, 12, 14];
-
-    // 顺序
-    var arrSeq = [];
-
-    // 结果
-    var arrResult = [];
-
-    // 禁止按钮
-    var stopClick = true;
-
-    // 开始训练
-    function startTest()
-    {
-        point = 0;
-        pointClick = 0;
-        stopClick = true;
-        arrSeq = [];
-        arrResult = [];
-        
-        // 清空状态
-        clearStatus();
-
-        // 隐藏按钮
-        switchOn("btnStart", false);
-
-        // 初始化
-        init();
-
-        // 启动定时器
-        timer = setInterval("clock()", 1500);
-    }
-
-    // 初始化
-    function init()
-    {
-        // 根据hard构造顺序
-        arrSeq = randomArr(arrList, hard); 
-    }
-
-    // 定时器
-    function clock()
-    {
-        blink(point++);
-        if(point > arrSeq.length)
-        {
-            clearInterval(timer);
-            stopClick = false;
-        }    
-    }
-
-    // 闪烁
-    function blink(sid)
-    {
-        var id = "grid" + arrSeq[sid];
-        $("#" + id).addClass("bgcolor-hover");
-        
-        // 增加定时器500毫秒后删除
-        setTimeout(function(){
-            $("#" + id).removeClass("bgcolor-hover");    
-        }, 500);
-    }
-
-    // 点击
-    function pushme(obj)
-    {
-        // 禁止状态
-        if(stopClick)
-        {
-            return;
-        }
-
-        var objId = obj.id;
-        var strId = objId.substr(4);
-        var sid = parseInt(strId);
-
-        // 已经点过的，不能再点
-        if($("#" + objId).hasClass("bgcolor-right") || $("#" + objId).hasClass("bgcolor-wrong"))
-        {
-            return;
-        }
-
-        // 染色
-        var idFromSeq = arrSeq[pointClick++];
-        if(idFromSeq == sid)
-        {
-            $("#" + objId).addClass("bgcolor-right");
-        }
-        else
-        {
-            $("#" + objId).addClass("bgcolor-wrong");
-        }
-
-        // 结束
-        if(pointClick >= arrSeq.length)
-        {
-            // 开启按钮
-            switchOn("btnStart", true);
-            stopClick = true;
-        }
-    }
-
-    // 数组中随机取若干个数字
-    function randomArr(arr, num)
-    {
-
-        var arrTmp = [];
-        for(let i = 0; i < arr.length; i++)
-        {
-            arrTmp[i] = arr[i];
-        }
-
-        let newArr = [];       
-        for (let i = 0; i < num; i++) 
-        {
-
-            let id = Math.floor(Math.random() * arrTmp.length);          
-            newArr.push(arrTmp[id]);
-            arrTmp.splice(id, 1);
-        }
-        return newArr;
-    
-}
-
-
-// 清空状态
-function clearStatus()
-{
-    for(var i = 0; i < 9; i++)
-    {
-        var id = arrList[i];
-        var strId = "grid" + id;
-        $("#" + strId).removeClass("bgcolor-right");
-        $("#" + strId).removeClass("bgcolor-wrong");
-    } 
-}
-
-// 显示或关闭组件
-function switchOn(componentId, flag)
-{
-    var cId = document.getElementById(componentId);
-    if(cId )
-    {
-        if(flag)
-        {
-            cId.style.display = "block";
-        }
-        else
-        {
-            cId.style.display = "none";
-        }
-    }
-}
-
-$(document).ready(function() {
-    // jquery的radio的change事件
-    $('input[type=radio][name=dgtype]').change(function() {
-        hard = parseInt(this.value);
-    });
-});
-</script>
 </head>
 <body>
-<div class="title1">memory test foer pilots</div>
-<div class="container">
-  <div class="box">
-    <div class="select-block">difficulty</div>
-    <div class="select-block">
-        <input type="radio" name="dgtype" value="2" class="mgc mgc-success"/>2
-    </div>
-    <div class="select-block">
-        <input type="radio" name="dgtype" value="3" class="mgc mgc-success"/>3
-    </div>
-    <div class="select-block">
-        <input type="radio" name="dgtype" value="4" class="mgc mgc-success"/>4
-    </div>
-    <div class="select-block">
-        <input type="radio" name="dgtype" value="5"  checked="checked" class="mgc mgc-success"/>5
-    </div>
-    <div class="select-block">
-        <input type="radio" name="dgtype" value="6" class="mgc mgc-success"/>6
-    </div>
-  </div>
-</div>
-<div class="container">
-    <div id="grid">
-        <div class="grid-line">
-          <div class="grid-single">
-            <div class="grid-outer">
-                <div id="grid0" class="grid-inner">
-                </div>
-            </div>
-          </div>
-          <div class="grid-single">
-            <div class="grid-outer">
-                <div id="grid1" class="grid-inner bgcolor-normal" onclick="pushme(this)">
-                </div>
-            </div>
-          </div>
-          <div class="grid-single">
-            <div class="grid-outer">
-                <div id="grid2" class="grid-inner">
-                </div>
-            </div>
-          </div>
-          <div class="grid-single">
-            <div class="grid-outer">
-                <div id="grid3" class="grid-inner bgcolor-normal"  onclick="pushme(this)">
-                </div>
-            </div>
-          </div>
+<header id="topbar"></header>
+
+<main class="md-page md-page--narrow">
+  <div class="md-card md-card--elevated">
+    <div class="md-config-group" style="margin-top:0;">
+      <div class="md-config-row">
+        <span class="md-config-label">
+          <span data-lang-only="en">Sequence Length</span>
+          <span data-lang-only="cn">记忆序列长度</span>
+        </span>
+        <div class="md-segmented" id="span-group">
+          <button type="button" class="md-seg-btn" data-span="3">3</button>
+          <button type="button" class="md-seg-btn" data-span="4">4</button>
+          <button type="button" class="md-seg-btn is-selected" data-span="5">5</button>
+          <button type="button" class="md-seg-btn" data-span="6">6</button>
+          <button type="button" class="md-seg-btn" data-span="7">7</button>
+          <button type="button" class="md-seg-btn" data-span="8">8</button>
+          <button type="button" class="md-seg-btn" data-span="9">9</button>
         </div>
-        <div class="grid-line">
-          <div class="grid-single">
-            <div class="grid-outer">
-                <div id="grid4" class="grid-inner bgcolor-normal"  onclick="pushme(this)">
-                </div>
-            </div>
-          </div>
-          <div class="grid-single">
-            <div class="grid-outer">
-                <div id="grid5" class="grid-inner">
-                </div>
-            </div>
-          </div>
-          <div class="grid-single">
-            <div class="grid-outer">
-                <div id="grid6" class="grid-inner bgcolor-normal"  onclick="pushme(this)">
-                </div>
-            </div>
-          </div>
-          <div class="grid-single">
-            <div class="grid-outer">
-                <div id="grid7" class="grid-inner bgcolor-normal"  onclick="pushme(this)">
-                </div>
-            </div>
-          </div>
-        </div>
-        <div class="grid-line">
-          <div class="grid-single">
-            <div class="grid-outer">
-                <div id="grid8" class="grid-inner">
-                </div>
-            </div>
-          </div>
-          <div class="grid-single">
-            <div class="grid-outer">
-                <div id="grid9" class="grid-inner bgcolor-normal"  onclick="pushme(this)">
-                </div>
-            </div>
-          </div>
-          <div class="grid-single">
-            <div class="grid-outer">
-                <div id="grid10" class="grid-inner bgcolor-normal" onclick="pushme(this)">
-                </div>
-            </div>
-          </div>
-          <div class="grid-single">
-            <div class="grid-outer">
-                <div id="grid11" class="grid-inner">
-                </div>
-            </div>
-          </div>
-        </div>
-        <div class="grid-line">
-          <div class="grid-single">
-            <div class="grid-outer">
-                <div id="grid12" class="grid-inner bgcolor-normal" onclick="pushme(this)">
-                </div>
-            </div>
-          </div>
-          <div class="grid-single">
-            <div class="grid-outer">
-                <div id="grid13" class="grid-inner">
-                </div>
-            </div>
-          </div>
-          <div class="grid-single">
-            <div class="grid-outer">
-                <div id="grid14" class="grid-inner bgcolor-normal" onclick="pushme(this)">
-                </div>
-            </div>
-          </div>
-          <div class="grid-single">
-            <div class="grid-outer">
-                <div id="grid15" class="grid-inner">
-                </div>
-            </div>
-          </div>
-        </div>
+
+        <label class="md-switch">
+          <input type="checkbox" id="reverse-toggle">
+          <span class="md-switch__track"><span class="md-switch__thumb"></span></span>
+          <span data-lang-only="en">Reverse order</span>
+          <span data-lang-only="cn">倒序回忆</span>
+        </label>
+      </div>
+
+      <div class="md-hud-bar" style="width:100%;margin-bottom:0;">
+        <span class="md-badge" id="status-badge">Ready</span>
+        <span class="md-muted md-tabular" style="font-size:0.85rem;" id="best-badge">Best: —</span>
       </div>
     </div>
-</div>    
-<div class="cfooter">
-    <button id="btnStart" onclick="startTest()" class="btn">start test</button>
-</div>
+
+    <div id="corsi-grid" class="corsi-grid"></div>
+
+    <div id="round-summary" class="md-feedback" style="min-height:24px;"></div>
+
+    <div class="md-btn-stack" style="margin-top:10px;">
+      <button type="button" id="btn-start" class="md-btn md-btn--filled md-btn--lg md-btn--block" onclick="startTest()">
+        <span data-lang-only="en">Start Sequence</span>
+        <span data-lang-only="cn">开始演示序列</span>
+      </button>
+    </div>
+  </div>
+</main>
+
+<script>
+PilTrain.renderTopBar({
+  backHref: '../',
+  titleEn: 'Corsi Memory',
+  titleCn: 'Corsi 空间记忆',
+  subtitleEn: 'Forward & Reverse Sequence',
+  subtitleCn: '正序 / 倒序序列回忆'
+});
+
+var ACTIVE_IDS = [1, 3, 4, 6, 7, 9, 10, 12, 14];
+var span = 5;
+var arrSeq = [];
+var targetSeq = [];
+var lastSeqKey = '';
+var clickIdx = 0;
+var correctClicks = 0;
+var state = 'idle'; // 'idle' | 'showing' | 'input' | 'done'
+var stepTimer = null;
+var bestSpan = 0;
+
+function buildGrid() {
+  var grid = document.getElementById('corsi-grid');
+  grid.innerHTML = '';
+  for (var i = 0; i < 16; i++) {
+    var isActive = ACTIVE_IDS.indexOf(i) >= 0;
+    var el = document.createElement(isActive ? 'button' : 'div');
+    if (isActive) {
+      el.type = 'button';
+      el.className = 'corsi-cell corsi-cell--active';
+      el.dataset.idx = String(i);
+      el.disabled = true;
+      el.addEventListener('click', onBlockClick);
+    } else {
+      el.className = 'corsi-cell corsi-cell--inactive';
+      el.setAttribute('aria-hidden', 'true');
+    }
+    el.id = 'grid-' + i;
+    grid.appendChild(el);
+  }
+}
+
+document.querySelectorAll('#span-group .md-seg-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    if (state === 'showing' || state === 'input') return;
+    document.querySelectorAll('#span-group .md-seg-btn').forEach(function (b) { b.classList.remove('is-selected'); });
+    btn.classList.add('is-selected');
+    span = parseInt(btn.dataset.span, 10);
+  });
+});
+
+function setSpanLocked(locked) {
+  document.querySelectorAll('#span-group .md-seg-btn').forEach(function (b) {
+    b.disabled = locked;
+  });
+  document.getElementById('reverse-toggle').disabled = locked;
+}
+
+function setBlocksEnabled(enabled) {
+  ACTIVE_IDS.forEach(function (id) {
+    var el = document.getElementById('grid-' + id);
+    if (el) el.disabled = !enabled;
+  });
+}
+
+function clearGridStyles() {
+  ACTIVE_IDS.forEach(function (id) {
+    var el = document.getElementById('grid-' + id);
+    if (!el) return;
+    el.classList.remove('corsi-cell--flash', 'corsi-cell--right', 'corsi-cell--wrong', 'corsi-cell--reveal');
+    el.textContent = '';
+    delete el.dataset.clicked;
+  });
+}
+
+function pickSequence(count) {
+  var chosen = null;
+  for (var tries = 0; tries < 15; tries++) {
+    var pool = ACTIVE_IDS.slice();
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    chosen = pool.slice(0, count);
+    if (chosen.join(',') !== lastSeqKey) break;
+  }
+  lastSeqKey = chosen.join(',');
+  return chosen;
+}
+
+function updateBadges() {
+  var badge = document.getElementById('status-badge');
+  var isRev = document.getElementById('reverse-toggle').checked;
+  if (state === 'idle') {
+    badge.textContent = PilTrain.t('Ready', '准备就绪');
+    badge.className = 'md-badge';
+  } else if (state === 'showing') {
+    badge.textContent = PilTrain.t('Watch carefully...', '请观察高亮顺序...');
+    badge.className = 'md-badge md-badge--warning';
+  } else if (state === 'input') {
+    badge.textContent = isRev
+      ? PilTrain.t('Reverse click: ' + clickIdx + ' / ' + targetSeq.length, '请倒序点击: ' + clickIdx + ' / ' + targetSeq.length)
+      : PilTrain.t('Your turn: ' + clickIdx + ' / ' + targetSeq.length, '请按序点击: ' + clickIdx + ' / ' + targetSeq.length);
+    badge.className = 'md-badge';
+  } else {
+    var perfect = correctClicks === targetSeq.length;
+    badge.textContent = perfect ? PilTrain.t('Perfect!', '全部正确！') : PilTrain.t('Round Complete', '本轮完成');
+    badge.className = perfect ? 'md-badge md-badge--tertiary' : 'md-badge';
+  }
+  document.getElementById('best-badge').textContent =
+    PilTrain.t('Best span: ', '最高通过: ') + (bestSpan > 0 ? bestSpan : '—');
+}
+
+function startTest() {
+  if (stepTimer) clearTimeout(stepTimer);
+  stepTimer = null;
+
+  clearGridStyles();
+  arrSeq = pickSequence(span);
+  targetSeq = document.getElementById('reverse-toggle').checked ? arrSeq.slice().reverse() : arrSeq.slice();
+  clickIdx = 0;
+  correctClicks = 0;
+  state = 'showing';
+  setSpanLocked(true);
+  setBlocksEnabled(false);
+  document.getElementById('btn-start').disabled = true;
+  document.getElementById('round-summary').textContent = '';
+  document.getElementById('round-summary').className = 'md-feedback';
+  updateBadges();
+
+  var showStep = 0;
+  function playNextFlash() {
+    if (showStep >= arrSeq.length) {
+      state = 'input';
+      setBlocksEnabled(true);
+      updateBadges();
+      return;
+    }
+    var cell = document.getElementById('grid-' + arrSeq[showStep]);
+    if (cell) cell.classList.add('corsi-cell--flash');
+    PilTrain.beep('tick');
+    stepTimer = setTimeout(function () {
+      if (cell) cell.classList.remove('corsi-cell--flash');
+      showStep++;
+      if (showStep >= arrSeq.length) {
+        state = 'input';
+        setBlocksEnabled(true);
+        updateBadges();
+      } else {
+        stepTimer = setTimeout(playNextFlash, 320);
+      }
+    }, 680);
+  }
+
+  stepTimer = setTimeout(playNextFlash, 450);
+}
+
+function onBlockClick() {
+  if (state !== 'input' || this.dataset.clicked === '1') return;
+  this.dataset.clicked = '1';
+  var sid = parseInt(this.dataset.idx, 10);
+  var expected = targetSeq[clickIdx];
+  clickIdx++;
+
+  if (sid === expected) {
+    correctClicks++;
+    this.classList.add('corsi-cell--right');
+    this.textContent = String(clickIdx);
+    PilTrain.beep('ok');
+  } else {
+    this.classList.add('corsi-cell--wrong');
+    this.textContent = '✕';
+    PilTrain.beep('err');
+  }
+
+  if (clickIdx >= targetSeq.length) {
+    finishRound();
+  } else {
+    updateBadges();
+  }
+}
+
+function finishRound() {
+  state = 'done';
+  setBlocksEnabled(false);
+  setSpanLocked(false);
+  document.getElementById('btn-start').disabled = false;
+
+  // Reveal expected recall order numbers cleanly
+  targetSeq.forEach(function (id, orderIdx) {
+    var el = document.getElementById('grid-' + id);
+    if (!el) return;
+    if (!el.classList.contains('corsi-cell--right') && !el.classList.contains('corsi-cell--wrong')) {
+      el.classList.add('corsi-cell--reveal');
+      el.textContent = String(orderIdx + 1);
+    }
+  });
+
+  if (correctClicks === targetSeq.length && span > bestSpan) {
+    bestSpan = span;
+  }
+
+  var pct = Math.round((correctClicks / targetSeq.length) * 100);
+  var sumEl = document.getElementById('round-summary');
+  sumEl.textContent = PilTrain.t(
+    'Accuracy: ' + correctClicks + ' / ' + targetSeq.length + ' (' + pct + '%)',
+    '本轮准确率：' + correctClicks + ' / ' + targetSeq.length + '（' + pct + '%）'
+  );
+  sumEl.className = 'md-feedback ' + (pct === 100 ? 'md-feedback--ok' : 'md-feedback--warn');
+  updateBadges();
+}
+
+window.addEventListener('piltrain:langchange', function () {
+  updateBadges();
+});
+
+buildGrid();
+updateBadges();
+</script>
 </body>
 </html>

@@ -1,276 +1,395 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>n-back test</title>
-<meta name="keywords" content="" />
-<meta name="description" content="" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-<meta name="format-detection" content="telephone=no" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="author" content="CSS5, css5.com.cn" />
+<title>N-Back Drill</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="../assets/md3.css">
+<script src="../assets/app.js"></script>
 <style>
-body{font-size:62.5%;font-family:"Microsoft YaHei",Arial; overflow-x:hidden; overflow-y:auto;}
-.viewport{ max-width:640px; min-width:300px; margin:0 auto;}
+.nback-rule-box {
+  padding: 12px 16px;
+  border-radius: var(--md-sys-shape-sm);
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  font-size: 0.88rem;
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: center;
+  margin-top: 12px;
+}
+.nback-stage {
+  text-align: center;
+  padding: 24px 16px;
+  margin: 14px 0;
+  border-radius: var(--md-sys-shape-lg);
+  background: var(--cockpit-bg);
+  border: 1.5px solid var(--cockpit-border);
+}
+.nback-char {
+  font-family: var(--md-font-mono);
+  font-size: clamp(3.2rem, 10vw, 4.8rem);
+  font-weight: 700;
+  color: #9ECAFF;
+  line-height: 1.1;
+  min-height: 1.2em;
+}
+.nback-prompt {
+  font-size: 0.85rem;
+  color: var(--cockpit-text);
+  margin-top: 8px;
+}
+.nback-input-wrap {
+  max-width: 180px;
+  margin: 14px auto 0;
+}
+.nback-input {
+  text-align: center;
+  font-family: var(--md-font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.nback-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+.nback-token {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--md-font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+.nback-token--neutral {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
+.nback-token--muted {
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.55;
+}
+.nback-token--right {
+  background: var(--md-sys-color-tertiary-container);
+  border-color: var(--md-sys-color-tertiary);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+.nback-token--wrong {
+  background: var(--md-sys-color-error-container);
+  border-color: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error-container);
+}
 </style>
-<link rel="stylesheet" type="text/css" href="magic-input.min.css">
-<link rel="stylesheet" type="text/css" href="main.css">
-<script src="main.js"></script>
-<script>
-// 指针
-var point = 0;
-// backn值
-var backN = 2;
-// 类型：1-数字；2-字母
-var dgType = 1;
-// 原始数据
-var arrNum = [];
-// 结果数据
-var arrResult = [];
-// 定时器
-var timer;
-
-// start
-function startTest()
-{
-    // 初始化数组
-    initArr();
-
-    // 初始化组建
-    initComponent();
-
-    // 显示文本
-    var text = arrNum[point++];
-    modifyText(text);
-
-    // 继续按钮打开
-    switchOn("btnNext", true);
-
-    // 开始按钮关闭
-    switchOn("btnStart", false);
-}
-
-// 初始化数组
-function initArr()
-{
-    for(var i = 0; i < 8; i++)
-    {
-        // 数字
-        if(dgType == 1)
-        {
-            // 随机数
-            var n = Math.floor(Math.random() * 10);
-            arrNum[i] = n;
-        }
-        // 字母
-        else
-        {
-            var a = "A".charCodeAt(0);
-            // 随机数
-            var n = Math.floor(Math.random() * 26);
-            var str = String.fromCharCode(n + a);
-            arrNum[i] = str;
-        }
-    }
-    for(var i = 0; i < 5; i++)
-    {
-        arrResult[i] = "";
-    }
-
-    point = 0;
-}
-
-// 初始化组建
-function initComponent()
-{
-    switchOn("idText", false);
-    //switchOn("btnNext", false);
-    switchOn("result", false);
-    document.getElementById("result").innerHTML = "";
-    document.getElementById("idText").value = "";
-}
-
-// 修改文本
-function modifyText(text)
-{
-     $("#shownum").text(text);
-}
-
-
-// 继续
-function next()
-{
-    if(point <= backN)
-    {
-        // 显示下一个文本
-        var text = arrNum[point++];
-        modifyText(text);
-        if(point == backN + 1)
-        {
-            // 显示输入区域
-            switchOn("idText", true);
-        }    
-    }
-    else
-    {
-        var txt = document.getElementById("idText").value;
-        if(txt == "")
-        {
-             return;
-        }
-        // 记录当前结果
-        record();
-
-        // 清空输入框
-        document.getElementById("idText").value = "";
-
-        // 如果已经是最后一个数字
-        if(point >= 8)
-        {
-            // 清除数据
-            modifyText("");
-            // 隐藏输入区域
-            switchOn("idText", false);
-            // 隐藏继续
-            switchOn("btnNext", false);
-            // 开始按钮
-            switchOn("btnStart", true);
-
-            // 显示结果
-            showResult();
-        }
-        else
-        {
-            // 显示下一个文本
-            var text = arrNum[point++];
-            modifyText(text);
-        }
-    }
-}
-
-// 记录结果
-function record()
-{
-    arrResult[point-(backN + 1)] = document.getElementById("idText").value;
-}
-
-// 显示或关闭组件
-function switchOn(componentId, flag)
-{
-    var cId = document.getElementById(componentId);
-    if(cId )
-    {
-        if(flag)
-        {
-            cId.style.display = "block";
-        }
-        else
-        {
-            cId.style.display = "none";
-        }
-    }
-}
-// 显示答案
-function showResult()
-{
-    var txtOrg = "";
-    for(var i = 0; i < 8 - backN; i++)
-    {
-        txtOrg += "<span class='span-text text-normal'>" + arrNum[i] + "</span>";
-    }
-    for(var i = 8 - backN; i < 8; i++)
-    {
-        txtOrg += "<span class='span-text text-gray'>" + arrNum[i] + "</span>";
-    }
-
-    var txtResult = "";
-    for(var i = 0; i < (8 - backN); i++)
-    {
-        var n1 = arrNum[i];
-        var n2 = arrResult[i];
-        if(n1 == n2)
-        {
-            txtResult += "<span class='span-text text-right'>" + arrResult[i] + "</span>";
-        }
-        else
-        {
-            txtResult += "<span class='span-text text-wrong'>" + arrResult[i] + "</span>";
-        }
-    }
-    for(var i = 8 - backN; i < 8; i++)
-    {
-        txtResult += "<span class='span-text text-gray'>" + arrNum[i] + "</span>";
-    }
-
-    // 显示答案区域
-    switchOn("result", true);
-    document.getElementById("result").innerHTML = "<div class='box-text'>" + txtOrg + "</div><div class='box-text'>" + txtResult + "</div>";
-}
-
-$(document).ready(function() {
-　　　// jquery的radio的change事件
-    $('input[type=radio][name=backn]').change(function() {
-        backN = parseInt(this.value);
-        if(backN == 1)
-        {
-            $("#notify").text("The N-value of 1 indicates starting from the second letter or number and repeating the previous letter or number");
-        }
-        else
-        {
-            $("#notify").text("The N-value of 2 indicates starting from the third letter or number and repeating the previous letter or number");
-        }
-    });
-});
-$(document).ready(function() {
-　　　// jquery的radio的change事件
-    $('input[type=radio][name=dgtype]').change(function() {
-        dgType = parseInt(this.value);
-    });
-});
-
-</script>
 </head>
 <body>
-<h1>N-back test for pilots</h1>
-<div class="container">
-  <div class="box">
-    <div class="boxselect">
-        <div class="width-l">Memory form</div>
-        <div class="width-c">
-            <input type="radio" name="dgtype" checked="checked" value="1" class="mgc mgc-success"/>number
+<header id="topbar"></header>
+
+<main class="md-page md-page--narrow">
+  <div class="md-card md-card--elevated">
+    <div class="md-config-group" style="margin-top:0;">
+      <div class="md-config-row">
+        <span class="md-config-label">
+          <span data-lang-only="en">Stimulus</span>
+          <span data-lang-only="cn">记忆内容</span>
+        </span>
+        <div class="md-segmented" id="type-group">
+          <button type="button" class="md-seg-btn is-selected" data-type="1">
+            <span data-lang-only="en">Digits</span>
+            <span data-lang-only="cn">数字</span>
+          </button>
+          <button type="button" class="md-seg-btn" data-type="2">
+            <span data-lang-only="en">Letters</span>
+            <span data-lang-only="cn">字母</span>
+          </button>
+          <button type="button" class="md-seg-btn" data-type="3">
+            <span data-lang-only="en">Mixed</span>
+            <span data-lang-only="cn">混合</span>
+          </button>
         </div>
-        <div class="width-r">
-            <input type="radio" name="dgtype" value="2" class="mgc mgc-success"/>letters
+      </div>
+
+      <div class="md-config-row">
+        <span class="md-config-label">
+          <span data-lang-only="en">N-Value</span>
+          <span data-lang-only="cn">N 值</span>
+        </span>
+        <div class="md-segmented" id="n-group">
+          <button type="button" class="md-seg-btn" data-n="1">1-Back</button>
+          <button type="button" class="md-seg-btn is-selected" data-n="2">2-Back</button>
+          <button type="button" class="md-seg-btn" data-n="3">3-Back</button>
         </div>
+
+        <span class="md-config-label" style="margin-left:6px;">
+          <span data-lang-only="en">Length</span>
+          <span data-lang-only="cn">序列长度</span>
+        </span>
+        <div class="md-segmented" id="len-group">
+          <button type="button" class="md-seg-btn is-selected" data-len="8">8</button>
+          <button type="button" class="md-seg-btn" data-len="12">12</button>
+          <button type="button" class="md-seg-btn" data-len="15">15</button>
+        </div>
+      </div>
     </div>
-    <div class="boxselect">
-        <div class="width-l">N-value</div>
-        <div class="width-c">
-            <input type="radio" name="backn" value="1" class="mgc mgc-success"/>1
-        </div>
-        <div class="width-r">
-            <input type="radio" name="backn" checked="checked" value="2" class="mgc mgc-success"/>2
-        </div>
+
+    <div id="notify" class="nback-rule-box"></div>
+
+    <div id="play-area" style="display:none;">
+      <div class="md-progress md-mt-2"><div class="md-progress__bar" id="step-bar"></div></div>
+      <div class="md-hud-bar md-mt-1" style="margin-bottom:0;">
+        <span class="md-badge" id="step-badge">1 / 8</span>
+        <span class="md-muted md-tabular" style="font-size:0.84rem;" id="recall-badge"></span>
+      </div>
+
+      <div class="nback-stage">
+        <div id="shownum" class="nback-char">—</div>
+        <div id="stage-hint" class="nback-prompt"></div>
+      </div>
+
+      <div id="input-wrap" class="nback-input-wrap" style="display:none;">
+        <input id="idText" class="md-input nback-input" type="text" maxlength="1" autocomplete="off" placeholder="?">
+      </div>
     </div>
-    <div id="notify" class="notify">The N-value of 2 indicates starting from the third letter or number and repeating the previous letter or number</div>
+
+    <div id="result-area" style="display:none;" class="md-mt-2"></div>
+
+    <div class="md-btn-stack">
+      <button type="button" id="btnStart" class="md-btn md-btn--filled md-btn--lg md-btn--block" onclick="startTest()">
+        <span data-lang-only="en">Start Practice</span>
+        <span data-lang-only="cn">开始练习</span>
+      </button>
+      <button type="button" id="btnNext" class="md-btn md-btn--filled md-btn--lg md-btn--block" style="display:none;" onclick="nextStep()">
+        <span data-lang-only="en">Continue</span>
+        <span data-lang-only="cn">继续</span>
+      </button>
+      <button type="button" id="btnReset" class="md-btn md-btn--text md-btn--block" style="display:none;" onclick="resetTest()">
+        <span data-lang-only="en">Reset</span>
+        <span data-lang-only="cn">重新开始</span>
+      </button>
+    </div>
   </div>
-</div>
-<div class="container">    
-  <div class="box2">
-    <div id="shownum" class="shownum color-change"></div>
-    <div id="divInput" class="boxselect">
-        <div class="inputBox">
-            <input id="idText" type="text" maxlength="1" style="display:none"/>
-        </div>
-    </div>
-    <div id="result" style="display:none" class="boxselect"></div>
-  </div>
-</div>
-<div class="cfooter">
-    <button id="btnStart" onclick="startTest()" class="btn">start test</button>
-    <button id="btnNext" onclick="next()" style="display:none" class="btn">continue</button>
-    <div class="boxselect">Translated by H-555666</div>
-</div>
+</main>
+
+<script>
+PilTrain.renderTopBar({
+  backHref: '../',
+  titleEn: 'N-Back Drill',
+  titleCn: 'N-Back 记忆练习',
+  subtitleEn: 'Sequence Recall',
+  subtitleCn: '序列延迟回忆'
+});
+
+var dgType = 1; // 1 = digits, 2 = letters, 3 = mixed
+var backN = 2;
+var seqLen = 8;
+var point = 0;
+var arrNum = [];
+var arrResult = [];
+var running = false;
+
+function updateNotify() {
+  var el = document.getElementById('notify');
+  var enMap = {
+    1: '<strong>1-Back:</strong> From the 2nd item onward, type the item shown <strong>1 step ago</strong>.',
+    2: '<strong>2-Back:</strong> From the 3rd item onward, type the item shown <strong>2 steps ago</strong>.',
+    3: '<strong>3-Back:</strong> From the 4th item onward, type the item shown <strong>3 steps ago</strong>.'
+  };
+  var cnMap = {
+    1: '<strong>1-Back：</strong>从第 2 个字符起，输入<strong>前 1 个</strong>出现的字符。',
+    2: '<strong>2-Back：</strong>从第 3 个字符起，输入<strong>前 2 个</strong>（间隔 1 位）出现的字符。',
+    3: '<strong>3-Back：</strong>从第 4 个字符起，输入<strong>前 3 个</strong>（间隔 2 位）出现的字符。'
+  };
+  el.innerHTML = PilTrain.t(enMap[backN], cnMap[backN]);
+}
+
+function setControlsLocked(locked) {
+  document.querySelectorAll('#type-group .md-seg-btn, #n-group .md-seg-btn, #len-group .md-seg-btn').forEach(function (b) {
+    b.disabled = locked;
+  });
+}
+
+document.querySelectorAll('#type-group .md-seg-btn').forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (running) return;
+    document.querySelectorAll('#type-group .md-seg-btn').forEach(function (x) { x.classList.remove('is-selected'); });
+    b.classList.add('is-selected');
+    dgType = parseInt(b.dataset.type, 10);
+  });
+});
+
+document.querySelectorAll('#n-group .md-seg-btn').forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (running) return;
+    document.querySelectorAll('#n-group .md-seg-btn').forEach(function (x) { x.classList.remove('is-selected'); });
+    b.classList.add('is-selected');
+    backN = parseInt(b.dataset.n, 10);
+    updateNotify();
+  });
+});
+
+document.querySelectorAll('#len-group .md-seg-btn').forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (running) return;
+    document.querySelectorAll('#len-group .md-seg-btn').forEach(function (x) { x.classList.remove('is-selected'); });
+    b.classList.add('is-selected');
+    seqLen = parseInt(b.dataset.len, 10);
+  });
+});
+
+function startTest() {
+  running = true;
+  setControlsLocked(true);
+  arrNum = [];
+  arrResult = [];
+  point = 0;
+
+  var alphabet = dgType === 1
+    ? '0123456789'
+    : (dgType === 2 ? 'ABCDEFGHJKLMNPQRSTUVWXYZ' : '23456789ABCDEFGHJKLMNPQRSTUVWXYZ');
+
+  for (var i = 0; i < seqLen; i++) {
+    var ch = '';
+    // ~25% chance to inject a near-miss lure (N-1 or N+1 back) without immediate consecutive duplicates
+    if (i > backN && Math.random() < 0.25) {
+      var lureIdx = (Math.random() < 0.5 && backN > 1) ? (i - backN + 1) : (i - backN - 1);
+      if (lureIdx >= 0 && arrNum[lureIdx] !== arrNum[i - 1]) {
+        ch = arrNum[lureIdx];
+      }
+    }
+    if (!ch) {
+      for (var tries = 0; tries < 15; tries++) {
+        ch = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+        if (i === 0 || ch !== arrNum[i - 1]) break;
+      }
+    }
+    arrNum.push(ch);
+  }
+
+  document.getElementById('result-area').style.display = 'none';
+  document.getElementById('result-area').innerHTML = '';
+  document.getElementById('play-area').style.display = 'block';
+  document.getElementById('btnStart').style.display = 'none';
+  document.getElementById('btnNext').style.display = 'inline-flex';
+  document.getElementById('btnReset').style.display = 'inline-flex';
+
+  showCurrentStep();
+}
+
+function resetTest() {
+  running = false;
+  setControlsLocked(false);
+  document.getElementById('play-area').style.display = 'none';
+  document.getElementById('result-area').style.display = 'none';
+  document.getElementById('btnStart').style.display = 'inline-flex';
+  document.getElementById('btnNext').style.display = 'none';
+  document.getElementById('btnReset').style.display = 'none';
+}
+
+function showCurrentStep() {
+  var inp = document.getElementById('idText');
+  inp.value = '';
+  document.getElementById('shownum').textContent = arrNum[point];
+  document.getElementById('step-badge').textContent = (point + 1) + ' / ' + seqLen;
+  document.getElementById('step-bar').style.width = (((point + 1) / seqLen) * 100).toFixed(1) + '%';
+
+  var needInput = point >= backN;
+  document.getElementById('input-wrap').style.display = needInput ? 'block' : 'none';
+  document.getElementById('stage-hint').textContent = needInput
+    ? PilTrain.t('Enter the item from ' + backN + ' step(s) ago', '请输入前第 ' + backN + ' 步的字符')
+    : PilTrain.t('Memorize this item (' + (backN - point) + ' left before recall)', '先记住当前字符（还有 ' + (backN - point) + ' 步开始作答）');
+
+  var totalRecalls = seqLen - backN;
+  document.getElementById('recall-badge').textContent = needInput
+    ? PilTrain.t('Recall ' + (point - backN + 1) + ' / ' + totalRecalls, '作答 ' + (point - backN + 1) + ' / ' + totalRecalls)
+    : PilTrain.t('Encoding', '记忆阶段');
+
+  if (needInput) {
+    setTimeout(function () { inp.focus(); }, 20);
+  }
+}
+
+function nextStep() {
+  if (!running) return;
+  if (point >= backN) {
+    var inp = document.getElementById('idText');
+    var raw = inp.value.trim().toUpperCase();
+    if (!raw) {
+      inp.focus();
+      PilTrain.beep('err');
+      return;
+    }
+    arrResult.push(raw);
+  }
+
+  point++;
+  if (point >= seqLen) {
+    finishTest();
+  } else {
+    showCurrentStep();
+  }
+}
+
+function finishTest() {
+  running = false;
+  setControlsLocked(false);
+  document.getElementById('play-area').style.display = 'none';
+  document.getElementById('btnNext').style.display = 'none';
+  document.getElementById('btnReset').style.display = 'none';
+  document.getElementById('btnStart').style.display = 'inline-flex';
+
+  var evalLen = seqLen - backN;
+  var correct = 0;
+  var orgHtml = '';
+  var ansHtml = '';
+
+  for (var i = 0; i < seqLen; i++) {
+    if (i < evalLen) {
+      orgHtml += '<span class="nback-token nback-token--neutral">' + arrNum[i] + '</span>';
+      var ok = arrNum[i] === arrResult[i];
+      if (ok) correct++;
+      ansHtml += '<span class="nback-token ' + (ok ? 'nback-token--right' : 'nback-token--wrong') + '">' + PilTrain.escapeHtml(arrResult[i] || '—') + '</span>';
+    } else {
+      orgHtml += '<span class="nback-token nback-token--muted">' + arrNum[i] + '</span>';
+      ansHtml += '<span class="nback-token nback-token--muted">·</span>';
+    }
+  }
+
+  var pct = evalLen > 0 ? Math.round((correct / evalLen) * 100) : 0;
+  var resArea = document.getElementById('result-area');
+  resArea.style.display = 'block';
+  resArea.innerHTML =
+    '<div class="md-result-hero">' +
+      '<span class="md-badge">' + backN + '-Back Complete</span>' +
+      '<div class="md-result-score md-mt-1">' + pct + '%</div>' +
+      '<div class="md-result-sub">' + correct + ' / ' + evalLen + PilTrain.t(' recalled accurately', ' 个回忆准确') + '</div>' +
+    '</div>' +
+    '<div class="md-muted md-text-center" style="font-size:0.8rem;margin-top:8px;">' + PilTrain.t('Target Sequence (first ' + evalLen + ' recalled)', '目标序列（前 ' + evalLen + ' 位为作答目标）') + '</div>' +
+    '<div class="nback-chips">' + orgHtml + '</div>' +
+    '<div class="md-muted md-text-center" style="font-size:0.8rem;margin-top:8px;">' + PilTrain.t('Your Answers', '你的作答') + '</div>' +
+    '<div class="nback-chips">' + ansHtml + '</div>';
+}
+
+document.getElementById('idText').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    nextStep();
+  }
+});
+
+window.addEventListener('piltrain:langchange', function () {
+  updateNotify();
+  if (running) showCurrentStep();
+});
+
+updateNotify();
+</script>
 </body>
 </html>

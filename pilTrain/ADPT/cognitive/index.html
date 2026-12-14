@@ -1,192 +1,1146 @@
 ﻿<!doctype html>
-<html lang="en" class="lang-en">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Cognitive Reasoning - ADPT</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0">
-<meta name="format-detection" content="telephone=no">
+<title>Logic &amp; Mental Math - ADPT</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="../../assets/md3.css">
+<script src="../../assets/app.js"></script>
 <style>
-*,*::before,*::after{box-sizing:border-box;}
-body{font-size:clamp(10px,1.6vw,16px);font-family:"Microsoft YaHei",Arial,sans-serif;background:#080810;color:#ccc;margin:0;padding:0;overflow-x:hidden;user-select:none;-webkit-user-select:none;}
-#wrap{max-width:90vw;width:100%;margin:0 auto;padding:clamp(6px,1vw,12px);}
-h1{font-size:clamp(1rem,2.2vw,1.5rem);color:#88ccff;text-align:center;margin:6px 0;}
-#screen-intro,#screen-play,#screen-result{display:none;}
-#screen-intro.active,#screen-play.active,#screen-result.active{display:block;}
-.intro-text{font-size:clamp(0.7rem,1.2vw,0.88rem);color:#8899aa;line-height:1.6;margin:8px 0;text-align:center;}
-.intro-text strong{color:#aaccdd;}
-.btn{display:block;width:100%;max-width:min(300px,50vw);margin:12px auto;padding:clamp(8px,1.4vw,14px);border-radius:8px;font-size:clamp(0.8rem,1.3vw,1rem);text-align:center;cursor:pointer;border:none;color:#dde;box-sizing:border-box;}
-.btn-start{background:linear-gradient(135deg,#1a5a3c,#2a8a5c);}
-.btn-back{background:#1a1a2e;border:1px solid #334;color:#667;font-size:clamp(0.7rem,1.1vw,0.82rem);padding:8px;max-width:min(300px,50vw);text-decoration:none;display:block;margin:8px auto;}
-#timer-bar{display:none;width:100%;height:3px;background:#1a1a2e;border-radius:2px;margin:4px 0;overflow:hidden;}
-#timer-fill{height:100%;background:linear-gradient(90deg,#2a8a5c,#88cc44);transition:width 0.2s;}
-.duration-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0;}
-.dur-btn{padding:6px 12px;border-radius:4px;border:1px solid #334;background:#0e0e18;color:#889;font-size:0.78rem;cursor:pointer;}
-.dur-btn.sel{border-color:#4488aa;color:#88ccff;background:#111a24;}
-.cn-toggle{position:fixed;top:6px;right:10px;z-index:20;font-size:0.68rem;background:#0e0e18;border:1px solid #334;color:#556;padding:3px 8px;border-radius:3px;cursor:pointer;}
-.cn-line{display:none;}html.lang-cn .cn-line{display:inline;}html.lang-cn .en-line{display:none;}
-.question-counter{text-align:center;font-size:0.75rem;color:#556;margin:3px 0;}
-.phase-label{text-align:center;font-size:0.8rem;color:#88aacc;margin:6px 0;}
-.feedback{text-align:center;font-size:1.1rem;height:24px;line-height:24px;margin:6px 0;}
-#sdt-question{text-align:center;font-size:clamp(0.85rem,1.4vw,1.05rem);color:#ccddff;margin:12px 0;line-height:1.8;padding:clamp(10px,1.5vw,16px);background:#0a0a18;border:1px solid #1a1a2e;border-radius:8px;}
-#sdt-input{display:block;width:min(200px,40vw);margin:10px auto;padding:10px;text-align:center;font-size:1.1rem;background:#0a0a18;border:2px solid #334;border-radius:6px;color:#ccddff;font-family:"Courier New",monospace;outline:none;}
-#sdt-input:focus{border-color:#4488aa;}
-.sdt-unit{text-align:center;font-size:0.78rem;color:#667;margin-bottom:10px;}
-.sdt-submit{display:block;margin:6px auto;padding:8px 30px;background:#1a3a5c;color:#aaccdd;border:1px solid #338;border-radius:6px;font-size:0.9rem;cursor:pointer;}
-#matrix-area{display:flex;flex-wrap:wrap;gap:clamp(8px,1.5vw,16px);justify-content:center;margin:10px 0;}
-#matrix-canvas{border:1px solid #1a1a2e;border-radius:4px;background:#0a0a14;width:min(260px,45vw);height:auto;aspect-ratio:1;}
-#matrix-options{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(4px,1vw,10px);max-width:min(500px,85vw);}
-#matrix-options canvas{width:100%;cursor:pointer;border:2px solid transparent;border-radius:4px;aspect-ratio:1;background:#0a0a14;}
-#matrix-options canvas:hover{border-color:#4488aa;}
-#matrix-options canvas.selected{border-color:#88ccff;}
-.result-summary{text-align:center;font-size:0.88rem;color:#aac;line-height:2;}
-.result-summary .big{font-size:clamp(1.3rem,2.5vw,1.8rem);color:#88ccff;font-weight:bold;}
+.sdt-question {
+  padding: 18px;
+  border-radius: var(--md-sys-shape-md);
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  text-align: center;
+  font-size: clamp(0.98rem, 2.2vw, 1.12rem);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.sdt-question strong {
+  color: var(--md-sys-color-primary);
+}
+.sdt-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 9px;
+  border-radius: var(--md-sys-shape-full);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.sdt-input-wrap {
+  max-width: 240px;
+  margin: 0 auto 12px;
+}
+.sdt-input {
+  text-align: center;
+  font-family: var(--md-font-mono);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.sdt-unit {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-bottom: 10px;
+}
+.numpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 62px);
+  gap: 8px;
+  justify-content: center;
+  margin-top: 14px;
+}
+.matrix-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+#matrix-canvas {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1;
+}
+.matrix-options {
+  width: 100%;
+  max-width: 440px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.matrix-opt-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--md-sys-shape-md);
+  border: 1.5px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container);
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s, background-color 0.15s;
+}
+.matrix-opt-btn:hover:not(:disabled) {
+  border-color: var(--md-sys-color-primary);
+  transform: translateY(-2px);
+}
+.matrix-opt-btn:disabled {
+  cursor: default;
+}
+.matrix-opt-btn.is-correct {
+  border-color: var(--md-sys-color-tertiary);
+  background: color-mix(in srgb, var(--md-sys-color-tertiary-container) 35%, var(--md-sys-color-surface-container));
+}
+.matrix-opt-btn.is-wrong {
+  border-color: var(--md-sys-color-error);
+  background: color-mix(in srgb, var(--md-sys-color-error-container) 35%, var(--md-sys-color-surface-container));
+}
+.matrix-opt-btn canvas {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--md-sys-shape-xs);
+  background: var(--cockpit-bg);
+  border: 1px solid var(--cockpit-border);
+  display: block;
+}
 </style>
 </head>
 <body>
-<button class="cn-toggle" id="cn-toggle" onclick="toggleCN()">CN/EN</button>
-<div id="wrap">
-<h1>Cognitive Reasoning <span class="en-line">and</span> Aviation Math</h1>
-<div id="screen-intro" class="active">
-<p class="intro-text">
-<span class="en-line"><strong>Part 1 - Aviation Math:</strong> Speed, distance, time, and fuel calculations.</span><span class="cn-line"><strong>第一部分：</strong>速度-距离-时间及燃油计算。</span><br>
-<span class="en-line"><strong>Part 2 - Matrix Reasoning:</strong> Complete the 3x3 pattern.</span><span class="cn-line"><strong>第二部分：</strong>完成3x3图形规律。</span>
-</p>
-<div class="duration-row">
-<span style="color:#667;font-size:0.75rem;">Duration:</span>
-<button class="dur-btn sel" data-dur="3">3 min</button><button class="dur-btn" data-dur="2">2 min</button><button class="dur-btn" data-dur="5">5 min</button>
-<label style="font-size:0.7rem;color:#667;display:flex;align-items:center;gap:3px;margin-left:4px;"><input type="checkbox" id="show-timer" onchange="toggleTimer()"> Show timer</label>
-</div>
-<button class="btn btn-start" onclick="startTest()">Start Test</button>
-<a class="btn btn-back" href="../" style="display:block;text-decoration:none;" id="back-btn">Back to ADPT</a>
-</div>
-<div id="screen-play">
-<div id="timer-bar"><div id="timer-fill"></div></div>
-<div class="question-counter" id="q-counter"></div><div class="phase-label" id="phase-label"></div><div class="feedback" id="feedback"></div>
-<div id="sdt-view"><div id="sdt-question"></div><div class="sdt-unit" id="sdt-unit"></div><input type="number" id="sdt-input" placeholder="Your answer" step="any"><button class="sdt-submit" onclick="submitSDT()">Submit</button><div id="mobile-numpad" style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin:6px 0;"><button style="min-width:40px;height:36px;border:1px solid #334;border-radius:4px;background:#111;color:#aac;font-size:0.8rem;cursor:pointer;" ontouchstart="event.preventDefault();var i=document.getElementById(\"sdt-input\");i.value+=event.target.textContent;">7</button><button style="min-width:40px;height:36px;border:1px solid #334;border-radius:4px;background:#111;color:#aac;font-size:0.8rem;cursor:pointer;" ontouchstart="event.preventDefault();var i=document.getElementById(\"sdt-input\");i.value+=event.target.textContent;">8</button><button style="min-width:40px;height:36px;border:1px solid #334;border-radius:4px;background:#111;color:#aac;font-size:0.8rem;cursor:pointer;" ontouchstart="event.preventDefault();var i=document.getElementById(\"sdt-input\");i.value+=event.target.textContent;">9</button><button style="min-width:40px;height:36px;border:1px solid #334;border-radius:4px;background:#111;color:#aac;font-size:0.8rem;cursor:pointer;" ontouchstart="event.preventDefault();var i=document.getElementById(\"sdt-input\");i.value+=event.target.textContent;">4</button><button style="min-width:40px;height:36px;border:1px solid #334;border-radius:4px;background:#111;color:#aac;font-size:0.8rem;cursor:pointer;" ontouchstart="event.preventDefault();var i=document.getElementById(\"sdt-input\");i.value+=event.target.textContent;">5</button><button style="min-width:40px;height:36px;border:1px solid #334;border-radius:4px;background:#111;color:#aac;font-size:0.8rem;cursor:pointer;" ontouchstart="event.preventDefault();var i=document.getElementById(\"sdt-input\");i.value+=event.target.textContent;">6</button><button style="min-width:40px;height:36px;border:1px solid #334;border-radius:4px;background:#111;color:#aac;font-size:0.8rem;cursor:pointer;" ontouchstart="event.preventDefault();var i=document.getElementById(\"sdt-input\");i.value+=event.target.textContent;">1</button><button style="min-width:40px;height:36px;border:1px solid #334;border-radius:4px;background:#111;color:#aac;font-size:0.8rem;cursor:pointer;" ontouchstart="event.preventDefault();var i=document.getElementById(\"sdt-input\");i.value+=event.target.textContent;">2</button><button style="min-width:40px;height:36px;border:1px solid #334;border-radius:4px;background:#111;color:#aac;font-size:0.8rem;cursor:pointer;" ontouchstart="event.preventDefault();var i=document.getElementById(\"sdt-input\");i.value+=event.target.textContent;">3</button><button style="min-width:40px;height:36px;border:1px solid #334;border-radius:4px;background:#111;color:#aac;font-size:0.8rem;cursor:pointer;" ontouchstart="event.preventDefault();var i=document.getElementById(\"sdt-input\");i.value+=event.target.textContent;">0</button><button style="min-width:40px;height:36px;border:1px solid #334;border-radius:4px;background:#111;color:#aac;font-size:0.8rem;cursor:pointer;" ontouchstart="event.preventDefault();var i=document.getElementById(\"sdt-input\");i.value+=event.target.textContent;">.</button><button style="min-width:40px;height:36px;border:1px solid #334;border-radius:4px;background:#111;color:#aac;font-size:0.8rem;cursor:pointer;" ontouchstart="event.preventDefault();var i=document.getElementById(\"sdt-input\");i.value=i.value.slice(0,-1);">⌫</button></div></div>
-<div id="matrix-view" style="display:none;"><div id="matrix-area"><canvas id="matrix-canvas"></canvas><div id="matrix-options"></div></div></div>
-</div>
-<div id="screen-result">
-<div class="result-summary" id="result-text"></div>
-<button class="btn btn-start" onclick="goIntro()">Retry</button>
-<a class="btn btn-back" href="../" style="display:block;text-decoration:none;" id="back-btn2">Back to ADPT</a>
-</div>
-</div>
+<header id="topbar"></header>
+
+<main class="md-page md-page--narrow">
+  <section id="screen-intro" class="md-screen is-active">
+    <div class="md-card md-card--elevated">
+      <ul class="md-intro-list">
+        <li>
+          <span data-lang-only="en"><strong>Part 1 — Applied Math:</strong> 8 mixed topics — speed/distance/time, wind correction, fuel reserve, climb/descent, 3:1 rule, heading wrap, and two-leg timing (<strong>20s</strong> each).</span>
+          <span data-lang-only="cn"><strong>第一部分 — 应用心算：</strong>涵盖速度距离时间、顺逆风修正、含余量续航、高度爬降、3:1 下降点、跨 360° 航向换算与两段总用时等 8 类题型（每题 <strong>20 秒</strong>）。</span>
+        </li>
+        <li>
+          <span data-lang-only="en"><strong>Part 2 — Matrix Reasoning:</strong> 10 parameterized pattern families (dual-attribute Latin squares, rotation rules, row sums, 3×3 grid union/XOR overlays). Use <span class="md-kbd">1</span>–<span class="md-kbd">4</span> or click.</span>
+          <span data-lang-only="cn"><strong>第二部分 — 矩阵推理：</strong>涵盖双属性拉丁方、行列复合旋转、行加和、3×3 点阵并集/异或叠加、嵌套图形等 10 类动态规律（每题 <strong>20 秒</strong>，支持 <span class="md-kbd">1</span>–<span class="md-kbd">4</span> 快选）。</span>
+        </li>
+      </ul>
+
+      <div class="md-config-group">
+        <div class="md-config-row">
+          <span class="md-config-label">
+            <span data-lang-only="en">Questions per part</span>
+            <span data-lang-only="cn">每部分题数</span>
+          </span>
+          <div class="md-segmented" id="count-group">
+            <button type="button" class="md-seg-btn" data-count="5">5 + 5</button>
+            <button type="button" class="md-seg-btn is-selected" data-count="8">8 + 8</button>
+            <button type="button" class="md-seg-btn" data-count="12">12 + 12</button>
+          </div>
+        </div>
+
+        <label class="md-switch">
+          <input type="checkbox" id="show-timer" checked>
+          <span class="md-switch__track"><span class="md-switch__thumb"></span></span>
+          <span data-lang-only="en">Show question timer bar</span>
+          <span data-lang-only="cn">显示每题倒计时条</span>
+        </label>
+      </div>
+
+      <div class="md-btn-stack">
+        <button type="button" class="md-btn md-btn--filled md-btn--lg md-btn--block" onclick="startTest()">
+          <span data-lang-only="en">Start Practice</span>
+          <span data-lang-only="cn">开始练习</span>
+        </button>
+        <a class="md-btn md-btn--outlined md-btn--block" href="../" id="back-btn">
+          <span data-lang-only="en">Back to ADPT</span>
+          <span data-lang-only="cn">返回列表</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-play" class="md-screen">
+    <div class="md-progress" id="timer-bar" style="margin-bottom:10px;">
+      <div class="md-progress__bar" id="timer-fill"></div>
+    </div>
+    <div class="md-hud-bar">
+      <span class="md-badge" id="phase-label">Part 1</span>
+      <div class="md-feedback" id="feedback" style="margin:0;"></div>
+      <span class="md-muted md-tabular" style="font-size:0.85rem;" id="q-counter">1 / 8</span>
+    </div>
+
+    <div id="sdt-view" class="md-card" style="display:none;">
+      <div id="sdt-question" class="sdt-question"></div>
+      <div id="sdt-unit" class="sdt-unit"></div>
+      <div class="sdt-input-wrap">
+        <input type="text" inputmode="decimal" id="sdt-input" class="md-input sdt-input" autocomplete="off" placeholder="?">
+      </div>
+      <div class="md-text-center">
+        <button type="button" class="md-btn md-btn--filled md-btn--lg" style="min-width:180px;" onclick="submitSDT()">
+          <span data-lang-only="en">Submit</span>
+          <span data-lang-only="cn">提交答案</span>
+        </button>
+      </div>
+      <div id="mobile-numpad" class="numpad-grid">
+        <button type="button" class="md-pad-btn" data-key="7">7</button>
+        <button type="button" class="md-pad-btn" data-key="8">8</button>
+        <button type="button" class="md-pad-btn" data-key="9">9</button>
+        <button type="button" class="md-pad-btn" data-key="4">4</button>
+        <button type="button" class="md-pad-btn" data-key="5">5</button>
+        <button type="button" class="md-pad-btn" data-key="6">6</button>
+        <button type="button" class="md-pad-btn" data-key="1">1</button>
+        <button type="button" class="md-pad-btn" data-key="2">2</button>
+        <button type="button" class="md-pad-btn" data-key="3">3</button>
+        <button type="button" class="md-pad-btn" data-key=".">.</button>
+        <button type="button" class="md-pad-btn" data-key="0">0</button>
+        <button type="button" class="md-pad-btn" data-key="backspace" aria-label="Backspace">⌫</button>
+      </div>
+    </div>
+
+    <div id="matrix-view" class="md-card" style="display:none;">
+      <div class="matrix-layout">
+        <canvas id="matrix-canvas" class="md-canvas-frame"></canvas>
+        <div id="matrix-options" class="matrix-options"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-result" class="md-screen">
+    <div class="md-card md-card--elevated">
+      <div id="result-text"></div>
+      <div class="md-btn-stack">
+        <button type="button" class="md-btn md-btn--filled md-btn--lg md-btn--block" id="next-all-btn" style="display:none;" onclick="continueAllPractice()">
+          <span data-lang-only="en">Next Drill</span>
+          <span data-lang-only="cn">下一项练习</span>
+        </button>
+        <button type="button" class="md-btn md-btn--tonal md-btn--block" id="retry-btn" onclick="goIntro()">
+          <span data-lang-only="en">Practice Again</span>
+          <span data-lang-only="cn">再练一次</span>
+        </button>
+        <a class="md-btn md-btn--outlined md-btn--block" href="../" id="back-btn2">
+          <span data-lang-only="en">Back to ADPT</span>
+          <span data-lang-only="cn">返回列表</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
 <script>
-var ALL_MODE=window.location.search.indexOf('all=1')>=0;
-if(ALL_MODE){document.getElementById('back-btn').style.display='none';document.getElementById('back-btn2').style.display='none';document.getElementById('back-btn2').textContent='Continue';document.getElementById('back-btn2').style.display='block';document.getElementById('back-btn2').href='../all-practice/?continue=1';}
-(function(){var ua=navigator.userAgent.toLowerCase();if(ua.indexOf('micromessenger')>=0||ua.indexOf('safari')>=0&&ua.indexOf('chrome')<0){document.documentElement.classList.add('lang-cn');}})();
-function toggleTimer(){document.getElementById('timer-bar').style.display=document.getElementById('show-timer').checked?'block':'none';}
-function toggleCN(){document.documentElement.classList.toggle('lang-cn');}
-var testDurMin=3;var durs={2:120,3:180,5:300};
-document.querySelectorAll('.dur-btn').forEach(function(b){b.onclick=function(){document.querySelectorAll('.dur-btn').forEach(function(x){x.classList.remove('sel');});b.classList.add('sel');testDurMin=parseInt(b.dataset.dur);};});
-var TOTAL_SDT=8,TOTAL_MATRIX=8,QUESTION_TIME=15000;
-var phase=0,round=0,sdtCorrect=0,matrixCorrect=0;
-var answered=false,deadline=0;
-var testRunning=false,animId=null;var sdtAnswer=0;var usedTypes=[];var usedSDT=[];
-function goIntro(){testRunning=false;if(animId)cancelAnimationFrame(animId);showScreen("screen-intro");}
-function showScreen(id){['screen-intro','screen-play','screen-result'].forEach(function(s){document.getElementById(s).classList.remove('active');});document.getElementById(id).classList.add('active');}
-function startTest(){phase=0;round=0;sdtCorrect=0;matrixCorrect=0;testRunning=true;showScreen('screen-play');if(document.getElementById('show-timer').checked)document.getElementById('timer-bar').style.display='block';document.getElementById('sdt-view').style.display='block';document.getElementById('matrix-view').style.display='none';document.getElementById('phase-label').textContent='Part 1: Aviation Math';document.getElementById('feedback').textContent='';nextSDT();}
-function nextSDT(){if(round>=TOTAL_SDT){startMatrixPhase();return;}round++;answered=false;document.getElementById('q-counter').textContent='SDT: '+round+' / '+TOTAL_SDT;document.getElementById('feedback').textContent='';document.getElementById('sdt-input').value='';document.getElementById('sdt-input').focus();var speeds=[90,120,150,180,200,240];var speed=speeds[Math.floor(Math.random()*speeds.length)];var t=Math.floor(Math.random()*3);var question,answer,unit;if(t===0){var min=[15,20,30,40,45,60][Math.floor(Math.random()*6)];question='An aircraft flies at <strong>'+speed+' kts</strong>. How far in <strong>'+min+' min</strong>?';answer=Math.round(speed*min/60);unit='Distance (NM)';}else if(t===1){var dist=speed*[0.25,0.5,0.75,1,1.5,2][Math.floor(Math.random()*6)];question='At <strong>'+speed+' kts</strong>, how many <strong>minutes</strong> to fly <strong>'+dist+' NM</strong>?';answer=Math.round(dist/speed*60);unit='Time (min)';}else{var fuelRate=Math.floor(Math.random()*10)+6;var fuelRem=fuelRate*[1.5,2,2.5,3,3.5,4][Math.floor(Math.random()*6)];question='Burn <strong>'+fuelRate+' gal/hr</strong>. <strong>'+fuelRem+' gal</strong> left. How many <strong>hours</strong>?';answer=Math.round(fuelRem/fuelRate*10)/10;unit='Time (hours)';}sdtAnswer=answer;document.getElementById('sdt-question').innerHTML=question;document.getElementById('sdt-unit').textContent=unit;deadline=performance.now()+QUESTION_TIME;if(animId)cancelAnimationFrame(animId);animId=requestAnimationFrame(timerLoop);}
-function submitSDT(){if(answered||phase!==0)return;answered=true;var val=parseFloat(document.getElementById('sdt-input').value);var correct=!isNaN(val)&&Math.abs(val-sdtAnswer)<0.15;if(correct){sdtCorrect++;document.getElementById('feedback').textContent='Correct!';document.getElementById('feedback').style.color='#88cc44';}else{document.getElementById('feedback').textContent='Answer: '+sdtAnswer;document.getElementById('feedback').style.color='#ff6644';}setTimeout(nextSDT,900);}
-document.getElementById('sdt-input').addEventListener('keydown',function(e){if(e.key==='Enter')submitSDT();});
-function startMatrixPhase(){phase=1;round=0;matrixCorrect=0;document.getElementById('sdt-view').style.display='none';document.getElementById('matrix-view').style.display='block';document.getElementById('phase-label').textContent='Part 2: Matrix Reasoning';document.getElementById('feedback').textContent='';nextMatrix();}
-function nextMatrix(){if(round>=TOTAL_MATRIX){endTest();return;}round++;answered=false;document.getElementById('q-counter').textContent='Matrix: '+round+' / '+TOTAL_MATRIX;document.getElementById('feedback').textContent='';drawMatrixPuzzle();deadline=performance.now()+QUESTION_TIME;if(animId)cancelAnimationFrame(animId);animId=requestAnimationFrame(timerLoop);}
-function drawArrow(ctx,cx,cy,size,angle,color){ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(size,0);ctx.lineTo(-size*0.5,-size*0.5);ctx.lineTo(-size*0.2,0);ctx.lineTo(-size*0.5,size*0.5);ctx.closePath();ctx.stroke();ctx.restore();}
-function drawDots(ctx,cx,cy,count,color){ctx.fillStyle=color;var positions=[];if(count<=3)for(var i=0;i<count;i++)positions.push([cx+(i-1)*10,cy]);else if(count<=5)for(var i=0;i<count;i++)positions.push([cx+(i-2)*8,cy+(i%2?-7:7)]);else for(var i=0;i<Math.min(count,7);i++)positions.push([cx+(i%3-1)*10,cy+(Math.floor(i/3)-1)*10]);positions.forEach(function(p){ctx.beginPath();ctx.arc(p[0],p[1],3,0,Math.PI*2);ctx.fill();});}
-function drawPattern(ctx,cx,cy,size,pat){ctx.fillStyle='#aaccdd';if(pat===0)ctx.fillRect(cx-size,cy-size,size*2,size*2);else if(pat===1){ctx.strokeStyle='#aaccdd';ctx.lineWidth=2;ctx.strokeRect(cx-size,cy-size,size*2,size*2);}else{ctx.fillRect(cx-size,cy-size,size*2,size*2);ctx.fillStyle='#0a0a14';for(var i=0;i<4;i++)ctx.fillRect(cx-size+i*7,cy-size,3,size*2);}}
-function drawSimpleShape(ctx,cx,cy,size,shape){ctx.strokeStyle='#aaccdd';ctx.lineWidth=2.5;ctx.beginPath();if(shape==='circle')ctx.arc(cx,cy,size,0,Math.PI*2);else if(shape==='square')ctx.rect(cx-size,cy-size,size*2,size*2);else if(shape==='triangle'){ctx.moveTo(cx,cy-size);ctx.lineTo(cx+size,cy+size);ctx.lineTo(cx-size,cy+size);ctx.closePath();}else if(shape==='diamond'){ctx.moveTo(cx,cy-size);ctx.lineTo(cx+size,cy);ctx.lineTo(cx,cy+size);ctx.lineTo(cx-size,cy);ctx.closePath();}else{ctx.moveTo(cx-size,cy-size);ctx.lineTo(cx+size,cy-size);ctx.lineTo(cx+size,cy+size);ctx.lineTo(cx-size,cy+size);ctx.lineTo(cx-size,cy-size);}ctx.stroke();}
-function drawStar(ctx,cx,cy,size,points,color){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();for(var i=0;i<points*2;i++){var r=i%2===0?size:size*0.4;var angle=i*Math.PI/points-Math.PI/2;if(i===0)ctx.moveTo(cx+Math.cos(angle)*r,cy+Math.sin(angle)*r);else ctx.lineTo(cx+Math.cos(angle)*r,cy+Math.sin(angle)*r);}ctx.closePath();ctx.stroke();}
-function drawMatrixPuzzle(){
-    var c=document.getElementById('matrix-canvas');var ctx=c.getContext('2d');
-    var size=Math.min(c.parentElement.clientWidth||260,c.parentElement.clientHeight||260);c.width=c.height=size;
-    ctx.clearRect(0,0,size,size);var cellW=size/3,cellH=size/3;
-    ctx.strokeStyle='#334';ctx.lineWidth=1;
-    for(var i=0;i<4;i++){ctx.beginPath();ctx.moveTo(i*cellW,0);ctx.lineTo(i*cellW,size);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*cellH);ctx.lineTo(size,i*cellH);ctx.stroke();}
-    var cells=[];for(var r=0;r<3;r++)for(var co=0;co<3;co++){if(r===2&&co===2)continue;cells.push({row:r,col:co});}
-    var ptTypes=['orientation','shapeCount','fillPattern','shapeType','dotGrid','arrowDir'];
-    var available=ptTypes.filter(function(t){return usedTypes.indexOf(t)<0;});if(available.length===0){available=ptTypes.slice();usedTypes=[];}var type=available[Math.floor(Math.random()*available.length)];
-    var correctAnswer=0;
-    if(type==='orientation'){
-        var baseAngle=Math.random()*Math.PI*2;
-        for(var i=0;i<8;i++){var angle=baseAngle+i*Math.PI/4;var cx=(cells[i].col+0.5)*cellW,cy2=(cells[i].row+0.5)*cellH;drawArrow(ctx,cx,cy2,cellW*0.16,angle,'#aaccdd');}
-        correctAnswer=baseAngle+8*Math.PI/4;
-        }
-    else if(type==='shapeCount'){
-        for(var i=0;i<8;i++){var cx=(cells[i].col+0.5)*cellW,cy2=(cells[i].row+0.5)*cellH;drawDots(ctx,cx,cy2,cells[i].row+cells[i].col+1,'#aaccdd');}
-        correctAnswer=5;
-        }
-    else if(type==='fillPattern'){
-        for(var i=0;i<8;i++){var cx=(cells[i].col+0.5)*cellW,cy2=(cells[i].row+0.5)*cellH;drawPattern(ctx,cx,cy2,cellW*0.16,(cells[i].row+cells[i].col)%3);}
-        correctAnswer=1;
-        }
-    else if(type==='shapeType'){
-        var shapes=['circle','square','triangle'];
-        for(var i=0;i<8;i++){var cx=(cells[i].col+0.5)*cellW,cy2=(cells[i].row+0.5)*cellH;drawSimpleShape(ctx,cx,cy2,cellW*0.15,shapes[(cells[i].row+cells[i].col)%3]);}
-        correctAnswer=1;
-        }
-    else if(type==='dotGrid'){
-        for(var i=0;i<8;i++){var cx=(cells[i].col+0.5)*cellW,cy2=(cells[i].row+0.5)*cellH;var n=(cells[i].row+1)*(cells[i].col+1);drawDots(ctx,cx,cy2,n,'#aaccdd');}
-        correctAnswer=9;
-        }
-    else{
-        for(var i=0;i<8;i++){var cx=(cells[i].col+0.5)*cellW,cy2=(cells[i].row+0.5)*cellH;drawArrow(ctx,cx,cy2,cellW*0.16,(cells[i].row+1)*Math.PI/2+(cells[i].col)*Math.PI/4,'#aaccdd');}
-        correctAnswer=3*Math.PI/2+2*Math.PI/4;
-        }
-    var qx=2.5*cellW,qy=2.5*cellH;ctx.fillStyle='#445';ctx.font=(cellW*0.2)+'px Arial';ctx.textAlign='center';ctx.fillText('?',qx,qy+5);
-    usedTypes.push(type);drawOptionsMatrix(ctx,cellW,cellH,type,correctAnswer);
+var ALL_MODE = PilTrain.allPractice.isAllMode();
+PilTrain.renderTopBar({
+  backHref: '../',
+  allMode: ALL_MODE,
+  titleEn: 'Logic & Mental Math',
+  titleCn: '逻辑推理与心算'
+});
+
+if (ALL_MODE) {
+  document.getElementById('back-btn').style.display = 'none';
+  document.getElementById('retry-btn').style.display = 'none';
+  document.getElementById('back-btn2').style.display = 'none';
+  document.getElementById('next-all-btn').style.display = 'inline-flex';
+}
+
+var perPartCount = 8;
+var QUESTION_TIME = 20000;
+
+document.querySelectorAll('#count-group .md-seg-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('#count-group .md-seg-btn').forEach(function (b) { b.classList.remove('is-selected'); });
+    btn.classList.add('is-selected');
+    perPartCount = parseInt(btn.dataset.count, 10);
+  });
+});
+
+var phase = 0, round = 0, sdtCorrect = 0, matrixCorrect = 0;
+var answered = false, deadline = 0;
+var testRunning = false, animId = null, nextTimerId = null;
+var sdtAnswer = 0;
+var mathDeck = [], usedMathSigs = new Set();
+var matrixDeck = [], usedMatrixSigs = new Set();
+var nextAllUrl = '../all-practice/?continue=1';
+
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function showScreen(id) {
+  ['screen-intro', 'screen-play', 'screen-result'].forEach(function (s) {
+    document.getElementById(s).classList.remove('is-active');
+  });
+  document.getElementById(id).classList.add('is-active');
+}
+
+function clearTimers() {
+  if (animId) cancelAnimationFrame(animId);
+  animId = null;
+  if (nextTimerId) clearTimeout(nextTimerId);
+  nextTimerId = null;
+}
+
+function goIntro() {
+  testRunning = false;
+  clearTimers();
+  showScreen('screen-intro');
+}
+
+function startTest() {
+  phase = 0;
+  round = 0;
+  sdtCorrect = 0;
+  matrixCorrect = 0;
+  mathDeck = [];
+  usedMathSigs = new Set();
+  matrixDeck = [];
+  usedMatrixSigs = new Set();
+  testRunning = true;
+  clearTimers();
+
+  document.getElementById('timer-bar').style.display = document.getElementById('show-timer').checked ? 'block' : 'none';
+  document.getElementById('sdt-view').style.display = 'block';
+  document.getElementById('matrix-view').style.display = 'none';
+  document.getElementById('phase-label').textContent = PilTrain.t('Part 1 · Applied Math', '第一部分 · 应用心算');
+  showScreen('screen-play');
+  nextSDT();
+  animId = requestAnimationFrame(timerLoop);
+}
+
+/* ======================== PART 1: FLIGHT MATH (8 TYPES) ======================== */
+var MATH_TYPES = ['dist', 'time', 'reqSpeed', 'wind', 'fuelReserve', 'climbDescent', 'heading', 'twoLeg'];
+
+function drawNextMathType() {
+  if (mathDeck.length === 0) mathDeck = shuffle(MATH_TYPES);
+  return mathDeck.pop();
+}
+
+function buildMathQuestion(type) {
+  var q = null;
+  if (type === 'dist') {
+    var speeds = [90, 120, 150, 180, 210, 240, 270, 300, 360, 420];
+    var sp = pick(speeds);
+    var mins = [12, 15, 20, 24, 30, 35, 40, 45, 50, 75, 90].filter(function (m) { return (sp * m) % 60 === 0; });
+    var min = pick(mins);
+    var ans = (sp * min) / 60;
+    q = {
+      sig: 'dist:' + sp + ':' + min,
+      tagEn: 'Distance', tagCn: '航程计算',
+      en: 'Groundspeed is <strong>' + sp + ' kts</strong>. How far do you cover in <strong>' + min + ' min</strong>?',
+      cn: '当前地速 <strong>' + sp + ' 节</strong>，飞行 <strong>' + min + ' 分钟</strong>可前进多少海里？',
+      unitEn: 'Distance (NM)', unitCn: '距离（海里 NM）',
+      ans: ans
+    };
+  } else if (type === 'time') {
+    var sp2 = pick([90, 120, 150, 180, 200, 240, 300, 360]);
+    var mins2 = [15, 18, 20, 24, 30, 36, 40, 45, 48, 50, 75, 90].filter(function (m) { return (sp2 * m) % 60 === 0; });
+    var min2 = pick(mins2);
+    var dist2 = (sp2 * min2) / 60;
+    q = {
+      sig: 'time:' + sp2 + ':' + dist2,
+      tagEn: 'Flight Time', tagCn: '时间计算',
+      en: 'At <strong>' + sp2 + ' kts</strong> groundspeed, how many <strong>minutes</strong> to fly <strong>' + dist2 + ' NM</strong>?',
+      cn: '地速 <strong>' + sp2 + ' 节</strong>，飞完 <strong>' + dist2 + ' 海里</strong>需要多少<strong>分钟</strong>？',
+      unitEn: 'Time (minutes)', unitCn: '时间（分钟）',
+      ans: min2
+    };
+  } else if (type === 'reqSpeed') {
+    var sp3 = pick([100, 120, 140, 150, 160, 180, 200, 220, 240, 270, 300]);
+    var mins3 = [15, 20, 24, 30, 40, 45, 50, 75, 90].filter(function (m) { return (sp3 * m) % 60 === 0; });
+    var min3 = pick(mins3);
+    var dist3 = (sp3 * min3) / 60;
+    q = {
+      sig: 'reqSp:' + dist3 + ':' + min3,
+      tagEn: 'Required Speed', tagCn: '所需地速',
+      en: 'To cover <strong>' + dist3 + ' NM</strong> in exactly <strong>' + min3 + ' min</strong>, what <strong>groundspeed</strong> is needed?',
+      cn: '要在 <strong>' + min3 + ' 分钟</strong>内飞完 <strong>' + dist3 + ' 海里</strong>，所需<strong>地速</strong>是多少？',
+      unitEn: 'Groundspeed (kts)', unitCn: '地速（节 kts）',
+      ans: sp3
+    };
+  } else if (type === 'wind') {
+    var tas = pick([120, 140, 150, 160, 180, 200, 220, 240, 260]);
+    var wind = pick([15, 20, 25, 30, 40]);
+    var isHead = Math.random() < 0.5;
+    var gs = isHead ? tas - wind : tas + wind;
+    var wMins = [15, 20, 30, 40, 45, 60, 75, 90].filter(function (m) { return gs >= 80 && (gs * m) % 60 === 0; });
+    if (wMins.length === 0) { gs = 180; tas = isHead ? 200 : 160; wind = 20; wMins = [20, 40, 45, 75]; }
+    var wMin = pick(wMins);
+    var wDist = (gs * wMin) / 60;
+    var askDist = Math.random() < 0.5;
+    var wEn = isHead ? ('<strong>' + wind + ' kt headwind</strong>') : ('<strong>' + wind + ' kt tailwind</strong>');
+    var wCn = isHead ? ('<strong>逆风 ' + wind + ' 节</strong>') : ('<strong>顺风 ' + wind + ' 节</strong>');
+    if (askDist) {
+      q = {
+        sig: 'windD:' + tas + ':' + wind + ':' + isHead + ':' + wMin,
+        tagEn: 'Wind Correction', tagCn: '顺逆风航程',
+        en: 'TAS <strong>' + tas + ' kts</strong> with ' + wEn + '. Distance flown in <strong>' + wMin + ' min</strong>?',
+        cn: '真空速 <strong>' + tas + ' 节</strong>，遇' + wCn + '，飞行 <strong>' + wMin + ' 分钟</strong>航程是多少？',
+        unitEn: 'Distance (NM)', unitCn: '距离（海里 NM）',
+        ans: wDist
+      };
+    } else {
+      q = {
+        sig: 'windT:' + tas + ':' + wind + ':' + isHead + ':' + wDist,
+        tagEn: 'Wind Correction', tagCn: '顺逆风时间',
+        en: 'TAS <strong>' + tas + ' kts</strong> with ' + wEn + '. Minutes required to cover <strong>' + wDist + ' NM</strong>?',
+        cn: '真空速 <strong>' + tas + ' 节</strong>，遇' + wCn + '，飞完 <strong>' + wDist + ' 海里</strong>需要几<strong>分钟</strong>？',
+        unitEn: 'Time (minutes)', unitCn: '时间（分钟）',
+        ans: wMin
+      };
     }
-function drawOptionsMatrix(ctx,cellW,cellH,type,correctVal){
-    var optsDiv=document.getElementById('matrix-options');optsDiv.innerHTML='';
-    var values=[];
-    if(type==='orientation'){values=[correctVal,correctVal+Math.PI/4,correctVal+Math.PI/2,correctVal-Math.PI/4];}
-    else if(type==='shapeCount'){values=[correctVal,correctVal-2,correctVal+1,correctVal-1];}
-    else if(type==='fillPattern'){values=[correctVal,(correctVal+1)%3,(correctVal+2)%3,(correctVal+2)%3];}
-    else if(type==='shapeType'){values=[correctVal,(correctVal+1)%3,(correctVal+2)%3,(correctVal+1)%3];}
-    else if(type==='dotGrid'){values=[correctVal,correctVal-3,correctVal+3,correctVal-1];}
-    else{values=[correctVal,correctVal+Math.PI/4,correctVal-Math.PI/4,correctVal+Math.PI/2];}
-    // Deduplicate and ensure all 4 are visually distinct
-    var seen=new Set();var finalVals=[];
-    for(var i=0;i<values.length;i++){
-        var key=type==='orientation'||type==='arrowDir'?values[i].toFixed(3):String(values[i]);
-        if(!seen.has(key)){seen.add(key);finalVals.push(values[i]);}
-        }
-    while(finalVals.length<4){var gen=0;
-        var extra=(type==='shapeCount'||type==='dotGrid')?Math.max(1,finalVals[finalVals.length-1]+2):(type==='fillPattern'||type==='shapeType')?((finalVals[finalVals.length-1]+1)%3):(finalVals[finalVals.length-1]+Math.PI/2);
-        var ekey=type==='orientation'||type==='arrowDir'?extra.toFixed(3):String(extra);
-        gen++;if(gen>50)break;if(!seen.has(ekey)){seen.add(ekey);finalVals.push(extra);}
-        }
-    var correctPos=Math.floor(Math.random()*4);
-    var shuffled=[];
-    for(var i=0;i<4;i++){var idx=(correctPos+i)%4;shuffled.push({val:finalVals[i],isCorrect:(i===0)});}
-    shuffled.forEach(function(opt,si){
-        var oc=document.createElement('canvas');oc.width=oc.height=cellW;
-        var octx=oc.getContext('2d');octx.fillStyle='#0a0a14';octx.fillRect(0,0,cellW,cellW);
-        var cx=cellW/2,cy2=cellW/2;
-        if(type==='orientation'||type==='arrowDir')drawArrow(octx,cx,cy2,cellW*0.16,opt.val,'#aaccdd');
-        else if(type==='shapeCount'||type==='dotGrid')drawDots(octx,cx,cy2,opt.val,'#aaccdd');
-        else if(type==='fillPattern')drawPattern(octx,cx,cy2,cellW*0.16,opt.val);
-        else{var shapes2=['circle','square','triangle'];drawSimpleShape(octx,cx,cy2,cellW*0.15,shapes2[opt.val%3]);}
-        oc.addEventListener('click',function(){
-            if(answered)return;answered=true;
-            document.querySelectorAll('#matrix-options canvas').forEach(function(c2){c2.classList.remove('selected');});
-            oc.classList.add('selected');
-            if(opt.isCorrect){matrixCorrect++;document.getElementById('feedback').textContent='Correct!';document.getElementById('feedback').style.color='#88cc44';}
-            else{document.getElementById('feedback').textContent='Missed';document.getElementById('feedback').style.color='#ff6644';}
-            setTimeout(nextMatrix,800);
-            });
-        optsDiv.appendChild(oc);
+  } else if (type === 'fuelReserve') {
+    var rate = pick([8, 10, 12, 16, 20, 24]);
+    var usableHrs = pick([1.5, 2, 2.5, 3, 3.5, 4, 4.5]);
+    var resMins = [30, 45, 60].filter(function (rm) { return (rate * rm) % 60 === 0; });
+    var resMin = pick(resMins);
+    var resGal = (rate * resMin) / 60;
+    var totalGal = rate * usableHrs + resGal;
+    q = {
+      sig: 'fuel:' + rate + ':' + totalGal + ':' + resMin,
+      tagEn: 'Fuel & Reserve', tagCn: '燃油含备降',
+      en: 'Burn <strong>' + rate + ' gal/hr</strong> with <strong>' + totalGal + ' gal</strong> onboard. Keeping a <strong>' + resMin + '-min reserve</strong>, how many usable <strong>hours</strong> remain?',
+      cn: '耗油率 <strong>' + rate + ' 加仑/小时</strong>，总油量 <strong>' + totalGal + ' 加仑</strong>，需保留 <strong>' + resMin + ' 分钟</strong>备降余油，可用巡航几<strong>小时</strong>？',
+      unitEn: 'Usable Endurance (hours)', unitCn: '可用续航（小时）',
+      ans: usableHrs
+    };
+  } else if (type === 'climbDescent') {
+    if (Math.random() < 0.55) {
+      var vs = pick([500, 750, 1000, 1200, 1500]);
+      var minsCd = pick([4, 6, 8, 9, 10, 12, 14, 15, 16, 18]);
+      var deltaFt = vs * minsCd;
+      var lowAlt = pick([2000, 3000, 4000, 5000, 6000]);
+      var highAlt = lowAlt + deltaFt;
+      var isClimb = Math.random() < 0.5;
+      q = {
+        sig: 'cd:' + isClimb + ':' + lowAlt + ':' + highAlt + ':' + vs,
+        tagEn: isClimb ? 'Climb Time' : 'Descent Time',
+        tagCn: isClimb ? '爬升时间' : '下降时间',
+        en: (isClimb ? 'Climb' : 'Descend') + ' from <strong>' + (isClimb ? lowAlt : highAlt) + ' ft</strong> to <strong>' + (isClimb ? highAlt : lowAlt) + ' ft</strong> at <strong>' + vs + ' ft/min</strong>. How many <strong>minutes</strong>?',
+        cn: '从 <strong>' + (isClimb ? lowAlt : highAlt) + ' 英尺</strong>' + (isClimb ? '爬升' : '下降') + '至 <strong>' + (isClimb ? highAlt : lowAlt) + ' 英尺</strong>，垂直速率 <strong>' + vs + ' 英尺/分</strong>，需几<strong>分钟</strong>？',
+        unitEn: 'Time (minutes)', unitCn: '时间（分钟）',
+        ans: minsCd
+      };
+    } else {
+      var kDrop = pick([6, 8, 9, 11, 13, 14, 16, 18, 21, 24, 27]);
+      var lowK = pick([2, 3, 4, 5]);
+      var highK = lowK + kDrop;
+      q = {
+        sig: 'tod:' + highK + ':' + lowK,
+        tagEn: '3:1 Descent Rule', tagCn: '3:1 下降距离',
+        en: 'Using the <strong>3:1 rule</strong> (3 NM per 1,000 ft), how many <strong>NM</strong> before fix to descend from <strong>' + (highK * 1000) + ' ft</strong> to <strong>' + (lowK * 1000) + ' ft</strong>?',
+        cn: '按 <strong>3:1 下降法则</strong>（每降 1000 英尺需 3 海里），从 <strong>' + (highK * 1000) + ' 英尺</strong>降至 <strong>' + (lowK * 1000) + ' 英尺</strong>需提前多少<strong>海里</strong>开始下降？',
+        unitEn: 'Distance (NM)', unitCn: '提前距离（海里 NM）',
+        ans: kDrop * 3
+      };
+    }
+  } else if (type === 'heading') {
+    var turnRight = Math.random() < 0.5;
+    var delta = pick([45, 55, 65, 75, 85, 95, 110, 125, 135, 145, 165]);
+    // Bias starting heading so turns frequently wrap across 360°/000°
+    var hdg = turnRight
+      ? pick([250, 265, 280, 295, 305, 315, 325, 335, 345, 190, 220])
+      : pick([15, 25, 35, 45, 55, 65, 80, 95, 110, 140, 210]);
+    var res = ((hdg + (turnRight ? delta : -delta)) % 360 + 360) % 360;
+    if (res === 0) res = 360;
+    var hdgStr = String(hdg).padStart(3, '0') + '\u00B0';
+    q = {
+      sig: 'hdg:' + hdg + ':' + turnRight + ':' + delta,
+      tagEn: 'Heading Turn', tagCn: '航向转弯',
+      en: 'Current heading is <strong>' + hdgStr + '</strong>. Turn <strong>' + (turnRight ? 'RIGHT' : 'LEFT') + ' ' + delta + '\u00B0</strong>. What is the new heading?',
+      cn: '当前航向 <strong>' + hdgStr + '</strong>，向<strong>' + (turnRight ? '右' : '左') + '转 ' + delta + '\u00B0</strong> 后的新航向是多少？',
+      unitEn: 'Heading (1–360°)', unitCn: '新航向（1–360°）',
+      ans: res
+    };
+  } else {
+    var legOpts = [
+      { v: 120, m: 15 }, { v: 120, m: 25 }, { v: 120, m: 35 }, { v: 150, m: 20 },
+      { v: 150, m: 36 }, { v: 180, m: 15 }, { v: 180, m: 25 }, { v: 180, m: 40 },
+      { v: 200, m: 18 }, { v: 240, m: 15 }, { v: 240, m: 25 }, { v: 300, m: 18 }
+    ];
+    var l1 = pick(legOpts);
+    var l2 = pick(legOpts.filter(function (x) { return x.v !== l1.v; }));
+    var d1 = (l1.v * l1.m) / 60;
+    var d2 = (l2.v * l2.m) / 60;
+    q = {
+      sig: 'twoLeg:' + d1 + ':' + l1.v + ':' + d2 + ':' + l2.v,
+      tagEn: 'Two-Leg Time', tagCn: '两段总航时',
+      en: 'Leg 1: <strong>' + d1 + ' NM</strong> at <strong>' + l1.v + ' kts</strong>. Leg 2: <strong>' + d2 + ' NM</strong> at <strong>' + l2.v + ' kts</strong>. Total time in <strong>minutes</strong>?',
+      cn: '第一段以 <strong>' + l1.v + ' 节</strong>飞 <strong>' + d1 + ' 海里</strong>，第二段以 <strong>' + l2.v + ' 节</strong>飞 <strong>' + d2 + ' 海里</strong>，全程共需几<strong>分钟</strong>？',
+      unitEn: 'Total Time (minutes)', unitCn: '总时间（分钟）',
+      ans: l1.m + l2.m
+    };
+  }
+  return q;
+}
+
+function nextSDT() {
+  if (!testRunning) return;
+  if (round >= perPartCount) {
+    startMatrixPhase();
+    return;
+  }
+  round++;
+  answered = false;
+  document.getElementById('q-counter').textContent = round + ' / ' + perPartCount;
+  var fb = document.getElementById('feedback');
+  fb.textContent = '';
+  fb.className = 'md-feedback';
+
+  var inp = document.getElementById('sdt-input');
+  inp.value = '';
+  inp.focus();
+
+  var type = drawNextMathType();
+  var q = null;
+  for (var attempt = 0; attempt < 25; attempt++) {
+    q = buildMathQuestion(type);
+    if (!usedMathSigs.has(q.sig)) break;
+  }
+  usedMathSigs.add(q.sig);
+
+  sdtAnswer = q.ans;
+  document.getElementById('sdt-question').innerHTML =
+    '<div class="sdt-tag"><span data-lang-only="en">' + q.tagEn + '</span><span data-lang-only="cn">' + q.tagCn + '</span></div>' +
+    '<div><span data-lang-only="en">' + q.en + '</span><span data-lang-only="cn">' + q.cn + '</span></div>';
+  document.getElementById('sdt-unit').innerHTML =
+    '<span data-lang-only="en">' + q.unitEn + '</span><span data-lang-only="cn">' + q.unitCn + '</span>';
+  deadline = performance.now() + QUESTION_TIME;
+}
+
+function submitSDT() {
+  if (!testRunning || answered || phase !== 0) return;
+  var raw = document.getElementById('sdt-input').value.trim();
+  if (raw === '') return;
+  var val = parseFloat(raw);
+  if (isNaN(val)) return;
+
+  answered = true;
+  var fb = document.getElementById('feedback');
+  // Accept 0 and 360 equivalently when heading answer is 360
+  var isMatch = Math.abs(val - sdtAnswer) < 0.05 || (sdtAnswer === 360 && val === 0);
+  if (isMatch) {
+    sdtCorrect++;
+    fb.textContent = PilTrain.t('Correct!', '回答正确！');
+    fb.className = 'md-feedback md-feedback--ok';
+    PilTrain.beep('ok');
+  } else {
+    fb.textContent = PilTrain.t('Answer: ', '正确答案：') + sdtAnswer;
+    fb.className = 'md-feedback md-feedback--err';
+    PilTrain.beep('err');
+  }
+  nextTimerId = setTimeout(nextSDT, 850);
+}
+
+document.getElementById('sdt-input').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    submitSDT();
+  }
+});
+
+document.querySelectorAll('#mobile-numpad button').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var inp = document.getElementById('sdt-input');
+    var k = btn.dataset.key;
+    if (k === 'backspace') {
+      inp.value = inp.value.slice(0, -1);
+    } else if (k === '.') {
+      if (inp.value.indexOf('.') < 0) inp.value += (inp.value === '' ? '0.' : '.');
+    } else {
+      inp.value += k;
+    }
+    inp.focus();
+  });
+});
+
+/* ======================== PART 2: MATRIX REASONING (10 FAMILIES) ======================== */
+var ALL_SHAPES = ['circle', 'square', 'triangle', 'diamond', 'pentagon', 'cross'];
+var ALL_FILLS = ['solid', 'outline', 'vStripe', 'hStripe', 'diag'];
+var MATRIX_FAMILIES = [
+  'rotSeq', 'rotGrid', 'dotArith', 'dotSum',
+  'latinShape', 'latinPattern', 'dualShapeFill',
+  'dualSizeShape', 'gridOverlay', 'nestedRings'
+];
+
+function drawNextMatrixFamily() {
+  if (matrixDeck.length === 0) matrixDeck = shuffle(MATRIX_FAMILIES);
+  return matrixDeck.pop();
+}
+
+function normDeg(d) {
+  return ((Math.round(d) % 360) + 360) % 360;
+}
+
+function traceShapePath(ctx, cx, cy, r, shape) {
+  ctx.beginPath();
+  if (shape === 'circle') {
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  } else if (shape === 'square') {
+    ctx.rect(cx - r * 0.9, cy - r * 0.9, r * 1.8, r * 1.8);
+  } else if (shape === 'triangle') {
+    ctx.moveTo(cx, cy - r * 1.05);
+    ctx.lineTo(cx + r, cy + r * 0.85);
+    ctx.lineTo(cx - r, cy + r * 0.85);
+    ctx.closePath();
+  } else if (shape === 'diamond') {
+    ctx.moveTo(cx, cy - r * 1.1);
+    ctx.lineTo(cx + r * 1.05, cy);
+    ctx.lineTo(cx, cy + r * 1.1);
+    ctx.lineTo(cx - r * 1.05, cy);
+    ctx.closePath();
+  } else if (shape === 'pentagon') {
+    for (var i = 0; i < 5; i++) {
+      var a = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+      var px = cx + Math.cos(a) * r * 1.05;
+      var py = cy + Math.sin(a) * r * 1.05;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+  } else {
+    // Plus / Cross polygon
+    var w = r * 0.36;
+    var L = r * 1.02;
+    ctx.moveTo(cx - w, cy - L); ctx.lineTo(cx + w, cy - L);
+    ctx.lineTo(cx + w, cy - w); ctx.lineTo(cx + L, cy - w);
+    ctx.lineTo(cx + L, cy + w); ctx.lineTo(cx + w, cy + w);
+    ctx.lineTo(cx + w, cy + L); ctx.lineTo(cx - w, cy + L);
+    ctx.lineTo(cx - w, cy + w); ctx.lineTo(cx - L, cy + w);
+    ctx.lineTo(cx - L, cy - w); ctx.lineTo(cx - w, cy - w);
+    ctx.closePath();
+  }
+}
+
+function drawStyledShape(ctx, cx, cy, r, shape, fill, color) {
+  var c = color || '#9ECAFF';
+  ctx.save();
+  ctx.strokeStyle = c;
+  ctx.fillStyle = c;
+  ctx.lineWidth = 2.4;
+
+  if (fill === 'solid') {
+    traceShapePath(ctx, cx, cy, r, shape);
+    ctx.fill();
+  } else if (fill === 'outline') {
+    traceShapePath(ctx, cx, cy, r, shape);
+    ctx.stroke();
+  } else {
+    traceShapePath(ctx, cx, cy, r, shape);
+    ctx.save();
+    ctx.clip();
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 2.2;
+    var step = Math.max(5.5, r * 0.36);
+    if (fill === 'vStripe') {
+      for (var x = cx - r * 1.3; x <= cx + r * 1.3; x += step) {
+        ctx.beginPath(); ctx.moveTo(x, cy - r * 1.3); ctx.lineTo(x, cy + r * 1.3); ctx.stroke();
+      }
+    } else if (fill === 'hStripe') {
+      for (var y = cy - r * 1.3; y <= cy + r * 1.3; y += step) {
+        ctx.beginPath(); ctx.moveTo(cx - r * 1.3, y); ctx.lineTo(cx + r * 1.3, y); ctx.stroke();
+      }
+    } else {
+      for (var d = -r * 2.4; d <= r * 2.4; d += step * 1.25) {
+        ctx.beginPath(); ctx.moveTo(cx + d - r, cy - r * 1.3); ctx.lineTo(cx + d + r, cy + r * 1.3); ctx.stroke();
+      }
+    }
+    ctx.restore();
+    traceShapePath(ctx, cx, cy, r, shape);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawPointer(ctx, cx, cy, size, deg, style) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate((deg * Math.PI) / 180);
+  ctx.fillStyle = '#9ECAFF';
+  ctx.strokeStyle = '#9ECAFF';
+  ctx.lineWidth = 2.6;
+  if (style === 0) {
+    // Dart arrow
+    ctx.beginPath();
+    ctx.moveTo(size, 0);
+    ctx.lineTo(-size * 0.65, -size * 0.62);
+    ctx.lineTo(-size * 0.25, 0);
+    ctx.lineTo(-size * 0.65, size * 0.62);
+    ctx.closePath();
+    ctx.fill();
+  } else if (style === 1) {
+    // T-bar pointer with dot tip
+    ctx.beginPath();
+    ctx.moveTo(-size * 0.75, 0); ctx.lineTo(size * 0.72, 0);
+    ctx.moveTo(-size * 0.75, -size * 0.55); ctx.lineTo(-size * 0.75, size * 0.55);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(size * 0.72, 0, size * 0.22, 0, Math.PI * 2);
+    ctx.fill();
+  } else {
+    // L-flag asymmetric marker
+    ctx.beginPath();
+    ctx.moveTo(-size * 0.7, -size * 0.5);
+    ctx.lineTo(-size * 0.7, size * 0.5);
+    ctx.lineTo(size * 0.8, size * 0.5);
+    ctx.stroke();
+    ctx.fillRect(-size * 0.7, -size * 0.5, size * 0.6, size * 0.42);
+  }
+  ctx.restore();
+}
+
+function drawDots(ctx, cx, cy, count, boxSize) {
+  ctx.fillStyle = '#9ECAFF';
+  var n = Math.max(1, Math.min(12, Math.round(count)));
+  var cols = n <= 9 ? 3 : 4;
+  var rows = Math.ceil(n / cols);
+  var step = boxSize * 0.21;
+  var r = Math.max(3, boxSize * 0.056);
+  var startX = cx - ((cols - 1) * step) / 2;
+  var startY = cy - ((rows - 1) * step) / 2;
+  for (var i = 0; i < n; i++) {
+    ctx.beginPath();
+    ctx.arc(startX + (i % cols) * step, startY + Math.floor(i / cols) * step, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawBitGrid(ctx, cx, cy, mask, boxSize) {
+  var gSize = boxSize * 0.64;
+  var cell = gSize / 3;
+  var x0 = cx - gSize / 2;
+  var y0 = cy - gSize / 2;
+  for (var i = 0; i < 9; i++) {
+    var col = i % 3, row = Math.floor(i / 3);
+    var rx = x0 + col * cell + 2;
+    var ry = y0 + row * cell + 2;
+    var rw = cell - 4;
+    if ((mask >> i) & 1) {
+      ctx.fillStyle = '#9ECAFF';
+      ctx.fillRect(rx, ry, rw, rw);
+    } else {
+      ctx.strokeStyle = 'rgba(148, 168, 192, 0.35)';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(rx, ry, rw, rw);
+    }
+  }
+}
+
+function drawNested(ctx, cx, cy, boxSize, rings, shape) {
+  for (var i = 0; i < rings; i++) {
+    var frac = 0.14 + i * 0.11;
+    drawStyledShape(ctx, cx, cy, boxSize * frac, shape, i === 0 ? 'solid' : 'outline');
+  }
+}
+
+function buildMatrixPuzzle(family) {
+  var grid = [[null, null, null], [null, null, null], [null, null, null]];
+  var drawFn, distractors = [], sig = family;
+
+  if (family === 'rotSeq') {
+    var base = pick([0, 45, 90, 135, 180, 225, 270, 315]);
+    var step = pick([45, -45, 90, -90, 135]);
+    var style = pick([0, 1, 2]);
+    sig += ':' + base + ':' + step + ':' + style;
+    for (var i = 0; i < 9; i++) {
+      grid[Math.floor(i / 3)][i % 3] = normDeg(base + i * step);
+    }
+    var ans = grid[2][2];
+    distractors = [normDeg(ans + 45), normDeg(ans - 45), normDeg(ans + 90), normDeg(ans + 180)];
+    drawFn = function (ctx, val, cx, cy, w) { drawPointer(ctx, cx, cy, w * 0.24, val, style); };
+  } else if (family === 'rotGrid') {
+    var base2 = pick([0, 45, 90, 135, 180, 225, 270, 315]);
+    var dr = pick([45, 90, -90]);
+    var dc = pick([45, -45, 90, 135].filter(function (x) { return x !== dr; }));
+    var style2 = pick([0, 1, 2]);
+    sig += ':' + base2 + ':' + dr + ':' + dc + ':' + style2;
+    for (var r = 0; r < 3; r++) {
+      for (var c = 0; c < 3; c++) grid[r][c] = normDeg(base2 + r * dr + c * dc);
+    }
+    var ans2 = grid[2][2];
+    distractors = [normDeg(ans2 + 45), normDeg(ans2 - 45), normDeg(ans2 + 90), normDeg(ans2 + 135)];
+    drawFn = function (ctx, val, cx, cy, w) { drawPointer(ctx, cx, cy, w * 0.24, val, style2); };
+  } else if (family === 'dotArith') {
+    var inc = Math.random() < 0.65;
+    var dr3 = inc ? pick([1, 2]) : pick([-1, -2]);
+    var dc3 = inc ? pick([1, 2]) : pick([-1, -2]);
+    var base3 = inc ? pick([1, 2, 3]) : pick([9, 10, 11, 12]);
+    // Clamp base so all 9 values lie inside [1, 12]
+    while (base3 + 2 * dr3 + 2 * dc3 > 12) base3--;
+    while (base3 + 2 * dr3 + 2 * dc3 < 1) base3++;
+    sig += ':' + base3 + ':' + dr3 + ':' + dc3;
+    for (var r3 = 0; r3 < 3; r3++) {
+      for (var c3 = 0; c3 < 3; c3++) grid[r3][c3] = base3 + r3 * dr3 + c3 * dc3;
+    }
+    var ans3 = grid[2][2];
+    distractors = [ans3 - 2, ans3 - 1, ans3 + 1, ans3 + 2, ans3 + 3].filter(function (v) { return v >= 1 && v <= 12 && v !== ans3; });
+    drawFn = function (ctx, val, cx, cy, w) { drawDots(ctx, cx, cy, val, w); };
+  } else if (family === 'dotSum') {
+    var isAdd = Math.random() < 0.65;
+    for (var r4 = 0; r4 < 3; r4++) {
+      if (isAdd) {
+        var a4 = 1 + Math.floor(Math.random() * 5);
+        var b4 = 1 + Math.floor(Math.random() * 5);
+        grid[r4][0] = a4; grid[r4][1] = b4; grid[r4][2] = a4 + b4;
+      } else {
+        var b4s = 1 + Math.floor(Math.random() * 4);
+        var c4s = 1 + Math.floor(Math.random() * 5);
+        grid[r4][0] = b4s + c4s; grid[r4][1] = b4s; grid[r4][2] = c4s;
+      }
+    }
+    var ans4 = grid[2][2];
+    sig += ':' + isAdd + ':' + grid[2][0] + ':' + grid[2][1];
+    distractors = [ans4 - 2, ans4 - 1, ans4 + 1, ans4 + 2, ans4 + 3].filter(function (v) { return v >= 1 && v <= 12 && v !== ans4; });
+    drawFn = function (ctx, val, cx, cy, w) { drawDots(ctx, cx, cy, val, w); };
+  } else if (family === 'latinShape') {
+    var pool = shuffle(ALL_SHAPES);
+    var trio = pool.slice(0, 3);
+    var extraShape = pool[3];
+    var dir5 = pick([1, 2]);
+    var sh5 = pick([0, 1, 2]);
+    var fill5 = pick(['outline', 'solid', 'vStripe']);
+    sig += ':' + trio.join(',') + ':' + dir5 + ':' + sh5 + ':' + fill5;
+    for (var r5 = 0; r5 < 3; r5++) {
+      for (var c5 = 0; c5 < 3; c5++) grid[r5][c5] = trio[(r5 + c5 * dir5 + sh5) % 3];
+    }
+    var ans5 = grid[2][2];
+    distractors = trio.filter(function (s) { return s !== ans5; }).concat([extraShape]);
+    drawFn = function (ctx, val, cx, cy, w) { drawStyledShape(ctx, cx, cy, w * 0.24, val, fill5); };
+  } else if (family === 'latinPattern') {
+    var fpool = shuffle(ALL_FILLS);
+    var ftrio = fpool.slice(0, 3);
+    var extraFill = fpool[3];
+    var shape6 = pick(['square', 'circle', 'diamond', 'pentagon']);
+    var dir6 = pick([1, 2]);
+    var sh6 = pick([0, 1, 2]);
+    sig += ':' + ftrio.join(',') + ':' + shape6 + ':' + dir6 + ':' + sh6;
+    for (var r6 = 0; r6 < 3; r6++) {
+      for (var c6 = 0; c6 < 3; c6++) grid[r6][c6] = ftrio[(r6 + c6 * dir6 + sh6) % 3];
+    }
+    var ans6 = grid[2][2];
+    distractors = ftrio.filter(function (f) { return f !== ans6; }).concat([extraFill]);
+    drawFn = function (ctx, val, cx, cy, w) { drawStyledShape(ctx, cx, cy, w * 0.25, shape6, val); };
+  } else if (family === 'dualShapeFill') {
+    var sPool = shuffle(ALL_SHAPES).slice(0, 3);
+    var fPool = shuffle(['solid', 'outline', 'vStripe', 'hStripe']).slice(0, 3);
+    var sDir = pick([1, 2]);
+    var fDir = sDir === 1 ? 2 : 1;
+    var sShift = pick([0, 1, 2]);
+    var fShift = pick([0, 1, 2]);
+    sig += ':' + sPool.join(',') + ':' + fPool.join(',') + ':' + sDir + ':' + sShift + ':' + fShift;
+    for (var r7 = 0; r7 < 3; r7++) {
+      for (var c7 = 0; c7 < 3; c7++) {
+        grid[r7][c7] = {
+          s: sPool[(r7 + c7 * sDir + sShift) % 3],
+          f: fPool[(r7 + c7 * fDir + fShift) % 3]
+        };
+      }
+    }
+    var a7 = grid[2][2];
+    var otherS = sPool.filter(function (x) { return x !== a7.s; });
+    var otherF = fPool.filter(function (x) { return x !== a7.f; });
+    distractors = [
+      { s: a7.s, f: otherF[0] },
+      { s: otherS[0], f: a7.f },
+      { s: otherS[1], f: otherF[1] }
+    ];
+    drawFn = function (ctx, val, cx, cy, w) { drawStyledShape(ctx, cx, cy, w * 0.25, val.s, val.f); };
+  } else if (family === 'dualSizeShape') {
+    var sPool8 = shuffle(ALL_SHAPES).slice(0, 3);
+    var sizes = [0.14, 0.22, 0.30];
+    var dirS = pick([1, 2]);
+    var dirZ = dirS === 1 ? 2 : 1;
+    var shS = pick([0, 1, 2]);
+    var shZ = pick([0, 1, 2]);
+    sig += ':' + sPool8.join(',') + ':' + dirS + ':' + shS + ':' + shZ;
+    for (var r8 = 0; r8 < 3; r8++) {
+      for (var c8 = 0; c8 < 3; c8++) {
+        grid[r8][c8] = {
+          s: sPool8[(r8 + c8 * dirS + shS) % 3],
+          z: sizes[(r8 + c8 * dirZ + shZ) % 3]
+        };
+      }
+    }
+    var a8 = grid[2][2];
+    var oS8 = sPool8.filter(function (x) { return x !== a8.s; });
+    var oZ8 = sizes.filter(function (x) { return x !== a8.z; });
+    distractors = [
+      { s: a8.s, z: oZ8[0] },
+      { s: oS8[0], z: a8.z },
+      { s: oS8[1], z: oZ8[1] }
+    ];
+    drawFn = function (ctx, val, cx, cy, w) { drawStyledShape(ctx, cx, cy, w * val.z, val.s, 'outline'); };
+  } else if (family === 'gridOverlay') {
+    var isXor = Math.random() < 0.5;
+    function randMask(bits) {
+      var idxs = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, bits);
+      var m = 0;
+      idxs.forEach(function (b) { m |= (1 << b); });
+      return m;
+    }
+    for (var r9 = 0; r9 < 3; r9++) {
+      var m1, m2, m3;
+      for (var tries = 0; tries < 30; tries++) {
+        m1 = randMask(isXor ? 4 : 3);
+        m2 = randMask(isXor ? 4 : 3);
+        var overlap = m1 & m2;
+        m3 = isXor ? (m1 ^ m2) : (m1 | m2);
+        if (overlap !== 0 && m3 !== 0 && m3 !== m1 && m3 !== m2) break;
+      }
+      grid[r9][0] = m1; grid[r9][1] = m2; grid[r9][2] = m3;
+    }
+    var a9 = grid[2][2];
+    sig += ':' + isXor + ':' + a9 + ':' + grid[2][0];
+    var altOp = isXor ? (grid[2][0] | grid[2][1]) : (grid[2][0] ^ grid[2][1]);
+    var cand9 = [altOp];
+    for (var b = 0; b < 9 && cand9.length < 6; b++) {
+      var flipped = a9 ^ (1 << b);
+      if (flipped !== a9 && flipped !== 0 && cand9.indexOf(flipped) < 0) cand9.push(flipped);
+    }
+    distractors = cand9.filter(function (m) { return m !== a9; });
+    drawFn = function (ctx, val, cx, cy, w) { drawBitGrid(ctx, cx, cy, val, w); };
+  } else {
+    // nestedRings
+    var sPool10 = shuffle(['circle', 'square', 'triangle', 'diamond']).slice(0, 3);
+    var dir10 = pick([1, 2]);
+    var sh10 = pick([0, 1, 2]);
+    var ringByCol = Math.random() < 0.5;
+    sig += ':' + sPool10.join(',') + ':' + dir10 + ':' + ringByCol;
+    for (var r10 = 0; r10 < 3; r10++) {
+      for (var c10 = 0; c10 < 3; c10++) {
+        grid[r10][c10] = {
+          rings: ringByCol ? (c10 + 1) : (r10 + 1),
+          s: sPool10[(r10 + c10 * dir10 + sh10) % 3]
+        };
+      }
+    }
+    var a10 = grid[2][2];
+    var oS10 = sPool10.filter(function (x) { return x !== a10.s; });
+    distractors = [
+      { rings: 2, s: a10.s },
+      { rings: a10.rings, s: oS10[0] },
+      { rings: 1, s: oS10[1] }
+    ];
+    drawFn = function (ctx, val, cx, cy, w) { drawNested(ctx, cx, cy, w, val.rings, val.s); };
+  }
+
+  // Deduplicate distractors cleanly
+  var ansKey = JSON.stringify(grid[2][2]);
+  var seen = new Set([ansKey]);
+  var uniqueDistractors = [];
+  for (var dIdx = 0; dIdx < distractors.length && uniqueDistractors.length < 3; dIdx++) {
+    var dk = JSON.stringify(distractors[dIdx]);
+    if (!seen.has(dk)) {
+      seen.add(dk);
+      uniqueDistractors.push(distractors[dIdx]);
+    }
+  }
+
+  return {
+    sig: sig,
+    grid: grid,
+    correct: grid[2][2],
+    distractors: uniqueDistractors,
+    draw: drawFn
+  };
+}
+
+function startMatrixPhase() {
+  phase = 1;
+  round = 0;
+  document.getElementById('sdt-view').style.display = 'none';
+  document.getElementById('matrix-view').style.display = 'block';
+  document.getElementById('phase-label').textContent = PilTrain.t('Part 2 · Matrix Reasoning', '第二部分 · 矩阵推理');
+  nextMatrix();
+}
+
+function nextMatrix() {
+  if (!testRunning) return;
+  if (round >= perPartCount) {
+    endTest();
+    return;
+  }
+  round++;
+  answered = false;
+  document.getElementById('q-counter').textContent = round + ' / ' + perPartCount;
+  var fb = document.getElementById('feedback');
+  fb.textContent = '';
+  fb.className = 'md-feedback';
+
+  var fam = drawNextMatrixFamily();
+  var puzzle = null;
+  for (var attempt = 0; attempt < 20; attempt++) {
+    puzzle = buildMatrixPuzzle(fam);
+    if (!usedMatrixSigs.has(puzzle.sig) && puzzle.distractors.length === 3) break;
+  }
+  usedMatrixSigs.add(puzzle.sig);
+
+  drawMatrixCanvas(puzzle);
+  renderMatrixOptions(puzzle);
+  deadline = performance.now() + QUESTION_TIME;
+}
+
+function drawMatrixCanvas(puzzle) {
+  var c = document.getElementById('matrix-canvas');
+  var setup = PilTrain.setupCanvas(c, 300, 300);
+  var ctx = setup.ctx;
+  var size = 300, cellW = size / 3;
+
+  ctx.clearRect(0, 0, size, size);
+  ctx.strokeStyle = '#2B3646';
+  ctx.lineWidth = 1.5;
+  for (var i = 0; i < 4; i++) {
+    ctx.beginPath(); ctx.moveTo(i * cellW, 0); ctx.lineTo(i * cellW, size); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, i * cellW); ctx.lineTo(size, i * cellW); ctx.stroke();
+  }
+
+  for (var r = 0; r < 3; r++) {
+    for (var col = 0; col < 3; col++) {
+      if (r === 2 && col === 2) continue;
+      puzzle.draw(ctx, puzzle.grid[r][col], (col + 0.5) * cellW, (r + 0.5) * cellW, cellW);
+    }
+  }
+
+  ctx.fillStyle = 'rgba(158, 202, 255, 0.14)';
+  ctx.fillRect(2 * cellW + 4, 2 * cellW + 4, cellW - 8, cellW - 8);
+  ctx.fillStyle = '#9ECAFF';
+  ctx.font = '700 28px "Roboto", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('?', 2.5 * cellW, 2.5 * cellW);
+}
+
+function renderMatrixOptions(puzzle) {
+  var optsDiv = document.getElementById('matrix-options');
+  optsDiv.innerHTML = '';
+
+  var items = [{ val: puzzle.correct, isCorrect: true }];
+  puzzle.distractors.slice(0, 3).forEach(function (d) {
+    items.push({ val: d, isCorrect: false });
+  });
+  items = shuffle(items);
+
+  items.forEach(function (opt, idx) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'matrix-opt-btn';
+    btn.innerHTML = '<canvas></canvas><span class="md-kbd">' + (idx + 1) + '</span>';
+
+    var oc = btn.querySelector('canvas');
+    var osetup = PilTrain.setupCanvas(oc, 96, 96);
+    var octx = osetup.ctx;
+    octx.clearRect(0, 0, 96, 96);
+    puzzle.draw(octx, opt.val, 48, 48, 96);
+
+    btn.addEventListener('click', function () {
+      if (!testRunning || answered || phase !== 1) return;
+      answered = true;
+      var allBtns = document.querySelectorAll('#matrix-options .matrix-opt-btn');
+      allBtns.forEach(function (b) { b.disabled = true; });
+      var fb = document.getElementById('feedback');
+      if (opt.isCorrect) {
+        matrixCorrect++;
+        btn.classList.add('is-correct');
+        fb.textContent = PilTrain.t('Correct!', '推理正确！');
+        fb.className = 'md-feedback md-feedback--ok';
+        PilTrain.beep('ok');
+      } else {
+        btn.classList.add('is-wrong');
+        items.forEach(function (it, k) {
+          if (it.isCorrect && allBtns[k]) allBtns[k].classList.add('is-correct');
         });
-    }
-function timerLoop(now){if(!testRunning)return;animId=requestAnimationFrame(timerLoop);var rem=Math.max(0,deadline-now);document.getElementById('timer-fill').style.width=(rem/QUESTION_TIME*100).toFixed(1)+'%';if(rem<=0&&!answered){answered=true;document.getElementById('feedback').textContent='TIME';document.getElementById('feedback').style.color='#ffaa00';if(phase===0)setTimeout(nextSDT,500);else setTimeout(nextMatrix,500);}}
-function endTest(){
-    testRunning=false;if(animId)cancelAnimationFrame(animId);
-    var sdtPct=Math.round(sdtCorrect/TOTAL_SDT*100),matrixPct=Math.round(matrixCorrect/TOTAL_MATRIX*100),totalScore=Math.round(sdtPct*0.5+matrixPct*0.5);
-    var html='<div class="big">Score: '+totalScore+'%</div>';html+='Aviation Math: '+sdtCorrect+'/'+TOTAL_SDT+' ('+sdtPct+'%)<br>';html+='Matrix Reasoning: '+matrixCorrect+'/'+TOTAL_MATRIX+' ('+matrixPct+'%)';
-    document.getElementById('result-text').innerHTML=html;showScreen('screen-result');
-    var raw=localStorage.getItem('adpt_cognitive');var arr=raw?JSON.parse(raw):[];arr.unshift({score:totalScore,ts:Date.now()});if(arr.length>20)arr=arr.slice(0,20);localStorage.setItem('adpt_cognitive',JSON.stringify(arr));
-    if(ALL_MODE){var seq=JSON.parse(sessionStorage.getItem('adpt_all_seq')||'[]'),results=JSON.parse(sessionStorage.getItem('adpt_all_results')||'[]'),idx=parseInt(sessionStorage.getItem('adpt_all_idx')||'0');results.push({id:'cognitive',score:totalScore});sessionStorage.setItem('adpt_all_results',JSON.stringify(results));sessionStorage.setItem('adpt_all_idx',String(idx+1));window.location.href='../all-practice/?continue=1';}
-    }
-showScreen('screen-intro');
+        fb.textContent = PilTrain.t('Incorrect', '推理错误');
+        fb.className = 'md-feedback md-feedback--err';
+        PilTrain.beep('err');
+      }
+      nextTimerId = setTimeout(nextMatrix, 750);
+    });
+    optsDiv.appendChild(btn);
+  });
+}
+
+function timerLoop(now) {
+  if (!testRunning) return;
+  animId = requestAnimationFrame(timerLoop);
+  if (answered) return;
+  var rem = Math.max(0, deadline - now);
+  document.getElementById('timer-fill').style.width = (rem / QUESTION_TIME * 100).toFixed(1) + '%';
+  if (rem <= 0) {
+    answered = true;
+    var fb = document.getElementById('feedback');
+    fb.textContent = phase === 0
+      ? PilTrain.t('Time Up · Ans: ', '超时 · 答案：') + sdtAnswer
+      : PilTrain.t('Time Up', '超时');
+    fb.className = 'md-feedback md-feedback--warn';
+    PilTrain.beep('err');
+    nextTimerId = setTimeout(phase === 0 ? nextSDT : nextMatrix, 650);
+  }
+}
+
+document.addEventListener('keydown', function (e) {
+  if (!testRunning || answered || phase !== 1) return;
+  if (/^Digit[1-4]$/.test(e.code) || /^Numpad[1-4]$/.test(e.code)) {
+    e.preventDefault();
+    var idx = parseInt(e.code.slice(-1), 10) - 1;
+    var btns = document.querySelectorAll('#matrix-options .matrix-opt-btn');
+    if (btns[idx]) btns[idx].click();
+  }
+});
+
+function endTest() {
+  testRunning = false;
+  clearTimers();
+  var sdtPct = Math.round((sdtCorrect / perPartCount) * 100);
+  var matrixPct = Math.round((matrixCorrect / perPartCount) * 100);
+  var totalScore = Math.round(sdtPct * 0.5 + matrixPct * 0.5);
+
+  function renderResult() {
+    document.getElementById('result-text').innerHTML =
+      '<div class="md-result-hero">' +
+        '<span class="md-badge">' + PilTrain.t('Practice Complete', '练习完成') + '</span>' +
+        '<div class="md-result-score md-mt-1">' + totalScore + '%</div>' +
+        '<div class="md-result-sub">' + PilTrain.t('Session Score', '本次得分') + '</div>' +
+      '</div>' +
+      '<div class="md-stat-grid">' +
+        '<div class="md-stat-card">' +
+          '<div class="md-stat-card__label">' + PilTrain.t('Applied Math', '应用心算') + '</div>' +
+          '<div class="md-stat-card__value">' + sdtPct + '%</div>' +
+          '<div class="md-stat-card__sub">' + sdtCorrect + ' / ' + perPartCount + '</div>' +
+        '</div>' +
+        '<div class="md-stat-card">' +
+          '<div class="md-stat-card__label">' + PilTrain.t('Matrix Reasoning', '矩阵推理') + '</div>' +
+          '<div class="md-stat-card__value">' + matrixPct + '%</div>' +
+          '<div class="md-stat-card__sub">' + matrixCorrect + ' / ' + perPartCount + '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  renderResult();
+  window._lastResultRender = renderResult;
+  showScreen('screen-result');
+
+  PilTrain.storage.saveResult('cognitive', totalScore);
+  if (ALL_MODE) {
+    nextAllUrl = PilTrain.allPractice.recordTestResult('cognitive', totalScore);
+  }
+}
+
+function continueAllPractice() {
+  window.location.href = nextAllUrl;
+}
+
+window.addEventListener('piltrain:langchange', function () {
+  if (window._lastResultRender && document.getElementById('screen-result').classList.contains('is-active')) {
+    window._lastResultRender();
+  }
+});
 </script>
 </body>
 </html>
